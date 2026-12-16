@@ -70,14 +70,82 @@ export interface ColonyGoal {
   updatedAt: string;
 }
 
+export interface CitizenHappinessModifier {
+  id: string;
+  factor: number;
+  weight: number;
+  active: boolean;
+  days?: number;
+}
+
 export interface CitizenSnapshotItem {
   id: number;
   name: string;
   job: string;
   happiness?: number;
+  happinessModifiers?: CitizenHappinessModifier[];
   homePos?: { x: number; y: number; z: number } | null;
   workPos?: { x: number; y: number; z: number } | null;
   skills?: Record<string, number>;
+  saturation?: number | null;
+  isChild?: boolean;
+  isAsleep?: boolean;
+  isPaused?: boolean;
+  isMourning?: boolean;
+  diseaseName?: string | null;
+  foodDiversity?: number;
+}
+
+export interface BuildingFootprint {
+  buildingType: string;
+  x: number;
+  z: number;
+  minX: number;
+  minZ: number;
+  maxX: number;
+  maxZ: number;
+  isBuilt: boolean;
+  level: number;
+}
+
+export interface ClaimedChunk {
+  cx: number;
+  cz: number;
+}
+
+export interface ColonyRaidEvent {
+  raidType: string;
+  raiderAmount: number;
+  lostCitizens: number;
+  difficulty: number;
+  spawns: Array<{ x: number; y: number; z: number; raidType: string }>;
+}
+
+export interface ColonyChronicleEvent {
+  eventType: string;
+  label: string;
+  detail?: string;
+  x?: number | null;
+  y?: number | null;
+  z?: number | null;
+}
+
+export interface ColonyStatSeries {
+  id: string;
+  label: string;
+  total: number;
+  recentDays: Array<{ day: number; value: number }>;
+}
+
+export interface ColonyField {
+  kind: string;
+  crop: string;
+  stage: string;
+  x: number;
+  y: number;
+  z: number;
+  radius: [number, number, number, number];
+  ownerPos?: { x: number; y: number; z: number } | null;
 }
 
 export type WorkOrderAction = "build" | "upgrade" | "repair" | "remove";
@@ -105,13 +173,23 @@ export interface ColonySnapshotSummary {
   colonyNameFromNbt?: string;
   colonyIdFromNbt?: number;
   styleFromNbt?: string;
+  colonyDay?: number | null;
+  difficulty?: number | null;
+  nightsSinceLastRaid?: number | null;
   citizenCount: number;
   averageHappiness?: number | null;
+  happinessBreakdown?: Record<string, number>;
   guardCount: number;
   unemployedCount: number;
   jobBreakdown: Record<string, number>;
   citizens: CitizenSnapshotItem[];
   workOrders?: ColonyWorkOrder[];
+  buildingFootprints?: BuildingFootprint[];
+  claimedChunks?: ClaimedChunk[];
+  raidHistory?: ColonyRaidEvent[];
+  recentEvents?: ColonyChronicleEvent[];
+  dailyStats?: ColonyStatSeries[];
+  fields?: ColonyField[];
 }
 
 export interface ColonySnapshot {
