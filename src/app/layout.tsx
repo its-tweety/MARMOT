@@ -4,6 +4,7 @@ import "./globals.css";
 import { AppShell } from "@/components/layout/app-shell";
 import { getCurrentUser } from "@/core/auth/session";
 import { getDataStore } from "@/core/storage";
+import type { Workspace, WorkspaceUser } from "@/core/types";
 
 const bodyFont = Inter({
   subsets: ["latin"],
@@ -29,14 +30,36 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
+const FALLBACK_WORKSPACE: Workspace = {
+  id: "fallback",
+  slug: "default",
+  name: "MARMOT Server",
+  mcVersion: "1.21.1",
+  modloader: "neoforge",
+  hostingNotes: "Campfire Hosting",
+  createdAt: "",
+  updatedAt: "",
+};
+
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const user = await getCurrentUser();
-  const store = getDataStore();
-  const workspace = await store.getOrCreateWorkspace(user);
+  let user: WorkspaceUser | null = null;
+  let workspace: Workspace = FALLBACK_WORKSPACE;
+  let systemError: string | null = null;
+
+  try {
+    user = await getCurrentUser();
+    if (user) {
+      const store = getDataStore();
+      workspace = await store.getOrCreateWorkspace(user);
+    }
+  } catch (err) {
+    console.error("[MARMOT] RootLayout initialization error:", err);
+    systemError = err instanceof Error ? err.message : "Failed to connect to database.";
+  }
 
   return (
     <html
@@ -44,7 +67,7 @@ export default async function RootLayout({
       className={`${bodyFont.variable} ${pixelFont.variable} ${monoFont.variable}`}
     >
       <body className="antialiased">
-        <AppShell workspace={workspace} user={user}>
+        <AppShell workspace={workspace} user={user} systemError={systemError}>
           {children}
         </AppShell>
       </body>

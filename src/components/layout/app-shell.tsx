@@ -8,10 +8,11 @@ import type { Workspace, WorkspaceUser } from "@/core/types";
 interface AppShellProps {
   workspace: Workspace;
   user: WorkspaceUser | null;
+  systemError?: string | null;
   children: React.ReactNode;
 }
 
-export function AppShell({ workspace, user, children }: AppShellProps) {
+export function AppShell({ workspace, user, systemError, children }: AppShellProps) {
   return (
     <div className="mc-world-bg flex min-h-screen flex-col lg:flex-row">
       {/* Left Pixel Sidebar */}
@@ -79,7 +80,25 @@ export function AppShell({ workspace, user, children }: AppShellProps) {
 
       {/* Main Content Area */}
       <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-6xl">{children}</div>
+        <div className="mx-auto max-w-6xl">
+          {systemError && (
+            <div className="mb-5 border-2 border-[#d94c4c] bg-[#3f1616] p-4 text-xs text-[#ffb0b0]">
+              <p className="font-pixel text-xs text-[#ff9393]">
+                Database / Configuration Notice
+              </p>
+              <p className="mt-1 font-mono-code break-all">{systemError}</p>
+              <p className="mt-1.5 text-[#ffd4d4]">
+                Make sure you ran{" "}
+                <code className="font-mono-code">
+                  supabase/migrations/0001_initial_schema.sql
+                </code>{" "}
+                in your Supabase SQL Editor and configured your Vercel Environment
+                Variables.
+              </p>
+            </div>
+          )}
+          {children}
+        </div>
       </main>
     </div>
   );
