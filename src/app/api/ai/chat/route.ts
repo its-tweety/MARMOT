@@ -5,7 +5,6 @@ import {
   streamText,
   type UIMessage,
 } from "ai";
-import { google } from "@ai-sdk/google";
 import { getCurrentUser } from "@/core/auth/session";
 import { getDataStore } from "@/core/storage";
 import { buildLiveContext } from "@/core/ai/context-builder";
@@ -13,8 +12,19 @@ import { createMarmotAgentTools } from "@/core/ai/agent-tools";
 import {
   AI_STYLE_PRESETS,
   getDefaultAiModel,
+  inferProviderFromModelId,
+  normalizeResponseStyle,
+  normalizeThinkingLevel,
+  resolveEffectiveThinkingLevel,
   type AiResponseStyle,
+  type AiThinkingLevel,
 } from "@/core/ai/model-config";
+import {
+  formatFriendlyAiError,
+  getConfiguredAiProviders,
+  isAnyAiProviderConfigured,
+  resolveAiModel,
+} from "@/core/ai/provider";
 
 export const maxDuration = 60;
 
@@ -27,26 +37,19 @@ function extractPlainText(msg: UIMessage): string {
     .trim();
 }
 
-function formatAiError(err: unknown): string {
-  if (err instanceof Error) return err.message;
-  if (typeof err === "string") return err;
-  try {
-    return JSON.stringify(err);
-  } catch {
-    return "Unexpected AI provider error.";
-  }
-}
-
 export async function POST(request: Request) {
+  let activeModelId = "unknown";
+  let activeProvider = inferProviderFromModelId("gemini-3.8-flash");
+
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    if (!process.env.GOOGLE_GENERATIVE_AI_API_KEY) {
+    if (!isAnyAiProviderConfigured()) {
       return NextResponse.json(
         {
           error:
-            "GOOGLE_GENERATIVE_AI_API_KEY is not configured. Add it to .env.local or Vercel Environment Variables to enable live MARMOT AI chat.",
+            "No AI provider API key is configured. Add OPENROUTER_API_KEY and/or GOOGLE_GENERATIVE_AI_API_KEY to .env.local or Vercel Environment Variables.",
         },
         { status: 503 }
       );
@@ -58,6 +61,7 @@ export async function POST(request: Request) {
       colonyId?: string | null;
       modelId?: string | null;
       responseStyle?: AiResponseStyle;
+      thinkingLevel?: AiThinkingLevel;
     };
 
     const uiMessages = Array.isArray(body.messages) ? body.messages : [];
@@ -81,22 +85,33 @@ export async function POST(request: Request) {
       }
     }
 
-    const styleKey: AiResponseStyle =
-      body.responseStyle === "detailed" ? "detailed" : "concise";
+    const styleKey = normalizeResponseStyle(body.responseStyle);
+    const requestedThinking = normalizeThinkingLevel(body.thinkingLevel);
+    const effectiveThinking = resolveEffectiveThinkingLevel(
+      styleKey,
+      requestedThinking
+    );
     const preset = AI_STYLE_PRESETS[styleKey];
+
+    const configuredProviders = getConfiguredAiProviders();
+    const modelId =
+      body.modelId?.trim() || getDefaultAiModel(configuredProviders);
+    activeModelId = modelId;
+    activeProvider = inferProviderFromModelId(modelId);
+
+    const resolved = resolveAiModel(modelId, effectiveThinking);
 
     const systemPrompt = [
       "You are MARMOT (Minecraft Assistant Referred-as Modular Online Tool), an expert Minecraft & MineColonies advisor for a 2-player personal server.",
       "LANGUAGE RULE: Always reply in the SAME language the user writes in (e.g., respond in natural Italian if the user writes in Italian), while keeping official English Minecraft, MineColonies, building, worker, research, and mod names clear (e.g., Cookery / Chef's Kitchen, Warehouse, Structurize, Domum Ornamentum).",
       preset.styleInstruction,
-      "EFFICIENCY & TOOL RULE: You are strictly read-only. CONTEXT.md below ALREADY contains your active colony's buildings, levels, research, goals, citizen stats, installed mods, and the exact slugs of all wiki pages. Do NOT repeatedly search the wiki for slugs you already see in CONTEXT.md — call `read_wiki_page` directly if you need full details of 1-2 specific pages, or answer directly from CONTEXT.md when sufficient. Never make more than 2-3 tool calls before writing a clear, complete final answer.",
-      "ADVICE RULE: When asked what to do next or how to solve a bottleneck, consider Builder level caps, University prerequisites, Restaurant/Cookery food loops, Warehouse/Courier logistics, Hospital/Graveyard safety, and installed synergy mods.",
+      "EFFICIENCY & TOOL RULE: You are strictly read-only. CONTEXT.md below ALREADY contains your active colony's buildings, levels, active work orders, research, goals, citizen stats/skills/happiness breakdown, farm fields, raid history, installed mods, and the exact slugs of all wiki pages. Do NOT repeatedly search the wiki for slugs you already see in CONTEXT.md — call `read_wiki_page` directly if you need full details of 1-2 specific pages, or answer directly from CONTEXT.md when sufficient. Never make more than 2-3 tool calls before writing a clear, complete final answer.",
+      "ADVICE RULE: When asked what to do next or how to solve a bottleneck, cross-reference Builder level caps, University prerequisites, Restaurant/Cookery food loops, Warehouse/Courier logistics, citizen happiness modifiers (e.g., security, food, housing), citizen skills for optimal job assignments, Hospital/Graveyard safety, and installed synergy mods.",
       "Below is the live MARMOT CONTEXT.md manifest for this server workspace:",
       "",
       builtContext.markdown,
     ].join("\n");
 
-    const modelId = body.modelId?.trim() || getDefaultAiModel();
     const tools = createMarmotAgentTools({
       workspaceId: workspace.id,
       defaultColonyId: builtContext.activeColony?.colony.id ?? null,
@@ -105,16 +120,12 @@ export async function POST(request: Request) {
     const modelMessages = await convertToModelMessages(uiMessages);
 
     const result = streamText({
-      model: google(modelId),
+      model: resolved.model,
       temperature: preset.temperature,
       maxOutputTokens: preset.maxOutputTokens,
-      providerOptions: {
-        google: {
-          thinkingConfig: {
-            thinkingLevel: preset.thinkingLevel,
-          },
-        },
-      },
+      maxRetries: 2,
+      abortSignal: request.signal,
+      providerOptions: resolved.providerOptions,
       system: systemPrompt,
       messages: modelMessages,
       tools,
@@ -128,7 +139,10 @@ export async function POST(request: Request) {
         return {};
       },
       onError: ({ error }) => {
-        console.error(`[MARMOT AI] Stream error (${modelId}):`, error);
+        console.error(
+          `[MARMOT AI] Stream error (${resolved.provider}:${resolved.modelId}):`,
+          error
+        );
       },
       onFinish: async ({ text, steps }) => {
         if (!body.sessionId || !text.trim()) return;
@@ -153,15 +167,22 @@ export async function POST(request: Request) {
 
     return result.toUIMessageStreamResponse({
       onError: (error) => {
-        const msg = formatAiError(error);
-        console.error(`[MARMOT AI] UI stream error (${modelId}):`, error);
-        return `AI Error (${modelId}): ${msg}`;
+        const msg = formatFriendlyAiError(
+          error,
+          resolved.modelId,
+          resolved.provider
+        );
+        console.error(
+          `[MARMOT AI] UI stream error (${resolved.provider}:${resolved.modelId}):`,
+          error
+        );
+        return msg;
       },
     });
   } catch (err) {
     console.error("[MARMOT AI] Route error:", err);
     return NextResponse.json(
-      { error: formatAiError(err) },
+      { error: formatFriendlyAiError(err, activeModelId, activeProvider) },
       { status: 500 }
     );
   }
