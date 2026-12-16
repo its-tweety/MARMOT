@@ -1,0 +1,158 @@
+[
+  {
+    "id": "ancientathens",
+    "name": "Ancientathens",
+    "source": "official",
+    "description": "Official MineColonies Ancientathens architectural style pack.",
+    "buildingCount": 220
+  },
+  {
+    "id": "asian",
+    "name": "Asian",
+    "source": "official",
+    "description": "Traditional East Asian curved roofs, red accents, and tranquil garden courtyards."
+  },
+  {
+    "id": "byzantine",
+    "name": "Byzantine",
+    "source": "official",
+    "description": "Ornate Mediterranean sandstone, terracotta domes, and grand courtyards."
+  },
+  {
+    "id": "caledonia",
+    "name": "Caledonia",
+    "source": "official",
+    "description": "Official MineColonies Caledonia architectural style pack.",
+    "buildingCount": 154
+  },
+  {
+    "id": "cavern",
+    "name": "Cavern",
+    "source": "official",
+    "description": "Underground subterranean halls carved for mountain or deep-cave colonies."
+  },
+  {
+    "id": "colonial",
+    "name": "Colonial",
+    "source": "official",
+    "description": "Official MineColonies Colonial architectural style pack.",
+    "buildingCount": 140
+  },
+  {
+    "id": "darkoak",
+    "name": "Darkoak",
+    "source": "official",
+    "description": "Official MineColonies Darkoak architectural style pack.",
+    "buildingCount": 76
+  },
+  {
+    "id": "desertoasis",
+    "name": "Desert Oasis",
+    "source": "official",
+    "description": "Lush palm-framed sandstone villas tailored for desert biomes."
+  },
+  {
+    "id": "fortress",
+    "name": "Fortress",
+    "source": "official",
+    "description": "Interlocking stone-brick citadel blocks designed to snap together into a seamless walled medieval castle."
+  },
+  {
+    "id": "incan",
+    "name": "Incan",
+    "source": "official",
+    "description": "Stepped stone terraces and highland temple architecture inspired by the Andes."
+  },
+  {
+    "id": "jungletreetop",
+    "name": "Jungle Treetop",
+    "source": "official",
+    "description": "Elevated canopy walkways and jungle-wood platforms suspended above the jungle floor."
+  },
+  {
+    "id": "lostcity",
+    "name": "Lost City",
+    "source": "official",
+    "description": "Overgrown ancient ruins and mossy stone structures reclaimed by settlers."
+  },
+  {
+    "id": "medievaloak",
+    "name": "Medievaloak",
+    "source": "official",
+    "description": "Official MineColonies Medievaloak architectural style pack.",
+    "buildingCount": 106
+  },
+  {
+    "id": "medievalspruce",
+    "name": "Medievalspruce",
+    "source": "official",
+    "description": "Official MineColonies Medievalspruce architectural style pack.",
+    "buildingCount": 88
+  },
+  {
+    "id": "nordic",
+    "name": "Nordic",
+    "source": "official",
+    "description": "Official MineColonies Nordic architectural style pack.",
+    "buildingCount": 115
+  },
+  {
+    "id": "original",
+    "name": "Original",
+    "source": "official",
+    "description": "Official MineColonies Original architectural style pack.",
+    "buildingCount": 201
+  },
+  {
+    "id": "pagoda",
+    "name": "Pagoda",
+    "source": "official",
+    "description": "Official MineColonies Pagoda architectural style pack.",
+    "buildingCount": 184
+  },
+  {
+    "id": "shire",
+    "name": "Shire",
+    "source": "official",
+    "description": "Official MineColonies Shire architectural style pack.",
+    "buildingCount": 142
+  },
+  {
+    "id": "spacewars",
+    "name": "Space Wars",
+    "source": "stylecolonies",
+    "description": "Sci-fi outpost modules and metallic starbase structures from Stylecolonies."
+  },
+  {
+    "id": "steampunk",
+    "name": "Steampunk",
+    "source": "official",
+    "description": "Official MineColonies Steampunk architectural style pack.",
+    "buildingCount": 103
+  },
+  {
+    "id": "truedwarven",
+    "name": "Truedwarven",
+    "source": "official",
+    "description": "Official MineColonies Truedwarven architectural style pack.",
+    "buildingCount": 64
+  },
+  {
+    "id": "urbanbirch",
+    "name": "Urban Birch",
+    "source": "official",
+    "description": "Clean city-block birch and stone townhomes built for dense urban layouts."
+  },
+  {
+    "id": "urbansavanna",
+    "name": "Urban Savanna",
+    "source": "official",
+    "description": "Warm acacia and sandstone terraced architecture for savanna and arid biomes."
+  },
+  {
+    "id": "custom",
+    "name": "Custom / Modpack Style",
+    "source": "custom",
+    "description": "Any custom schematic pack or Stylecolonies pack installed on your server (specify custom style name)."
+  }
+]

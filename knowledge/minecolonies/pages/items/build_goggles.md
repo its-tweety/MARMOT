@@ -1,0 +1,13 @@
+# Build Goggles
+
+The Builder's Goggles are a helmet-slot item that lets you see what nearby structures will look like when they are finished being built or upgraded.
+
+Simply wear the Builder's Go
+
+---
+
+The Builder's Goggles are a helmet-slot item that lets you see what nearby structures will look like when they are finished being built or upgraded.
+
+## Using the Builder's Goggles
+
+Simply wear the Builder's Goggles in your helmet slot. Any structures that are currently under construction or queued for construction nearby will appear as a ghost of their completed form, giving you a preview of how they will look when your **Builder** is done.

@@ -1,0 +1,3 @@
+# Structurize Configuration
+
+---

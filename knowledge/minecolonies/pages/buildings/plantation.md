@@ -1,0 +1,82 @@
+# Plantation
+
+The Plantation is the place to go for any plants or non-farmland food that your colony may need.
+
+---
+
+The [Plantation](/minecolonies/wiki/buildings/plantation) is where the **Planter** will grow either sugar cane, bamboo, or cactus.
+
+The [Plantation](/minecolonies/wiki/buildings/plantation) its level determines how many crops the **Planter** can plant at a time.
+
+| Building Level | Crops Grown |
+| -------------- | ----------- |
+| 1              | 4           |
+| 2              | 8           |
+| 3              | 12          |
+| 4              | 16          |
+| 5              | 20          |
+
+The [Plantation](/minecolonies/wiki/buildings/plantation) is where the **Planter** will grow a variety of plants:
+
+- [Sugar Cane](https://minecraft.wiki/w/Sugar_Cane)
+- [Cactus](https://minecraft.wiki/w/Cactus)
+- [Bamboo](https://minecraft.wiki/w/Bamboo)
+- [Cocoa Beans](https://minecraft.wiki/w/Cocoa_Beans)
+- [Vine](https://minecraft.wiki/w/Vine)
+- [Kelp](https://minecraft.wiki/w/Kelp)
+- [Seagrass](https://minecraft.wiki/w/Seagrass)
+- [Sea Pickles](https://minecraft.wiki/w/Sea_Pickle)
+- [Glow Berries](https://minecraft.wiki/w/Glow_Berries)
+- [Weeping Vines](https://minecraft.wiki/w/Weeping_Vines)
+- [Twisting Vines](https://minecraft.wiki/w/Twisting_Vines)
+- Crimson Plants ([Crimson Roots](https://minecraft.wiki/w/Roots) and [Crimson Fungus](https://minecraft.wiki/w/Fungus))
+- Warped Plants ([Warped Roots](https://minecraft.wiki/w/Roots) and [Warped Fungus](https://minecraft.wiki/w/Fungus))
+
+Each plant is grown on fields, which can be schematics (part of your style pack) that the **Builder** can construct.
+However, these fields have different requirements as outlined on the [Schematics](/minecolonies/wiki/tutorials/schematics) page.
+
+> These do **not** work like [Farmer's Hut](/minecolonies/wiki/buildings/farmer) fields where you only have to place a scarecrow down!
+
+The [Plantation](/minecolonies/wiki/buildings/plantation) has a limit of fields, based on it's building level, as well as one accompanying research.
+
+| Building Level | Number of Fields | Number of Fields with "Crop Rotation" Research |
+| -------------- | ---------------- | ---------------------------------------------- |
+| 1              | 1                | 2                                              |
+| 2              | 1                | 2                                              |
+| 3              | 2                | 3                                              |
+| 4              | 2                | 3                                              |
+| 5              | 3                | 4                                              |
+
+The [Plantation](/minecolonies/wiki/buildings/plantation) is also limited by the amount of concurrent plants it can work on, so if you were to have a field of Sugar Cane and Cactus, those are two different plants.
+Unlike the field limit, this one does not increase by the research, meaning that - with the research unlocked - you will not be able to have four different kinds of fields.
+
+| Building Level | Number of Concurrent Plants |
+| -------------- | --------------------------- |
+| 1              | 1                           |
+| 2              | 1                           |
+| 3              | 2                           |
+| 4              | 2                           |
+| 5              | 3                           |
+
+The **Planter** can also craft paper, books, sugar, and anything made with bamboo. The **Planter** will only make these items when they have been taught the recipes, receive a request for an item, and have the needed materials.
+
+> **Note:** The **Planter** can only learn a certain amount of recipes per their hut level. 
+
+| Building Level | Number of Recipes |
+| -------------- | ----------------- |
+| 1              | 10                |
+| 2              | 20                |
+| 3              | 40                |
+| 4              | 80                |
+| 5              | 160               |
+
+## Interface
+
+- **Main Tab** — Shows hut level, assigned worker(s), build/upgrade/repair options, recall citizen button, and building inventory.
+- **Crafting Recipes Tab** — Teach, view, enable/disable, or remove crafting recipes handled by this worker (recipe capacity scales with hut level).
+- **Tasks Tab** — Displays active requests queued by the colony for this building and allows cancelling or prioritizing tasks.
+- **Fields Tab** — Assign or unassign farm/plantation fields to this worker.
+
+- **Recipe Mode:** This is unlocked by researching **Warehousemaster** (University Research) in the [University](/minecolonies/wiki/buildings/university). This changes how multiple recipes for the same item are prioritized.
+  - **Priority:** This is the default setting. The hut will try to use recipes that are higher up in their recipe list first.
+  - **Warehouse Stock:** The hut will look in the warehouse first to see what resource you have more of before deciding what recipe it will use.

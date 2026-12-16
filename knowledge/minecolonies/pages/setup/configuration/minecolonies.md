@@ -1,0 +1,3 @@
+# MineColonies Configuration
+
+---
