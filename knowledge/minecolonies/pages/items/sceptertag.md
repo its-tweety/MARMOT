@@ -1,0 +1,29 @@
+# Sceptertag
+
+The Tag Tool is a creative-only item used to help build custom schematics. It allows "tags" (specific words or phrases) to be attached to specific blocks in the schematic. Any tag 
+
+---
+
+The Tag Tool is a creative-only item used to help build custom [schematics](/minecolonies/wiki/tutorials/schematics). It allows "tags" (specific words or phrases) to be attached to specific blocks in the schematic. Any tag can be attached to any block, but only specific ones will do something. Some building types require specific tags in order to function correctly, while others are optional.
+
+## Using the Tag Tool
+
+1. Shift-right-click the anchor block of the schematic that you want to view or edit. This will highlight it with a red border and make the associated tags visible.
+
+    * For a building with a hut block (also including the fields), the hut block is the anchor block.
+    * For an upgradeable decoration, the **Minecolonies/Decorationcontroller** is the anchor block.
+    * For any other decoration, you must place a **Structurize/Blocktagsubstitution** as the anchor block.
+
+2. While you are holding the tag tool, you will see all existing tags overlaying their blocks in-world, and they will be highlighted with a white border.
+
+3. Right-click the tag tool in the air to open its GUI. This allows you to type in the tag that you want to apply or remove. Close the GUI afterwards. The GUI also shows a list of all currently tagged blocks.
+
+4. Left-click on a block to apply the current tag to that block. Left-click again to remove the tag.
+
+    * It is possible (although unusual) for a single block to have multiple tags. To remove a tag it must be the current tag entered in the GUI.
+
+5. When finished, use the **Structurize/Sceptersteel** to save the schematic, including the tags. Tags will only take effect if the anchor block for the scan is the same anchor used to store the tags. (When there is only one anchor block in the scan area, it will be selected automatically; if you are including multiple hut blocks in a single schematic then you may need to select the right one manually.)
+
+## Tags
+
+For a full reference of available tags and their effects, see the [Schematic Design](/wiki/tutorials/schematics/schematic-design#building-requirements) page.

@@ -1,0 +1,356 @@
+# Schematic Design
+
+This page covers the rules and conventions for designing schematics for style packs, including hut naming, supply camps and ships, building requirements, Plantation fields, minesha
+
+---
+
+This page covers the rules and conventions for designing schematics for style packs, including hut naming, supply camps and ships, building requirements, **Plantation** fields, mineshafts, and quarries.
+
+## Custom Huts
+
+To create new hut schematics, there are some rules you must follow:
+
+- The scans **must** have the same footprint (x, y, and z) for each level of the hut.
+- The scans must contain the hut's block (e.g. the [Builder's Hut](/minecolonies/wiki/buildings/builder) block for a [Builder's Hut](/minecolonies/wiki/buildings/builder) hut).
+- The hut block must be in exactly the same position and have the same rotation across all levels.
+
+Ensure you are building your custom hut outside of any colony borders. When placing the hut block inside the custom schematic, shift+right-click to place it without activating it. Then you can scan and save the schematic.
+
+The scan filenames must follow the naming convention `{StyleName}/{HutName}{HutLevel}.blueprint`. For example, for the [Builder's Hut](/minecolonies/wiki/buildings/builder) with the MyOwn style:
+
+*myown/builder1.blueprint*
+*myown/builder2.blueprint*
+*myown/builder3.blueprint*
+*myown/builder4.blueprint*
+*myown/builder5.blueprint*
+
+- **Note:** In the **Structurize/Sceptergold**, the extension is hidden. The maximum level is 5 (except for the [Tavern](/minecolonies/wiki/buildings/tavern), whose max level is 3).
+
+Alternative designs can be placed under a style name like "myownalternative", or a subfolder like `myown/alt/*`.
+
+Once ready, move the `myown` folder into the blueprints folder and start your game. You should be able to see it with the build tool.
+
+The naming for buildings is not strict anymore. The only requirements are that names are consistent, end with the hut level number, and use only lowercase letters (avoid capitals, spaces, or other punctuation). Alternate designs can have a different name entirely. For example, if you named the level 1 [Builder's Hut](/minecolonies/wiki/buildings/builder) "builder1", an alternative could be called "altbuilder1" or "builderalt1" or even "constructionworker1".
+
+Don't put numbers anywhere in the name except right at the end for the level. For example, "alt1builder1" won't work as expected.
+
+Once ready, you need to package them into a [style pack](style-packs). The schematics are visible in the build tool without the hut block, but you can't view them in survival mode (their button is greyed out with an error message indicating you need to have the hut block).
+
+> **Note:** Remember that you need the appropriate hut block in your inventory to be able to see the schematics in the build tool.
+
+## Hut Filenames
+
+Here is a full list of the building names. Please note: *do not use capital letters in hut names*.
+
+The table below lists the default building names. As previously noted, you don't need to stick to these names as long as you're consistent at each level.
+
+| Level 1        | Level 2        | Level 3        | Level 4        | Level 5        |
+| :------------- | :------------- | :------------- | :------------- | :------------- |
+| archery1       | archery2       | archery3       | archery4       | archery5       |
+| alchemist1     | alchemist2     | alchemist3     | alchemist4     | alchemist5     |
+| baker1         | baker2         | baker3         | baker4         | baker5         |
+| barracks1      | barracks2      | barracks3      | barracks4      | barracks5      |
+| barrackstower1 | barrackstower2 | barrackstower3 | barrackstower4 | barrackstower5 |
+| beekeeper1     | beekeeper2     | beekeeper3     | beekeeper4     | beekeeper5     |
+| blacksmith1    | blacksmith2    | blacksmith3    | blacksmith4    | blacksmith5    |
+| builder1       | builder2       | builder3       | builder4       | builder5       |
+| chickenherder1 | chickenherder2 | chickenherder3 | chickenherder4 | chickenherder5 |
+| citizen1       | citizen2       | citizen3       | citizen4       | citizen5       |
+| combatacademy1 | combatacademy2 | combatacademy3 | combatacademy4 | combatacademy5 |
+| composter1     | composter2     | composter3     | composter4     | composter5     |
+| concretemixer1 | concretemixer2 | concretemixer3 | concretemixer4 | concretemixer5 |
+| cook1          | cook2          | cook3          | cook4          | cook5          |
+| cowboy1        | cowboy2        | cowboy3        | cowboy4        | cowboy5        |
+| crusher1       | crusher2       | crusher3       | crusher4       | crusher5       |
+| deliveryman1   | deliveryman2   | deliveryman3   | deliveryman4   | deliveryman5   |
+| dyer1          | dyer2          | dyer3          | dyer4          | dyer5          |
+| enchanter1     | enchanter2     | enchanter3     | enchanter4     | enchanter5     |
+| farmer1        | farmer2        | farmer3        | farmer4        | farmer5        |
+| fisherman1     | fisherman2     | fisherman3     | fisherman4     | fisherman5     |
+| fletcher1      | fletcher2      | fletcher3      | fletcher4      | fletcher5      |
+| florist1       | florist2       | florist3       | florist4       | florist5       |
+| glassblower1   | glassblower2   | glassblower3   | glassblower4   | glassblower5   |
+| graveyard1     | graveyard2     | graveyard3     | graveyard4     | graveyard5     |
+| guardtower1    | guardtower2    | guardtower3    | guardtower4    | guardtower5    |
+| hospital1      | hospital2      | hospital3      | hospital4      | hospital5      |
+| library1       | library2       | library3       | library4       | library5       |
+| lumberjack1    | lumberjack2    | lumberjack3    | lumberjack4    | lumberjack5    |
+| mechanic1      | mechanic2      | mechanic3      | mechanic4      | mechanic5      |
+| miner1         | miner2         | miner3         | miner4         | miner5         |
+| mysticalsite1  | mysticalsite2  | mysticalsite3  | mysticalsite4  | mysticalsite5  |
+| netherworker1  | netherworker2  | netherworker3  | netherworker4  | netherworker5  |
+| plantation1    | plantation2    | plantation3    | plantation4    | plantation5    |
+| rabbithutch1   | rabbithutch2   | rabbithutch3   | rabbithutch4   | rabbithutch5   |
+| sawmill1       | sawmill2       | sawmill3       | sawmill4       | sawmill5       |
+| school1        | school2        | school3        | school4        | school5        |
+| shepherd1      | shepherd2      | shepherd3      | shepherd4      | shepherd5      |
+| sifter1        | sifter2        | sifter3        | sifter4        | sifter5        |
+| smeltery1      | smeltery2      | smeltery3      | smeltery4      | smeltery5      |
+| stonemason1    | stonemason2    | stonemason3    | stonemason4    | stonemason5    |
+| stonesmeltery1 | stonesmeltery2 | stonesmeltery3 | stonesmeltery4 | stonesmeltery5 |
+| swineherder1   | swineherder2   | swineherder3   | swineherder4   | swineherder5   |
+| tavern1        | tavern2        | tavern3        | N/A            | N/A            |
+| townhall1      | townhall2      | townhall3      | townhall4      | townhall5      |
+| university1    | university2    | university3    | university4    | university5    |
+| warehouse1     | warehouse2     | warehouse3     | warehouse4     | warehouse5     |
+
+## Custom Supply Ships and Camps
+
+The process for custom **Supply Camp And Ship** is slightly different:
+
+| Camp or Ship | File Name and Path                                |
+| ------------ | ------------------------------------------------- |
+| Camp         | structurize/schematics/supplycamp/myownsupplycamp |
+| Ship         | structurize/schematics/supplyship/myownsupplyship |
+
+So, for example, the path would be `structurize/schematics/wildwest/builder1` for the [Builder's Hut](/minecolonies/wiki/buildings/builder) level 1 and `structurize/schematics/supplycamp/wildwestsupplycamp` for the supply camp.
+
+| Camp or Ship | File Name and Path                                      |
+| ------------ | ------------------------------------------------------- |
+| Camp         | blueprints/<myownstyle>/decorations/supplies/supplycamp |
+| Ship         | blueprints/<myownstyle>/decorations/supplies/supplyship |
+| Nether Ship  | blueprints/<myownstyle>/decorations/supplies/nethership |
+
+So, for example, the path would be `blueprints/wildwest/fundamentals/builder1` for the [Builder's Hut](/minecolonies/wiki/buildings/builder) level 1 and `blueprints/wildwest/decorations/supplies/supplycamp` for the supply camp.
+
+Because these have fixed names, you can't have more than one per style and type.
+
+### Supply Camp/Ship Content Requirements
+
+Supply camps and ships have a set of rules they must adhere to, as their placement is free in the world:
+
+**Size:** Maximum 32x32 blocks
+
+**Materials:**
+- Place up to two stacks (in total) of the two or three most used materials in lower building levels, e.g. Cobblestone, Oak logs and Diorite.
+- 12 White wool for beds
+- Other low-level materials are fine; keep their amount in moderation (less than 32), or use blocks made in the Architect's Cutter instead
+- No high-end/valuable materials (nether/end/prismarine/sea lanterns/diamonds/iron)
+- No unique blocks like bells, sponges, or enchanted books
+- More valuable blocks like bookshelves are allowed, but keep them in small amounts (<=4)
+- Hide 1 gold (or raw gold) and 1 coal block in the camp (not visible)
+
+**Utilities:**
+- Add an **Domum Ornamentum/Architectscutter**
+- Add a **Minecraft/Crafting Table**
+- Add a **Minecraft/White Bed**
+- Add wooden tools
+- Add **Structurize/Sceptergold** and [Town Hall](/minecolonies/wiki/buildings/townhall) item into one of the storage blocks
+
+**Saplings:** Two different variants, for the main wooden material of the lower levels (6-8 saplings each)
+
+**Crops:** Only wheat/wheat seeds; can mix in 1-2 durum
+
+**Food:**
+- 32 **Minecraft/Bread**
+- 16 **Minecraft/Cooked Porkchop** OR 8 of some tier 1 MineColonies food items
+- 16 **Minecraft/Baked Potato**
+- 16 **Minecraft/Cooked Beef**
+
+Apply a `groundlevel` tag using the **Structurize/Sceptertag** on the floor level (any block).
+
+## Schematic Requirements
+
+### Common Requirements
+
+These apply to both huts and decorations.
+
+**Tags:**
+- `groundlevel` on exactly one block at the nominal ground level of the schematic. This affects how the **Structurize/Sceptergold** aligns the schematic when placed. If not specified, the block directly below the anchor block is assumed to be the ground level. It is recommended to always specify this explicitly.
+- `invisible` directly on the anchor block. Marks the schematic as invisible to normal players in survival mode. Intended for schematics that are only meant to be built as children of another building or decoration.
+
+### Hut Requirements
+
+These apply to hut schematics only.
+
+**Blocks:**
+- Any number of **Minecolonies/Blockminecoloniesrack** blocks for additional storage
+
+**Tags:**
+- `building_sign` on any sign-compatible block. The block will display the building's name and updates automatically.
+- `job=<jobid>` directly on the hut block. Restricts the building to only accept a worker of the specified job ID. For example, `job=miner` or `job=quarrier` on a [Mine](/minecolonies/wiki/buildings/miner) block.
+- Any number of `sit_in` tags for **indoor** sitting positions for leisure time. Commonly on stairs or slabs.
+- Any number of `sit_out` tags for **outdoor** sitting positions for leisure time. Commonly on stairs or slabs.
+- Any number of `stand_in` tags for **indoor** standing positions for leisure time.
+- Any number of `stand_out` tags for **outdoor** standing positions for leisure time.
+
+### Per-Hut Requirements
+
+> *Refer to the University Research & Building Level requirements in MARMOT's Research Tracker.*
+
+All huts may include any number of **Minecolonies/Blockminecoloniesrack** blocks to act as additional storage. The amount you include varies per building and level.
+
+### Decoration Requirements
+
+These apply to decoration schematics only.
+
+**Tags:**
+- `leisure` directly on the **Minecolonies/Decorationcontroller**. Marks the decoration as a leisure site that colonists will visit when idle. Colonists will wander around and optionally use any `sit_in`, `sit_out`, `stand_in`, and `stand_out` tags present.
+
+## Level Requirements
+
+### Overworld Styles
+
+| Level   | Requirements         |
+| ------- | -------------------- |
+| Level 1 | Very Easy - Wooden   |
+| Level 2 | Easy - Iron          |
+| Level 3 | Medium - Nether      |
+| Level 4 | Difficult - Ocean    |
+| Level 5 | Very Difficult - End |
+
+### Nether Styles
+
+| Level   | Requirements         |
+| ------- | -------------------- |
+| Level 1 | Very Easy - Nether   |
+| Level 2 | Easy - Rarer Nether  |
+| Level 3 | Medium - Overworld   |
+| Level 4 | Difficult - Ocean    |
+| Level 5 | Very Difficult - End |
+
+## Upgradable Decoration Schematics
+
+Add the **Minecolonies/Decorationcontroller** somewhere in the schematic with the name of the schematic, where you'll put it in the file directory, and its level. Make sure to actually put the decoration in that file path, but only after scanning. Don't include the path in the scan name.
+
+Put the **Minecolonies/Decorationcontroller** somewhere in the schematic, and make sure the name of the schematic ends with a number while scanning. The decoration controller will automatically find the decoration in the same folder with the next number.
+
+Contrary to the image below, you don't need to enter anything into the decoration controller's GUI before scanning anymore, but the rest of the image is still useful.
+
+![Upgradable Decos](../../../../assets/images/wiki/tutorial/upgradabledecos.png)
+
+## Custom Mineshafts
+
+The size must be 9 x 4 x 9 blocks. They must be named and oriented exactly the same (i.e. do not rotate at all) as in the default style pack. Be careful, the names aren't entirely consistent with the layout, so make careful note of which is which. Use an existing style pack as a template along with the **Structurize/Sceptersteel** to create the blueprints.
+
+The custom mineshafts need to be at `schematics/yourstyle/miner/*`.
+
+The custom mineshafts need to be at `blueprints/yourstyle/infrastructure/mineshafts/`.
+
+It's recommended to use the **Structurize/Blocktagsubstitution** to make the mineshafts `invisible`. Take care that the anchor is in the same position as in the original mineshafts, at the very center bottom block.
+
+## Custom **Quarries**
+
+The [Quarry](/minecolonies/wiki/buildings/quarry) is split into a "top part" and a "bottom part". Both parts only have one level each (but unlike decorations, are expected to still include the level number in the filename).
+
+The **top part** is constructed by the **Builder** and is the part outside of the quarry pit, including decorative walls, fences, cranes, racks, etc. This contains the actual [Quarry](/minecolonies/wiki/buildings/quarry) hut block itself, which should almost always be on the second y-level up from the bottom (i.e. the bottom layer is the ground level, then the hut is on the next layer up).
+
+The **bottom part** is constructed by the **Quarrier** and is the actual quarry pit itself, consisting mostly of placeholders, air blocks, and decorative elements. While you can set the anchor manually, it's recommended to use a **Structurize/Blocktagsubstitution**. The anchor should normally be at the very top layer. It's also recommended to tag this as `invisible` to avoid cluttering the build menu, since it usually doesn't make sense to let it be built as a standalone decoration.
+
+The top parts must be named `simplequarry1` and `mediumquarry1`, and the corresponding bottom parts are `simplequarryshaft1` and `mediumquarryshaft1`.
+
+The top part can be in any folder and under any name (and you can have more than one alternate), but the canonical names are `infrastructure/mineshafts/simplequarry1` and `infrastructure/mineshafts/mediumquarry1`. Players will usually expect to find them in this folder.
+
+The bottom part should usually be in the same folder with the matching name but with `shaft` before the number, e.g. `infrastructure/mineshafts/simplequarryshaft1` and `infrastructure/mineshafts/mediumquarryshaft1`.
+
+Alternatively, you can put a `shaft=` tag on the top part's [Quarry](/minecolonies/wiki/buildings/quarry) block to specify a different name, e.g. `shaft=bighole1` to look for `bighole1` in the same folder as the quarry, or `shaft=decorations/quarrypit1` to look in a different folder.
+
+When built, the two schematics are aligned such that the anchor of the bottom part is exactly two blocks below the anchor of the top part. You should carefully align them when designing. It may be helpful to build them directly on top of each other and simply scan them as two separate parts.
+
+It is permitted for the [Quarry](/minecolonies/wiki/buildings/quarry) to be a slightly different size from the default versions, but it's strongly encouraged (for game balance reasons) to make each one approximately the same size as the originals, and in particular to have the same amount of air blocks in the bottom part, since this affects the final yield of cobblestone or other stone.
+
+## **Plantation** Fields
+
+In 1.19.2 and beyond, the plantation has been changed to include fields, just like the **Farmer**. However, unlike the **Farmer**, these fields can be completely free-form and created by the style designer. Each field has certain requirements for the **Planter** to work successfully.
+
+Each plant has 2 separate tags: a field tag and a work tag. Field tags are given to the plantation field block to define what plants this field handles. The work tag is given to positions based on the implementation of the field.
+
+A field can have as many field tags as you want, but not two of the same.
+
+| Plant          | Field tag       | Work tag        | Maximum work tags                         |
+| -------------- | --------------- | --------------- | ----------------------------------------- |
+| Sugar cane     | sugar_field     | sugar           | 20                                        |
+| Cactus         | cactus_field    | cactus          | 20                                        |
+| Bamboo         | bamboo_field    | bamboo          | 20                                        |
+| Cocoa          | cocoa_field     | cocoa           | 5 (totalling 20 positions; details below) |
+| Vine           | vine_field      | vine            | 20                                        |
+| Kelp           | kelp_field      | kelp            | 20                                        |
+| Seagrass       | seagrass_field  | seagrass        | 121 (11 x 11 area)                        |
+| Sea Pickles    | seapickle_field | seapickle       | 10                                        |
+| Glow Berries   | glowb_field     | glowb_vine      | 20                                        |
+| Weeping Vines  | weepv_field     | weepv_vine      | 20                                        |
+| Twisting Vines | twistv_field    | twistv_vine     | 20                                        |
+| Crimson Plants | crimsonp_field  | crimsonp_ground | 121 (11 x 11 area)                        |
+| Warped Plants  | warpedp_field   | warpedp_ground  | 121 (11 x 11 area)                        |
+
+The **Planter** will always attempt to walk to any adjacent air block around the planting position. If none of the adjacent positions are air, the planter will attempt to walk to the block itself. This prevents the **Planter** from standing on the block itself whilst placing a block like cactus, after which the **Planter** would be standing inside of the plant.
+
+> **Note:** Make sure that the **Planter** can always get within about 4 blocks of the desired position. If not, they will teleport around to reach the position, which may not always work.
+
+> **Note:** Kelp is an exception to this behaviour. To prevent **Planters** from diving into the water, the **Planter** will walk to the first air block above the work-tagged block and look up 26 blocks from the work-tagged block. If this is not possible, they will not be able to harvest this plant, so ensure there is air above the water above the work-tagged block.
+>
+> ![Kelp field movement explanation](../../../../assets/images/wiki/misc/planter_kelp_explanation.png)
+>
+> - The red X is the position where the **Planter** will walk to in the example image.
+> - The blue X is the position where the work tag of the block is.
+
+For downwards-growing plants, the **Planter** will attempt to stand above the work-tagged block and harvest below them. Make sure the **Planter** can reach the top of the stem.
+
+### Vertically Growing Plants (Upwards and Downwards)
+
+A "vertically growing plant" is a plant that grows in a single line, either upwards or downwards; for example, Sugar Cane grows upwards. These plants always break fully when their root blocks are broken. The **Planter** will break them at the second block from the root.
+
+Each of these plants has a minimum and sometimes a maximum growth height. The **Planter** can only harvest them when they reach the minimum. If plants have a maximum height, the **Planter** will have an increasingly higher chance to harvest the taller the plant gets. Plants are only required to grow to the minimum height within the bounds of the schematic.
+
+| Plant          | Minimum height | Maximum height |
+| -------------- | -------------- | -------------- |
+| Sugar cane     | 3              | N/A            |
+| Cactus         | 3              | N/A            |
+| Bamboo         | 6              | 16             |
+| Kelp           | 2              | 25             |
+| Glowberries    | 3              | N/A            |
+| Weeping vines  | 2              | 25             |
+| Twisting vines | 2              | 25             |
+
+### Treeside Plants
+
+Treeside plants grow directly on the sides of trees. For these plants, you only need to tag the tree's stem; the working positions will automatically be set to every horizontally adjacent block of the tagged stem. Currently this is only used for Cocoa beans.
+
+Note that this means the number of tags you can place is the number of working positions divided by 4.
+
+### Bonemealed Fields
+
+Bonemealed fields tell the **Planter** to use bonemeal somewhere on the ground to grow plants as if the player had used bonemeal.
+
+The number of planting positions on these fields is usually unlimited because bonemealing the ground has a set area of effect. However, it is suggested not to make the fields too large; an area around 7x7 is recommended.
+
+| Plant          | Work tag location                                                                                                                                                                                                                                                                     |                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Seagrass       | The block directly below the water should be tagged; the **Planter** will bonemeal the tagged block itself. Red Xs are where the **Planter** will attempt to walk. Blue Xs are the blocks tagged with the work tag.                                 | ![Seagrass explanation](../../../../assets/images/wiki/misc/planter_seagrass_explanation.png)     |
+| Sea pickles    | The block directly below the water should be tagged. The **Planter** will initially place the pickles, then bonemeal them to let them grow. Red Xs are where the **Planter** will attempt to walk. Blue Xs are the blocks tagged with the work tag. | ![Sea Pickle explanation](../../../../assets/images/wiki/misc/planter_seapickles_explanation.png) |
+| Crimson plants | Tag all the nylium ground blocks where the plants are supposed to grow.                                                                                                                                                                                                               |                                                                                                   |
+| Warped plants  | Tag all the nylium ground blocks where the plants are supposed to grow.                                                                                                                                                                                                               |                                                                                                   |
+
+### Percentage-based Harvesting
+
+Percentage-based harvesting fields will attempt to place a minimum percentage of plants down on given spots. These plants, such as vines, then naturally spread to their surroundings without the player's help. The **Planter** has no involvement in this spreading process.
+
+| Plant | Tag location                                                                                                    |
+| ----- | --------------------------------------------------------------------------------------------------------------- |
+| Vine  | Tag all the positions where the vines themselves can spread to, NOT the blocks where the vines are attached to. |
+
+## Tips on Building
+
+### Do
+
+- Make all levels of a hut have the same footprint for x, y, and z
+- Place the hut block in the same location with the same rotation
+- Make sure all **Minecolonies/Blockminecoloniesrack** and furnaces are in the same location through all levels (to prevent their contents spilling out when they're moved)
+- Use **Placeholderblocks** where you want to keep any existing block (including from level to level), like the [Barracks Tower](/minecolonies/wiki/buildings/barrackstower) in the [Barracks](/minecolonies/wiki/buildings/barracks) schematic
+- Use **Placeholderblocks** at or below ground level
+- Place a `groundlevel` tag at ground level if your hut isn't sitting directly on the ground
+- Use only vanilla blocks or Structurize blocks (for official styles)
+- Use a Written Book on a lectern if you want to include some instructions. Keep a copy of the original book and quill elsewhere so you can edit it for pack updates.
+- If you do use blocks from additional mods and your buildings would look wrong if those blocks simply vanished, list the mod's id in your pack.json
+
+### Don't
+
+- Use unobtainable items in builds (no command blocks, petrified wood, infested blocks, or mob heads including player heads)
+- Change someone else's style (officially) unless specifically asked to do so
+- Rename schematics after scanning
+- Rename, move, or delete existing buildings after a style pack has been released (it will cause problems for existing colonies)
+- Use capital letters, punctuation, or spaces in your schematic names; all lower-case is preferred
+- Put a number anywhere in the schematic name except right at the end to indicate level
+- Put a unique item (something with special data, such as a written book or a patterned banner) into an item frame, chest, or other container (lecterns are ok). Also avoid putting complex-dyed armor anywhere. Single-dyed is ok but remember that the player will have to figure out and duplicate it.
+- Use Tag Anchor blocks in schematics that have a Decoration Controller or a Hut Block
+- Do NOT use any protected iconography under any circumstances. Examples include the Red Cross, the Red Crescent and the Red Crystal.

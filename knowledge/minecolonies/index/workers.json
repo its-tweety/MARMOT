@@ -1,0 +1,718 @@
+[
+  {
+    "id": "alchemist",
+    "name": "Alchemist",
+    "plural": "Alchemists",
+    "type": "crafter",
+    "description": "The Alchemist will brew potions, harvest netherwart and harvest mistletoe.",
+    "primaryBuilding": "alchemist",
+    "primaryTrait": {
+      "name": "Dexterity",
+      "effect": "Faster brewing"
+    },
+    "secondaryTrait": {
+      "name": "Mana",
+      "effect": "Able to use more brewing stands"
+    }
+  },
+  {
+    "id": "archer",
+    "name": "Archer",
+    "plural": "Archers",
+    "type": "guard",
+    "description": "The Archer is your primary ranged guard, they require a bow, and optionally arrows and armor.",
+    "primaryBuilding": "guardtower",
+    "primaryTrait": {
+      "name": "Agility",
+      "effect": "More damage"
+    },
+    "secondaryTrait": {
+      "name": "Adaptability",
+      "effect": "Greater range"
+    }
+  },
+  {
+    "id": "baker",
+    "name": "Baker",
+    "plural": "Bakers",
+    "type": "crafter",
+    "description": "The Baker will make several products like bread, cookies, pastries, pies and so forth.",
+    "primaryBuilding": "baker",
+    "primaryTrait": {
+      "name": "Knowledge",
+      "effect": "Increases chance of decreasing materials needed"
+    },
+    "secondaryTrait": {
+      "name": "Dexterity",
+      "effect": "Faster crafting and smelting"
+    }
+  },
+  {
+    "id": "beekeeper",
+    "name": "Beekeeper",
+    "plural": "Beekeepers",
+    "type": "animals",
+    "description": "The Beekeeper looks after your bees, they are responsible for breeding your bees whilst also harvesting their honey and honeycombs.",
+    "primaryBuilding": "beekeeper",
+    "primaryTrait": {
+      "name": "Dexterity",
+      "effect": "Determines chance of being stung"
+    },
+    "secondaryTrait": {
+      "name": "Adaptability",
+      "effect": "Affects wait time between checking hives"
+    }
+  },
+  {
+    "id": "blacksmith",
+    "name": "Blacksmith",
+    "plural": "Blacksmiths",
+    "type": "crafter",
+    "description": "The Blacksmith is responsible for creating tools and armor of any material for your colonists.",
+    "primaryBuilding": "blacksmith",
+    "primaryTrait": {
+      "name": "Strength",
+      "effect": "Faster crafting"
+    },
+    "secondaryTrait": {
+      "name": "Focus",
+      "effect": "Increases chance of decreasing materials needed"
+    }
+  },
+  {
+    "id": "builder",
+    "name": "Builder",
+    "plural": "Builders",
+    "type": "other",
+    "description": "The Builder is the most vital worker in your colony, the Builder will construct any other building and is the first building you need in your colony.",
+    "primaryBuilding": "builder",
+    "primaryTrait": {
+      "name": "Adaptability",
+      "effect": "Faster block placing"
+    },
+    "secondaryTrait": {
+      "name": "Athletics",
+      "effect": "Faster block breaking"
+    }
+  },
+  {
+    "id": "carpenter",
+    "name": "Carpenter",
+    "plural": "Carpenters",
+    "type": "crafter",
+    "description": "The Carpenter can craft nearly all wooden materials there are.",
+    "primaryBuilding": "sawmill",
+    "primaryTrait": {
+      "name": "Knowledge",
+      "effect": "Increases chance of decreasing materials needed"
+    },
+    "secondaryTrait": {
+      "name": "Dexterity",
+      "effect": "Faster crafting"
+    }
+  },
+  {
+    "id": "cavalry",
+    "name": "Cavalry",
+    "plural": "Cavalry",
+    "type": "guard",
+    "description": "Cavalry are mounted fighters, fast and tough but vulnerable to ranged attacks.",
+    "primaryBuilding": "stable",
+    "primaryTrait": {
+      "name": "Adaptability",
+      "effect": "Increased health and resilience"
+    },
+    "secondaryTrait": {
+      "name": "Athletics",
+      "effect": "Faster attack speed"
+    }
+  },
+  {
+    "id": "chef",
+    "name": "Chef",
+    "plural": "Chefs",
+    "type": "crafter",
+    "description": "The Chef will create food in the Cookery that can be sent to Restaurants to feed your citizens.",
+    "primaryBuilding": "kitchen",
+    "primaryTrait": {
+      "name": "Creativity",
+      "effect": "Faster cook time"
+    },
+    "secondaryTrait": {
+      "name": "Knowledge",
+      "effect": "Increases chance of decreasing materials needed"
+    }
+  },
+  {
+    "id": "chickenherder",
+    "name": "Chicken Farmer",
+    "plural": "Chicken Farmers",
+    "type": "animals",
+    "description": "The Chicken Farmer is responsible for herding your chickens.",
+    "primaryBuilding": "chickenherder",
+    "primaryTrait": {
+      "name": "Adaptability",
+      "effect": "Greater chance to pick up eggs/meat/feathers"
+    },
+    "secondaryTrait": {
+      "name": "Agility",
+      "effect": "Greater chance to successfully hit chicken"
+    }
+  },
+  {
+    "id": "composter",
+    "name": "Composter",
+    "plural": "Composters",
+    "type": "gatherer",
+    "description": "The Composter is responsible for recycling organic materials into compost, which can be used by Farms, Plantations and Florists to more efficiently work.",
+    "primaryBuilding": "composter",
+    "primaryTrait": {
+      "name": "Stamina",
+      "effect": "Faster composting"
+    },
+    "secondaryTrait": {
+      "name": "Athletics",
+      "effect": "Faster barrel filling"
+    }
+  },
+  {
+    "id": "concretemixer",
+    "name": "Concrete Mixer",
+    "plural": "Concrete Mixers",
+    "type": "crafter",
+    "description": "The Concrete Mixer is responsible for creating concrete powder and concrete in your colony.",
+    "primaryBuilding": "concretemixer",
+    "primaryTrait": {
+      "name": "Stamina",
+      "effect": "Faster concrete harvesting"
+    },
+    "secondaryTrait": {
+      "name": "Dexterity",
+      "effect": "Faster concrete crafting"
+    }
+  },
+  {
+    "id": "cook",
+    "name": "Cook",
+    "plural": "Cooks",
+    "type": "crafter",
+    "description": "The Cook is responsible for cooking food for the customers in the Restaurant.",
+    "primaryBuilding": "cook",
+    "primaryTrait": {
+      "name": "Adaptability",
+      "effect": "Faster cook time"
+    },
+    "secondaryTrait": {
+      "name": "Knowledge",
+      "effect": "Increases chance of decreasing materials needed"
+    }
+  },
+  {
+    "id": "courier",
+    "name": "Courier",
+    "plural": "Couriers",
+    "type": "other",
+    "description": "The Courier is a vital worker for the automation of your colony, Couriers are employed by the Warehouse to ensure items are brought around your colony.",
+    "primaryBuilding": "deliveryman",
+    "primaryTrait": {
+      "name": "Agility",
+      "effect": "Faster run speed"
+    },
+    "secondaryTrait": {
+      "name": "Adaptability",
+      "effect": "More huts visited on each trip"
+    }
+  },
+  {
+    "id": "cowboy",
+    "name": "Cowhand",
+    "plural": "Cowhands",
+    "type": "animals",
+    "description": "The Cowhand is responsible for herding your cows.",
+    "primaryBuilding": "cowboy",
+    "primaryTrait": {
+      "name": "Athletics",
+      "effect": "More damage per attack"
+    },
+    "secondaryTrait": {
+      "name": "Stamina",
+      "effect": "Cows grow up faster"
+    }
+  },
+  {
+    "id": "crusher",
+    "name": "Crusher",
+    "plural": "Crushers",
+    "type": "crafter",
+    "description": "The Crusher will crush certain blocks into other blocks, like cobblestone into gravel, allowing your colony access to new materials.",
+    "primaryBuilding": "crusher",
+    "primaryTrait": {
+      "name": "Stamina",
+      "effect": "Decreases chance of sickness"
+    },
+    "secondaryTrait": {
+      "name": "Strength",
+      "effect": "Faster work speed"
+    }
+  },
+  {
+    "id": "healer",
+    "name": "Doctor",
+    "plural": "Doctors",
+    "type": "other",
+    "description": "The Doctor works in your Hospital to treat patients coming to the Hospital.",
+    "primaryBuilding": "hospital",
+    "primaryTrait": {
+      "name": "Mana",
+      "effect": "Faster walking between beds"
+    },
+    "secondaryTrait": {
+      "name": "Knowledge",
+      "effect": "Increases chance of decreasing materials needed"
+    }
+  },
+  {
+    "id": "druid",
+    "name": "Druid",
+    "plural": "Druids",
+    "type": "guard",
+    "description": "The Druid is your support guard, they need potions that they will throw to their fellow guards to improve their statistics.",
+    "primaryBuilding": "guardtower",
+    "primaryTrait": {
+      "name": "Mana",
+      "effect": "Increases potion duration"
+    },
+    "secondaryTrait": {
+      "name": "Focus",
+      "effect": "Increases throwing accuracy"
+    }
+  },
+  {
+    "id": "dyer",
+    "name": "Dyer",
+    "plural": "Dyers",
+    "type": "crafter",
+    "description": "The Dyer is able to turn blocks like wool into their dyed variants.",
+    "primaryBuilding": "dyer",
+    "primaryTrait": {
+      "name": "Creativity",
+      "effect": "Increases chance of decreasing materials needed"
+    },
+    "secondaryTrait": {
+      "name": "Dexterity",
+      "effect": "Faster crafting"
+    }
+  },
+  {
+    "id": "enchanter",
+    "name": "Enchanter",
+    "plural": "Enchanters",
+    "type": "other",
+    "description": "The Enchanter will create enchanted books using ancient tomes and experience. The Enchanter automatically goes around your colony collecting experience from other citizens.",
+    "primaryBuilding": "enchanter",
+    "primaryTrait": {
+      "name": "Mana",
+      "effect": "More XP collected per trip"
+    },
+    "secondaryTrait": {
+      "name": "Knowledge",
+      "effect": "Higher level of enchanted books"
+    }
+  },
+  {
+    "id": "farmer",
+    "name": "Farmer",
+    "plural": "Farmers",
+    "type": "gatherer",
+    "description": "The Farm is one of the main sources of food production for your colony, farms are able to grow any root crop that has to be placed on farmland.",
+    "primaryBuilding": "farmer",
+    "primaryTrait": {
+      "name": "Stamina",
+      "effect": "Less time cycling between planting and harvesting"
+    },
+    "secondaryTrait": {
+      "name": "Athletics",
+      "effect": "Faster planting and harvesting"
+    }
+  },
+  {
+    "id": "fisher",
+    "name": "Fisher",
+    "plural": "Fishers",
+    "type": "gatherer",
+    "description": "The Fisher will catch fish and treasure from the vast oceans in your world.",
+    "primaryBuilding": "fisherman",
+    "primaryTrait": {
+      "name": "Focus",
+      "effect": "Less time to catch something"
+    },
+    "secondaryTrait": {
+      "name": "Agility",
+      "effect": "Less time to catch something"
+    }
+  },
+  {
+    "id": "fletcher",
+    "name": "Fletcher",
+    "plural": "Fletchers",
+    "type": "crafter",
+    "description": "The Fletcher is your master bowmaker, they will craft bows and arrows. But also anything else to do with string, like fishing rods.",
+    "primaryBuilding": "fletcher",
+    "primaryTrait": {
+      "name": "Dexterity",
+      "effect": "Faster crafting"
+    },
+    "secondaryTrait": {
+      "name": "Creativity",
+      "effect": "Increases chance of decreasing materials needed"
+    }
+  },
+  {
+    "id": "florist",
+    "name": "Florist",
+    "plural": "Florists",
+    "type": "gatherer",
+    "description": "The Florist will grow flowers for you, they need compost from the Composter to be able to do this.",
+    "primaryBuilding": "florist",
+    "primaryTrait": {
+      "name": "Dexterity",
+      "effect": "Greater chance to successfully harvest flowers"
+    },
+    "secondaryTrait": {
+      "name": "Agility",
+      "effect": "Decreases flower growth time"
+    }
+  },
+  {
+    "id": "forester",
+    "name": "Forester",
+    "plural": "Foresters",
+    "type": "gatherer",
+    "description": "The Forester will cut down trees in your colony, you can tell them what trees to cut down and even in what area they're allowed to cut trees down.",
+    "primaryBuilding": "lumberjack",
+    "primaryTrait": {
+      "name": "Strength",
+      "effect": "Faster log breaking"
+    },
+    "secondaryTrait": {
+      "name": "Focus",
+      "effect": "Faster walking"
+    }
+  },
+  {
+    "id": "glassblower",
+    "name": "Glassblower",
+    "plural": "Glassblowers",
+    "type": "crafter",
+    "description": "The Glassblower creates glass and other created using glass.",
+    "primaryBuilding": "glassblower",
+    "primaryTrait": {
+      "name": "Creativity",
+      "effect": "Increases chance of decreasing materials needed"
+    },
+    "secondaryTrait": {
+      "name": "Focus",
+      "effect": "Faster crafting"
+    }
+  },
+  {
+    "id": "knight",
+    "name": "Knight",
+    "plural": "Knights",
+    "type": "guard",
+    "description": "The Knight is your primary melee guard, they require a sword, and optionally a shield and armor.",
+    "primaryBuilding": "guardtower",
+    "primaryTrait": {
+      "name": "Adaptability",
+      "effect": "Faster attack speed"
+    },
+    "secondaryTrait": {
+      "name": "Stamina",
+      "effect": "Increased health"
+    }
+  },
+  {
+    "id": "librarystudent",
+    "name": "Library Student",
+    "plural": "Library Students",
+    "type": "other",
+    "description": "Library Students will come to study in your Library, increasing their intelligence. This will make them more efficient learning other skills.",
+    "primaryBuilding": "library",
+    "primaryTrait": {
+      "name": "Intelligence",
+      "effect": "Affects leveling speed of other skills"
+    }
+  },
+  {
+    "id": "mechanic",
+    "name": "Mechanic",
+    "plural": "Mechanics",
+    "type": "crafter",
+    "description": "The Mechanic is the master of redstone, because the Mechanic is so smart, he will also be able to make things that no one else in the colony could.",
+    "primaryBuilding": "mechanic",
+    "primaryTrait": {
+      "name": "Knowledge",
+      "effect": "Increases chance of decreasing materials needed"
+    },
+    "secondaryTrait": {
+      "name": "Agility",
+      "effect": "Faster crafting"
+    }
+  },
+  {
+    "id": "miner",
+    "name": "Miner",
+    "plural": "Miners",
+    "type": "gatherer",
+    "description": "The Miner will gather stone and ores from the depths below, they will make a vast tunnel network underground to gather all of your valuables.",
+    "primaryBuilding": "miner",
+    "primaryTrait": {
+      "name": "Strength",
+      "effect": "Faster block breaking"
+    },
+    "secondaryTrait": {
+      "name": "Stamina",
+      "effect": "Faster block placing"
+    }
+  },
+  {
+    "id": "netherminer",
+    "name": "Nether Miner",
+    "plural": "Nether Miners",
+    "type": "gatherer",
+    "description": "The Nether Miner is a dangerous job, this worker will venture to the Nether to gather special items that can only be found in the Nether.",
+    "primaryBuilding": "netherworker",
+    "primaryTrait": {
+      "name": "Adaptability",
+      "effect": "Survivability"
+    },
+    "secondaryTrait": {
+      "name": "Strength",
+      "effect": "Chance and quality of loot"
+    }
+  },
+  {
+    "id": "planter",
+    "name": "Planter",
+    "plural": "Planters",
+    "type": "gatherer",
+    "description": "The Planter will grow and harvest any plants or non-farmland food that your colony may need.",
+    "primaryBuilding": "plantation",
+    "primaryTrait": {
+      "name": "Agility",
+      "effect": "Increases chance of decreasing materials needed"
+    },
+    "secondaryTrait": {
+      "name": "Dexterity",
+      "effect": "Faster crafting"
+    }
+  },
+  {
+    "id": "pupil",
+    "name": "Pupil",
+    "plural": "Pupils",
+    "type": "other",
+    "description": "Pupils have to go to school where they can learn from their Teachers. They can level up their intelligence before growing up, and heading off to work.",
+    "primaryBuilding": "school",
+    "primaryTrait": {
+      "name": "Intelligence & Knowledge",
+      "effect": "Pupil stats increase faster"
+    },
+    "secondaryTrait": {
+      "name": "Mana",
+      "effect": "Quicker switching between pupils"
+    }
+  },
+  {
+    "id": "quarrier",
+    "name": "Quarrier",
+    "plural": "Quarriers",
+    "type": "gatherer",
+    "description": "Quarriers are hired at the Mine and then have to go and work in Quarries to completely mine these areas out, gathering a large amount of resources.",
+    "primaryBuilding": "quarry",
+    "primaryTrait": {
+      "name": "Strength",
+      "effect": "Faster block breaking"
+    },
+    "secondaryTrait": {
+      "name": "Stamina",
+      "effect": "Faster block placing"
+    }
+  },
+  {
+    "id": "rabbitherder",
+    "name": "Rabbit Herder",
+    "plural": "Rabbit Herders",
+    "type": "animals",
+    "description": "The Rabbit Herder is responsible for herding your rabbits.",
+    "primaryBuilding": "rabbithutch",
+    "primaryTrait": {
+      "name": "Agility",
+      "effect": "Higher chance to successfully hit a rabbit"
+    },
+    "secondaryTrait": {
+      "name": "Athletics",
+      "effect": "Faster rabbit growth"
+    }
+  },
+  {
+    "id": "researcher",
+    "name": "Researcher",
+    "plural": "Researchers",
+    "type": "other",
+    "description": "Researchers work in the University to research the technologies that you want them to research.",
+    "primaryBuilding": "university",
+    "primaryTrait": {
+      "name": "Knowledge",
+      "effect": "Affects research time while offline"
+    },
+    "secondaryTrait": {
+      "name": "Mana",
+      "effect": "Affects max amount of research time they get"
+    }
+  },
+  {
+    "id": "shepherd",
+    "name": "Shepherd",
+    "plural": "Shepherds",
+    "type": "animals",
+    "description": "The Shepherd is responsible for herding your sheep.",
+    "primaryBuilding": "shepherd",
+    "primaryTrait": {
+      "name": "Focus",
+      "effect": "More wool collected"
+    },
+    "secondaryTrait": {
+      "name": "Strength",
+      "effect": "More damage per attack"
+    }
+  },
+  {
+    "id": "sifter",
+    "name": "Sifter",
+    "plural": "Sifters",
+    "type": "gatherer",
+    "description": "The Sifter can turn \"useless\" materials into valuable materials, by seeing what comes out from sieving them through a mesh.",
+    "primaryBuilding": "sifter",
+    "primaryTrait": {
+      "name": "Focus",
+      "effect": "Better quality items found"
+    },
+    "secondaryTrait": {
+      "name": "Strength",
+      "effect": "Faster sifting"
+    }
+  },
+  {
+    "id": "smelter",
+    "name": "Smelter",
+    "plural": "Smelters",
+    "type": "gatherer",
+    "description": "The Smelter can turn all of your ores into ingots, higher level Smelteries can utilize more furnaces.",
+    "primaryBuilding": "smeltery",
+    "primaryTrait": {
+      "name": "Athletics",
+      "effect": "Faster smelting"
+    },
+    "secondaryTrait": {
+      "name": "Strength",
+      "effect": "Increases chance of doubling or tripling ores"
+    }
+  },
+  {
+    "id": "stablemaster",
+    "name": "Stablemaster",
+    "plural": "Stablemasters",
+    "type": "other",
+    "description": "The Stablemaster raises horses, trains them into Cavalry Horses, and keeps mounts ready for combat.",
+    "primaryBuilding": "stable",
+    "primaryTrait": {
+      "name": "Athletics",
+      "effect": "More effective combat readiness preparations"
+    },
+    "secondaryTrait": {
+      "name": "Stamina",
+      "effect": "Horses trained faster"
+    }
+  },
+  {
+    "id": "stonesmelter",
+    "name": "Stone Smelter",
+    "plural": "Stone Smelters",
+    "type": "crafter",
+    "description": "The Stone Smelter is your general smelter for your colony, they can smelt things like cobblestone into stone, sand into sandstone and so forth.",
+    "primaryBuilding": "stonesmeltery",
+    "primaryTrait": {
+      "name": "Athletics",
+      "effect": "Increases number of furnaces used"
+    },
+    "secondaryTrait": {
+      "name": "Dexterity",
+      "effect": "Faster smelting"
+    }
+  },
+  {
+    "id": "stonemason",
+    "name": "Stonemason",
+    "plural": "Stonemasons",
+    "type": "crafter",
+    "description": "The Stonemason is where all your stone produts are sculped into other stone products! Stonemasons can craft nearly all stone materials there are.",
+    "primaryBuilding": "stonemason",
+    "primaryTrait": {
+      "name": "Creativity",
+      "effect": "Increases chance of decreasing materials needed"
+    },
+    "secondaryTrait": {
+      "name": "Dexterity",
+      "effect": "Faster crafting"
+    }
+  },
+  {
+    "id": "swineherder",
+    "name": "Swineherd",
+    "plural": "Swineherders",
+    "type": "animals",
+    "description": "The Swineherders are responsible for herding your pigs.",
+    "primaryBuilding": "swineherder",
+    "primaryTrait": {
+      "name": "Strength",
+      "effect": "More damage per attack"
+    },
+    "secondaryTrait": {
+      "name": "Athletics",
+      "effect": "Faster pig growth"
+    }
+  },
+  {
+    "id": "teacher",
+    "name": "Teacher",
+    "plural": "Teachers",
+    "type": "other",
+    "description": "The Teacher will teach your Pupils at the School.",
+    "primaryBuilding": "school",
+    "primaryTrait": {
+      "name": "Knowledge",
+      "effect": "Pupil stats increase faster"
+    },
+    "secondaryTrait": {
+      "name": "Mana",
+      "effect": "Quicker switching between pupils"
+    }
+  },
+  {
+    "id": "undertaker",
+    "name": "Undertaker",
+    "plural": "Undertakers",
+    "type": "other",
+    "description": "The Undertaker will travel around your colony, making sure that citizens who died are laid to rest at the Graveyard.",
+    "primaryBuilding": "graveyard",
+    "primaryTrait": {
+      "name": "Strength",
+      "effect": "Faster grave digging"
+    },
+    "secondaryTrait": {
+      "name": "Mana",
+      "effect": "Increases chance to revive dead citizens"
+    }
+  }
+]

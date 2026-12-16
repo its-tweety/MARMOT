@@ -1,0 +1,1465 @@
+[
+  {
+    "slug": "buildings/alchemist",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Alchemist Laboratory",
+    "aliases": [],
+    "summary": "The Alchemist Laboratory is where your workers can brew potions, harvest netherwart and harvest mistletoe.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/alchemist.md",
+    "source": "official",
+    "buildingId": "alchemist",
+    "workers": [
+      "alchemist"
+    ]
+  },
+  {
+    "slug": "buildings/beekeeper",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Apiary",
+    "aliases": [],
+    "summary": "The Apiary is where you keep your bees, the Beekeeper is responsible for breeding your bees whilst also harvesting their honey and honeycombs.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/beekeeper.md",
+    "source": "official",
+    "buildingId": "beekeeper",
+    "workers": [
+      "beekeeper"
+    ]
+  },
+  {
+    "slug": "buildings/archery",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Archery",
+    "aliases": [],
+    "summary": "The Archery is where your Archers in training will train to become fully fledged Archers.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/archery.md",
+    "source": "official",
+    "buildingId": "archery",
+    "workers": [
+      "archer"
+    ]
+  },
+  {
+    "slug": "buildings/baker",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Bakery",
+    "aliases": [],
+    "summary": "The Bakery will make several products like bread, cookies, pastries, pies and so forth.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/baker.md",
+    "source": "official",
+    "buildingId": "baker",
+    "workers": [
+      "baker"
+    ]
+  },
+  {
+    "slug": "buildings/barracks",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Barracks",
+    "aliases": [],
+    "summary": "The Barracks is the ultimate protection for your colony. The Barracks consists of multiple towers that house up to 5 Guards, allowing you to get your military up and running fast.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/barracks.md",
+    "source": "official",
+    "buildingId": "barracks",
+    "workers": [
+      "archer",
+      "druid",
+      "knight"
+    ]
+  },
+  {
+    "slug": "buildings/barrackstower",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Barracks Tower",
+    "aliases": [],
+    "summary": "The Barracks Towers are part of the Barracks and can employ up to 5 Guards.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/barrackstower.md",
+    "source": "official",
+    "buildingId": "barrackstower",
+    "workers": [
+      "archer",
+      "druid",
+      "knight"
+    ]
+  },
+  {
+    "slug": "buildings/blacksmith",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Blacksmith's Hut",
+    "aliases": [],
+    "summary": "The Blacksmith is responsible for creating tools and armor of any material for your colonists.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/blacksmith.md",
+    "source": "official",
+    "buildingId": "blacksmith",
+    "workers": [
+      "blacksmith"
+    ]
+  },
+  {
+    "slug": "buildings/builder",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Builder's Hut",
+    "aliases": [],
+    "summary": "The Builder is the most vital building in your colony, the Builder will construct any other building and is the first building you need in your colony.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/builder.md",
+    "source": "official",
+    "buildingId": "builder",
+    "workers": [
+      "builder"
+    ]
+  },
+  {
+    "slug": "buildings/chickenherder",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Chicken Farmer's Hut",
+    "aliases": [],
+    "summary": "The Chicken Farmer is responsible for herding your chickens.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/chickenherder.md",
+    "source": "official",
+    "buildingId": "chickenherder",
+    "workers": [
+      "chickenherder"
+    ]
+  },
+  {
+    "slug": "buildings/combatacademy",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Combat Academy",
+    "aliases": [],
+    "summary": "The Combat Academy is where your Knights in training will train to become fully fledged Knights.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/combatacademy.md",
+    "source": "official",
+    "buildingId": "combatacademy",
+    "workers": [
+      "knight"
+    ]
+  },
+  {
+    "slug": "buildings/composter",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Composter's Hut",
+    "aliases": [],
+    "summary": "The Composter is responsible for recycling organic materials into compost, which can be used by Farms, Plantations and Florists to more efficiently work.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/composter.md",
+    "source": "official",
+    "buildingId": "composter",
+    "workers": [
+      "composter"
+    ]
+  },
+  {
+    "slug": "buildings/concretemixer",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Concrete Mixer's Hut",
+    "aliases": [],
+    "summary": "The Concrete Mixer is responsible for creating concrete powder and concrete in your colony.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/concretemixer.md",
+    "source": "official",
+    "buildingId": "concretemixer",
+    "workers": [
+      "concretemixer"
+    ]
+  },
+  {
+    "slug": "buildings/kitchen",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Cookery",
+    "aliases": [
+      "Chef's Kitchen"
+    ],
+    "summary": "The Cookery is where food for your colonists will be cooked.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/kitchen.md",
+    "source": "official",
+    "buildingId": "kitchen",
+    "workers": [
+      "chef"
+    ]
+  },
+  {
+    "slug": "buildings/deliveryman",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Courier's Hut",
+    "aliases": [],
+    "summary": "The Courier is a vital building to the automation of your colony, Couriers are employed by the Warehouse to ensure items are brought around your colony.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/deliveryman.md",
+    "source": "official",
+    "buildingId": "deliveryman",
+    "workers": [
+      "courier"
+    ]
+  },
+  {
+    "slug": "buildings/cowboy",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Cowhand's Hut",
+    "aliases": [],
+    "summary": "The Cowhand is responsible for herding your cows.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/cowboy.md",
+    "source": "official",
+    "buildingId": "cowboy",
+    "workers": [
+      "cowboy"
+    ]
+  },
+  {
+    "slug": "buildings/crusher",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Crusher's Hut",
+    "aliases": [],
+    "summary": "The Crusher will crush certain blocks into other blocks, like cobblestone into gravel, allowing your colony access to new materials.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/crusher.md",
+    "source": "official",
+    "buildingId": "crusher",
+    "workers": [
+      "crusher"
+    ]
+  },
+  {
+    "slug": "buildings/dyer",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Dyer's Hut",
+    "aliases": [],
+    "summary": "The Dyer is able to turn blocks like wool into their dyed variants.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/dyer.md",
+    "source": "official",
+    "buildingId": "dyer",
+    "workers": [
+      "dyer"
+    ]
+  },
+  {
+    "slug": "buildings/enchanter",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Enchanter's Tower",
+    "aliases": [],
+    "summary": "The Enchanter will create enchanted books using ancient tomes and experience. The Enchanter automatically goes around your colony collecting experience from other citizens.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/enchanter.md",
+    "source": "official",
+    "buildingId": "enchanter",
+    "workers": [
+      "enchanter"
+    ]
+  },
+  {
+    "slug": "buildings/farmer",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Farmer's Hut",
+    "aliases": [],
+    "summary": "The Farm is one of the main sources of food production for your colony, farms are able to grow any root crop that has to be placed on farmland.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/farmer.md",
+    "source": "official",
+    "buildingId": "farmer",
+    "workers": [
+      "farmer"
+    ]
+  },
+  {
+    "slug": "buildings/fisherman",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Fisher's Hut",
+    "aliases": [],
+    "summary": "The Fisher will catch fish and treasure from the vast oceans in your world.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/fisherman.md",
+    "source": "official",
+    "buildingId": "fisherman",
+    "workers": [
+      "fisher"
+    ]
+  },
+  {
+    "slug": "buildings/fletcher",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Fletcher's Hut",
+    "aliases": [],
+    "summary": "The Fletcher is your master bowmaker, they will craft bows and arrows. But also anything else to do with string, like fishing rods.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/fletcher.md",
+    "source": "official",
+    "buildingId": "fletcher",
+    "workers": [
+      "fletcher"
+    ]
+  },
+  {
+    "slug": "buildings/florist",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Flowershop",
+    "aliases": [],
+    "summary": "The Florist will grow flowers for you, they need compost from the Composter to be able to do this.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/florist.md",
+    "source": "official",
+    "buildingId": "florist",
+    "workers": [
+      "florist"
+    ]
+  },
+  {
+    "slug": "buildings/lumberjack",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Forester's Hut",
+    "aliases": [],
+    "summary": "The Forester will cut down trees in your colony, you can tell them what trees to cut down and even in what area they're allowed to cut trees down.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/lumberjack.md",
+    "source": "official",
+    "buildingId": "lumberjack",
+    "workers": [
+      "forester"
+    ]
+  },
+  {
+    "slug": "buildings/gatehouse",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Gatehouse",
+    "aliases": [],
+    "summary": "The Gatehouse stations two guards at fixed positions to defend your colony's entrance and enables colony connections to other colonies.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/gatehouse.md",
+    "source": "official",
+    "buildingId": "gatehouse",
+    "workers": [
+      "archer",
+      "knight"
+    ]
+  },
+  {
+    "slug": "buildings/glassblower",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Glassblower's Hut",
+    "aliases": [],
+    "summary": "The Glassblower creates glass and other created using glass.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/glassblower.md",
+    "source": "official",
+    "buildingId": "glassblower",
+    "workers": [
+      "glassblower"
+    ]
+  },
+  {
+    "slug": "buildings/graveyard",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Graveyard",
+    "aliases": [],
+    "summary": "The Graveyard is where your deceased citizens will be laid to rest. Every citizen will get a gravestone with their name on it, as long as there is room.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/graveyard.md",
+    "source": "official",
+    "buildingId": "graveyard",
+    "workers": [
+      "undertaker"
+    ]
+  },
+  {
+    "slug": "buildings/guardtower",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Guard Tower",
+    "aliases": [],
+    "summary": "The Guard Tower is your primary defense, every tower will employ a single Guard and can greatly expand your colony claim radius.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/guardtower.md",
+    "source": "official",
+    "buildingId": "guardtower",
+    "workers": [
+      "archer",
+      "druid",
+      "knight"
+    ]
+  },
+  {
+    "slug": "buildings/hospital",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Hospital",
+    "aliases": [],
+    "summary": "The Hospital will treat your sick citizens. Several types of diseases will be able to spread through your colony, make sure they don't get out of control!",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/hospital.md",
+    "source": "official",
+    "buildingId": "hospital",
+    "workers": [
+      "healer"
+    ]
+  },
+  {
+    "slug": "buildings/residence",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "House",
+    "aliases": [
+      "Residence"
+    ],
+    "summary": "The House, the place to call home for your citizens, your citizens will live and sleep here. Every citizen wants a roof above their head so they can be as efficient as possible.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/residence.md",
+    "source": "official",
+    "buildingId": "residence",
+    "workers": []
+  },
+  {
+    "slug": "buildings/library",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Library",
+    "aliases": [],
+    "summary": "The Library is where your citizens can come to study, increasing their intelligence. This will make them more efficient learning other skills.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/library.md",
+    "source": "official",
+    "buildingId": "library",
+    "workers": [
+      "librarystudent"
+    ]
+  },
+  {
+    "slug": "buildings/mechanic",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Mechanic's Hut",
+    "aliases": [],
+    "summary": "The Mechanic is the master of redstone, because the Mechanic is so smart, he will also be able to make things that no one else in the colony could.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/mechanic.md",
+    "source": "official",
+    "buildingId": "mechanic",
+    "workers": [
+      "mechanic"
+    ]
+  },
+  {
+    "slug": "buildings/miner",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Mine",
+    "aliases": [],
+    "summary": "The Miner will gather stone and ores from the depths below, they will make a vast tunnel network underground to gather all of your valuables.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/miner.md",
+    "source": "official",
+    "buildingId": "miner",
+    "workers": [
+      "miner"
+    ]
+  },
+  {
+    "slug": "buildings/mysticalsite",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Mystical Site",
+    "aliases": [],
+    "summary": "The Mystical Site is a place where your citizens can come and pray, which will make them a little bit happier.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/mysticalsite.md",
+    "source": "official",
+    "buildingId": "mysticalsite",
+    "workers": []
+  },
+  {
+    "slug": "buildings/netherworker",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Nether Mine",
+    "aliases": [],
+    "summary": "The Nether Miner is a dangerous job, this worker will venture to the Nether to gather special items that can only be found in the Nether.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/netherworker.md",
+    "source": "official",
+    "buildingId": "netherworker",
+    "workers": [
+      "netherminer"
+    ]
+  },
+  {
+    "slug": "buildings/plantation",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Plantation",
+    "aliases": [],
+    "summary": "The Plantation is the place to go for any plants or non-farmland food that your colony may need.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/plantation.md",
+    "source": "official",
+    "buildingId": "plantation",
+    "workers": [
+      "planter"
+    ]
+  },
+  {
+    "slug": "buildings/quarry",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Quarry",
+    "aliases": [],
+    "summary": "The Quarry is the big brother of the Mine, need a whole load of stone? Build a Quarry, they will be digging enormous holes to gather vast amounts of materials. Quarries come in different sizes.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/quarry.md",
+    "source": "official",
+    "buildingId": "quarry",
+    "workers": [
+      "quarrier"
+    ]
+  },
+  {
+    "slug": "buildings/rabbithutch",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Rabbit Hutch",
+    "aliases": [],
+    "summary": "The Rabbit Hutch is responsible for herding your rabbits.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/rabbithutch.md",
+    "source": "official",
+    "buildingId": "rabbithutch",
+    "workers": [
+      "rabbitherder"
+    ]
+  },
+  {
+    "slug": "buildings/cook",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Restaurant",
+    "aliases": [
+      "Dining Hall"
+    ],
+    "summary": "The Restaurant will ensure that your citizens are well fed, make sure you keep them supplied with food so that they can keep your colonist fed.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/cook.md",
+    "source": "official",
+    "buildingId": "cook",
+    "workers": [
+      "cook"
+    ]
+  },
+  {
+    "slug": "buildings/sawmill",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Sawmill",
+    "aliases": [],
+    "summary": "The Sawmill is where all your wood is transformed into more useful wood! Carpenters can craft nearly all wooden materials there are.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/sawmill.md",
+    "source": "official",
+    "buildingId": "sawmill",
+    "workers": [
+      "carpenter"
+    ]
+  },
+  {
+    "slug": "buildings/school",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "School",
+    "aliases": [],
+    "summary": "The School is where your children come to learn from their teachers. They can level up their intelligence before growing up, and heading off to work.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/school.md",
+    "source": "official",
+    "buildingId": "school",
+    "workers": [
+      "teacher",
+      "pupil"
+    ]
+  },
+  {
+    "slug": "buildings/shepherd",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Shepherd's Hut",
+    "aliases": [],
+    "summary": "The Shepherd's Hut is responsible for herding your sheep.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/shepherd.md",
+    "source": "official",
+    "buildingId": "shepherd",
+    "workers": [
+      "shepherd"
+    ]
+  },
+  {
+    "slug": "buildings/sifter",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Sifter's Hut",
+    "aliases": [],
+    "summary": "The Sifter can turn \"useless\" materials into valuable materials, by seeing what comes out from sieving them through a mesh.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/sifter.md",
+    "source": "official",
+    "buildingId": "sifter",
+    "workers": [
+      "sifter"
+    ]
+  },
+  {
+    "slug": "buildings/smeltery",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Smeltery",
+    "aliases": [],
+    "summary": "The Smeltery can turn all of your ores into ingots, higher level Smelteries can utilize more furnaces.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/smeltery.md",
+    "source": "official",
+    "buildingId": "smeltery",
+    "workers": [
+      "smelter"
+    ]
+  },
+  {
+    "slug": "buildings/stable",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Stable",
+    "aliases": [],
+    "summary": "The Stable is where the Stablemaster trains horses into Cavalry Horses and prepares mounted units for combat.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/stable.md",
+    "source": "official",
+    "buildingId": "stable",
+    "workers": [
+      "stablemaster",
+      "cavalry"
+    ]
+  },
+  {
+    "slug": "buildings/stonesmeltery",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Stone Smeltery",
+    "aliases": [
+      "Brick Yard"
+    ],
+    "summary": "The Stone Smeltery is your general smelter for your colony, they can smelt things like cobblestone into stone, sand into sandstone and so forth.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/stonesmeltery.md",
+    "source": "official",
+    "buildingId": "stonesmeltery",
+    "workers": [
+      "stonesmelter"
+    ]
+  },
+  {
+    "slug": "buildings/stonemason",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Stonemason's Hut",
+    "aliases": [],
+    "summary": "The Stonemason is where all your stone produts are sculped into other stone products! Stonemasons can craft nearly all stone materials there are.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/stonemason.md",
+    "source": "official",
+    "buildingId": "stonemason",
+    "workers": [
+      "stonemason"
+    ]
+  },
+  {
+    "slug": "buildings/swineherder",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Swineherd's Hut",
+    "aliases": [],
+    "summary": "The Swineherd's Hut is responsible for herding your pigs.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/swineherder.md",
+    "source": "official",
+    "buildingId": "swineherder",
+    "workers": [
+      "swineherder"
+    ]
+  },
+  {
+    "slug": "buildings/tavern",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Tavern",
+    "aliases": [],
+    "summary": "The Tavern is where you can get visitors to your colony who are eager to join your colony. The Tavern also functions as basic housing for your starting citizens.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/tavern.md",
+    "source": "official",
+    "buildingId": "tavern",
+    "workers": []
+  },
+  {
+    "slug": "buildings/townhall",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Town Hall",
+    "aliases": [],
+    "summary": "The Townhall is the starting point of your colony, from here you can manage everything regarding your colony.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/townhall.md",
+    "source": "official",
+    "buildingId": "townhall",
+    "workers": []
+  },
+  {
+    "slug": "buildings/university",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "University",
+    "aliases": [],
+    "summary": "The University is where you research new technologies, unlocking new buildings, bonuses for your citizens or other new features. This is an essential building to have.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/university.md",
+    "source": "official",
+    "buildingId": "university",
+    "workers": [
+      "researcher"
+    ]
+  },
+  {
+    "slug": "buildings/warehouse",
+    "category": "buildings",
+    "categoryLabel": "Buildings",
+    "title": "Warehouse",
+    "aliases": [],
+    "summary": "The Warehouse is the main building you need for colony automation. The Warehouse serves as the storage for your entire colony and employs Couriers to haul goods around your colony.",
+    "markdownPath": "knowledge/minecolonies/pages/buildings/warehouse.md",
+    "source": "official",
+    "buildingId": "warehouse",
+    "workers": [
+      "courier"
+    ]
+  },
+  {
+    "slug": "custom/colony-progression-guide",
+    "category": "custom",
+    "categoryLabel": "Curated Guides",
+    "title": "Colony Progression & Troubleshooting Quick Guide",
+    "aliases": [],
+    "summary": "Curated progression roadmap and common bottleneck fixes for MineColonies colonies.",
+    "markdownPath": "knowledge/custom/colony-progression-guide.md",
+    "source": "custom"
+  },
+  {
+    "slug": "dependencies/blockui",
+    "category": "dependencies",
+    "categoryLabel": "Dependencies",
+    "title": "BlockUI",
+    "aliases": [],
+    "summary": "Mod link: https://www.curseforge.com/minecraft/mc-mods/blockui\n\nBlockUI is a dependency of MineColonies, it is an XML-based UI management system for Minecraft.\nIt defines the struc",
+    "markdownPath": "knowledge/minecolonies/pages/dependencies/blockui.md",
+    "source": "official"
+  },
+  {
+    "slug": "dependencies/domumornamentum",
+    "category": "dependencies",
+    "categoryLabel": "Dependencies",
+    "title": "Domum Ornamentum",
+    "aliases": [],
+    "summary": "Mod link: https://www.curseforge.com/minecraft/mc-mods/domum-ornamentum\n\nDomum Ornamentum, or DO for short, is a dependency of MineColonies that adds combinatorial crafting of orna",
+    "markdownPath": "knowledge/minecolonies/pages/dependencies/domumornamentum.md",
+    "source": "official"
+  },
+  {
+    "slug": "dependencies/multipiston",
+    "category": "dependencies",
+    "categoryLabel": "Dependencies",
+    "title": "Multi-Piston",
+    "aliases": [],
+    "summary": "Mod link: https://www.curseforge.com/minecraft/mc-mods/multi-piston\n\nMulti-piston is a dependency of MineColonies that adds a multipiston block to the game which allows you to suck",
+    "markdownPath": "knowledge/minecolonies/pages/dependencies/multipiston.md",
+    "source": "official"
+  },
+  {
+    "slug": "dependencies/structurize",
+    "category": "dependencies",
+    "categoryLabel": "Dependencies",
+    "title": "Structurize",
+    "aliases": [],
+    "summary": "Mod link: https://www.curseforge.com/minecraft/mc-mods/structurize\n\nStructurize is a dependency of MineColonies which handles the construction of schematics (blueprints).\n\nThe prim",
+    "markdownPath": "knowledge/minecolonies/pages/dependencies/structurize.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/extra_blocks",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "\"Extra\" Blocks",
+    "aliases": [],
+    "summary": "\"Extra\" blocks are used for decoration. They can be crafted manually or at various crafters. The dyed version of each block is the same recipe except the middle item (i.e., row 2, ",
+    "markdownPath": "knowledge/minecolonies/pages/items/extra_blocks.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/ancienttome",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Ancienttome",
+    "aliases": [],
+    "summary": "The Ancient Tome is a glowing book that's dropped by raiders (barbarians, pirates, vikings, egyptian raiders, etc) during raids. The Ancient Tome cannot be crafted and is only avai",
+    "markdownPath": "knowledge/minecolonies/pages/items/ancienttome.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/barrels",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Barrels",
+    "aliases": [],
+    "summary": "Barrels are decorative blocks that can be used in schematics to further decorate buildings, barrels are crafted in the Sawmill.\n\nThere are 2 variations to the barrels, horizontal a",
+    "markdownPath": "knowledge/minecolonies/pages/items/barrels.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/blocktagsubstitution",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Blocktagsubstitution",
+    "aliases": [],
+    "summary": "The Tag Anchor Block is a creative-only item, whose sole purpose is to act as the tag-containing (via the Structurize/Sceptertag) anchor for non-upgradeable decorations. There shou",
+    "markdownPath": "knowledge/minecolonies/pages/items/blocktagsubstitution.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/build_goggles",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Build Goggles",
+    "aliases": [],
+    "summary": "The Builder's Goggles are a helmet-slot item that lets you see what nearby structures will look like when they are finished being built or upgraded.\n\n\n\nSimply wear the Builder's Go",
+    "markdownPath": "knowledge/minecolonies/pages/items/build_goggles.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/assistanthammer",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Builder's Assistant Hammer",
+    "aliases": [],
+    "summary": "The Builder's Assistant Hammers are tiered tools that let you directly assist your Builder during construction. When a building is queued or under construction, ghost blocks will a",
+    "markdownPath": "knowledge/minecolonies/pages/items/assistanthammer.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/caliper",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Caliper",
+    "aliases": [],
+    "summary": "The calipers are for measuring the size of lines, surfaces, and areas. They cannot be crafted and are only available in creative mode.\n\n\n\nTo use the calipers to measure a line, rig",
+    "markdownPath": "knowledge/minecolonies/pages/items/caliper.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/clipboard",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Clipboard",
+    "aliases": [],
+    "summary": "The clipboard is an easy way to see all the requests your workers have (that are not being fulfilled by a Courier).\n\n\n\nWhen you first make the clipboard and right-click anywhere, y",
+    "markdownPath": "knowledge/minecolonies/pages/items/clipboard.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/colony_banner",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Colony Banner",
+    "aliases": [],
+    "summary": "The Colony Banner is a banner that uses the design set in the Town Hall. Your Knight will wear the design on their shields, and it is also used in some schematics.",
+    "markdownPath": "knowledge/minecolonies/pages/items/colony_banner.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/compost",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Compost",
+    "aliases": [],
+    "summary": "There are two types of compost. There is composted dirt which is used in the Flowershop schematics, and there is the compost item which is used by the Florist and the Farmer like b",
+    "markdownPath": "knowledge/minecolonies/pages/items/compost.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/compost_barrel",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Compost Barrel",
+    "aliases": [],
+    "summary": "The compost barrel is used by the Composter to make Minecolonies/Compost. It can be crafted at the Sawmill.\n\n\n\nThe compost barrel is primarily used by the Composter to make compost",
+    "markdownPath": "knowledge/minecolonies/pages/items/compost_barrel.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/construction_tape",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Construction Tape",
+    "aliases": [],
+    "summary": "Construction tape is a unique item that automatically generates when a building is placed. It can be crafted at the Sawmill or by the player for use as decoration.\n\n\n\nConstruction ",
+    "markdownPath": "knowledge/minecolonies/pages/items/construction_tape.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/decorationcontroller",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Decorationcontroller",
+    "aliases": [],
+    "summary": "The decoration controller is used to create custom Schematics. See the Schematics page for how they're used.\n\nThe decoration controller is only available through creatively giving ",
+    "markdownPath": "knowledge/minecolonies/pages/items/decorationcontroller.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/floating_carpet",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Floating Carpet",
+    "aliases": [],
+    "summary": "Floating carpet is a decoration. It allows you to place carpet in the air without using string to hold it up. Other than that, it's the exact same as vanilla Minecraft carpet.\n\nFlo",
+    "markdownPath": "knowledge/minecolonies/pages/items/floating_carpet.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/gates",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Gates",
+    "aliases": [],
+    "summary": "The Gates are like large doors, but harder for raiders to break. Iron Gates take even longer than Wooden Gates for raiders to break, and there are a couple of researches at the Uni",
+    "markdownPath": "knowledge/minecolonies/pages/items/gates.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/magic_potion",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Magic Potion",
+    "aliases": [],
+    "summary": "Magic Potions are an item that Alchemist can craft using Minecolonies/Mistletoe after completing the Druidpotion (University Research) research. Druids will request Magic Potions t",
+    "markdownPath": "knowledge/minecolonies/pages/items/magic_potion.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/meshes",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Meshes",
+    "aliases": [],
+    "summary": "MineColonies adds four meshes, used by the Sifter to sift through items. The Sifter will automatically unlock these recipes for your colony once the requirements are met. String me",
+    "markdownPath": "knowledge/minecolonies/pages/items/meshes.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/mistletoe",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Mistletoe",
+    "aliases": [],
+    "summary": "Mistletoe is an item that Alchemist can gather randomly with shears.\n\n\n\nMistletoe is used by Alchemists to craft magic potions for Druids. These potions increase the strength and d",
+    "markdownPath": "knowledge/minecolonies/pages/items/mistletoe.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/multipiston",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Multipiston",
+    "aliases": [],
+    "summary": "The multi-piston looks like a smooth andesite block with a hole in each face. It lets you move multiple blocks at a time.\n\nThe multi-piston can be crafted at the Mechanic's Hut.\n\n\n",
+    "markdownPath": "knowledge/minecolonies/pages/items/multipiston.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/placeholderblocks",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Placeholder Blocks",
+    "aliases": [],
+    "summary": "The placeholder blocks (also called substitution blocks) are tan, brown, and blue. The tan block is the placeholder block, the brown is the solid placeholder block, and the blue is",
+    "markdownPath": "knowledge/minecolonies/pages/items/placeholderblocks.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/plate_armor",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Plate Armor",
+    "aliases": [],
+    "summary": "Plate armor is a type of armor added by MineColonies. It is moderately durable and offers excellent protection compared to conventional iron armor, but has poor enchantability. Pla",
+    "markdownPath": "knowledge/minecolonies/pages/items/plate_armor.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/postbox",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Postbox",
+    "aliases": [],
+    "summary": "The postbox is for the player to request items from the Warehouse. A Courier will deliver them to the postbox.\n\nThe postbox can be crafted at the Sawmill or by the player.\n\n\n\nTo us",
+    "markdownPath": "knowledge/minecolonies/pages/items/postbox.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/rack",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Rack",
+    "aliases": [],
+    "summary": "The rack is the MineColonies version of a chest. It can be combined with another rack to make a double rack, like a double chest. Racks are used almost exclusively in the mod its s",
+    "markdownPath": "knowledge/minecolonies/pages/items/rack.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/rallying_banner",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Rallying Banner",
+    "aliases": [],
+    "summary": "The rallying banner will summon your Guards to you when used. It's especially useful in raids, as Guards don't automatically know where to find the raiders.\n\n Your Guards will not ",
+    "markdownPath": "knowledge/minecolonies/pages/items/rallying_banner.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/resource_scroll",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Resource Scroll",
+    "aliases": [],
+    "summary": "The resource scroll is an easy way to tell what one of your Builder needs. It's like a portable second page of the Builder's Hut !\n\n\n\nWhen you first make the resource scroll, if yo",
+    "markdownPath": "knowledge/minecolonies/pages/items/resource_scroll.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/sceptergold",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Sceptergold",
+    "aliases": [],
+    "summary": "The build tool is THE most important tool in the entire mod! With it, you can place all the buildings, worker huts, and even any structure scanned by you (see Schematics) perfectly",
+    "markdownPath": "knowledge/minecolonies/pages/items/sceptergold.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/sceptersteel",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Sceptersteel",
+    "aliases": [],
+    "summary": "The scan tool is a very useful tool. With the scan tool, you can scan any structure you like and have your Builder build it for you! So if you build a house, wall, bridge, tower, s",
+    "markdownPath": "knowledge/minecolonies/pages/items/sceptersteel.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/sceptertag",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Sceptertag",
+    "aliases": [],
+    "summary": "The Tag Tool is a creative-only item used to help build custom schematics. It allows \"tags\" (specific words or phrases) to be attached to specific blocks in the schematic. Any tag ",
+    "markdownPath": "knowledge/minecolonies/pages/items/sceptertag.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/scrolls",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Scrolls",
+    "aliases": [],
+    "summary": "MineColonies adds 5 magical scrolls:\n\n- Ultrasafe Colony Teleport Scroll\n- Ultrasafe Colony Group Teleport Scroll\n- Sacred Scroll of Regeneration\n- Spatial Guard Reinforcements Scr",
+    "markdownPath": "knowledge/minecolonies/pages/items/scrolls.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/shapetool",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Shapetool",
+    "aliases": [],
+    "summary": "The shape tool is creative-only when using Structurize alone, but can be used in survival with MineColonies as well.\n\nHave you ever wanted to have your Builder just dig out a hole,",
+    "markdownPath": "knowledge/minecolonies/pages/items/shapetool.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/stash",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Stash",
+    "aliases": [],
+    "summary": "The Stash lets a player deposit items that they want to be picked up by a Courier to take to the Warehouse.\n\nThe Stash can be crafted at the Sawmill or by the player.\n\n\n\nTo use the",
+    "markdownPath": "knowledge/minecolonies/pages/items/stash.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/supply_camp_and_ship",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Supply camp and ship",
+    "aliases": [],
+    "summary": "The Minecolonies/Supplycampdeployer or the Minecolonies/Supplychestdeployer is how you begin a colony. \n\nThe Minecolonies/Supplycampdeployer or Minecolonies/Supplychestdeployer is ",
+    "markdownPath": "knowledge/minecolonies/pages/items/supply_camp_and_ship.md",
+    "source": "official"
+  },
+  {
+    "slug": "items/waypoint",
+    "category": "items",
+    "categoryLabel": "Blocks & Items",
+    "title": "Waypoint",
+    "aliases": [],
+    "summary": "Waypoints tell your citizens where to walk. For example, you might put one on a road so your citizens will walk on it.\n\n\n\nIn schematics, you can place a waypoint to denote where wo",
+    "markdownPath": "knowledge/minecolonies/pages/items/waypoint.md",
+    "source": "official"
+  },
+  {
+    "slug": "misc/command",
+    "category": "misc",
+    "categoryLabel": "Miscellaneous",
+    "title": "Commands",
+    "aliases": [],
+    "summary": "These are the in-game commands currently available. Most require that a user have operator privileges to work and that a singleplayer world has cheats enabled.\n\nWarning: These comm",
+    "markdownPath": "knowledge/minecolonies/pages/misc/command.md",
+    "source": "official"
+  },
+  {
+    "slug": "misc/custom_citizen_names",
+    "category": "misc",
+    "categoryLabel": "Miscellaneous",
+    "title": "Custom Citizen Names",
+    "aliases": [],
+    "summary": "Would you like to have citizen names in your own language? Then this is your page!\nEverything you have to change is in one file.\n\n\n\n1. Download one from the official datapacks belo",
+    "markdownPath": "knowledge/minecolonies/pages/misc/custom_citizen_names.md",
+    "source": "official"
+  },
+  {
+    "slug": "misc/enchantments",
+    "category": "misc",
+    "categoryLabel": "Miscellaneous",
+    "title": "Enchantments",
+    "aliases": [],
+    "summary": "MineColonies adds one new enchantment, Raider's Bane. It can be applied to weapons (swords and axes) and increases the weapon's damage against MineColonies raiders.\nIt goes up to l",
+    "markdownPath": "knowledge/minecolonies/pages/misc/enchantments.md",
+    "source": "official"
+  },
+  {
+    "slug": "needs/food",
+    "category": "needs",
+    "categoryLabel": "Citizen Needs",
+    "title": "Food",
+    "aliases": [],
+    "summary": "Food is at the heart of your colony's daily life. Raw crops harvested by your Farmers are processed into meals by the Chef at the Cookery, then cooked and served to hungry citizens",
+    "markdownPath": "knowledge/minecolonies/pages/needs/food.md",
+    "source": "official"
+  },
+  {
+    "slug": "needs/gear",
+    "category": "needs",
+    "categoryLabel": "Citizen Needs",
+    "title": "Gear",
+    "aliases": [],
+    "summary": "The tools, weapons, and armor that workers can use depend on the level of their work hut.\n\n\n\nThe type of tools and swords workers can use depends on the level of their work hut.\n\nE",
+    "markdownPath": "knowledge/minecolonies/pages/needs/gear.md",
+    "source": "official"
+  },
+  {
+    "slug": "needs/happiness",
+    "category": "needs",
+    "categoryLabel": "Citizen Needs",
+    "title": "Happiness",
+    "aliases": [],
+    "summary": "There is an overall colony happiness and an individual citizen happiness. Higher colony happiness increases the initial level and skills of new colonists. Higher citizen happiness ",
+    "markdownPath": "knowledge/minecolonies/pages/needs/happiness.md",
+    "source": "official"
+  },
+  {
+    "slug": "needs/sleep",
+    "category": "needs",
+    "categoryLabel": "Citizen Needs",
+    "title": "Sleep",
+    "aliases": [],
+    "summary": "No matter how busy your thriving colony is, your colonists need to sleep. At the end of each day until sunrise the next day, they will go to their homes and sleep in their beds.\n\n\n",
+    "markdownPath": "knowledge/minecolonies/pages/needs/sleep.md",
+    "source": "official"
+  },
+  {
+    "slug": "setup/installation-guide/curseforge",
+    "category": "setup",
+    "categoryLabel": "Setup & Config",
+    "title": "CurseForge",
+    "aliases": [],
+    "summary": "- This process will cover both how to install just MineColonies, but also one of our modpacks.\n- No other installation requirements are required, besides installing CurseForge itse",
+    "markdownPath": "knowledge/minecolonies/pages/setup/installation-guide/curseforge.md",
+    "source": "official"
+  },
+  {
+    "slug": "setup/installation-guide/gdlauncher",
+    "category": "setup",
+    "categoryLabel": "Setup & Config",
+    "title": "GDLauncher",
+    "aliases": [],
+    "summary": "Installing MineColonies via GDLauncher, a custom Minecraft launcher, is the recommended method.\n\n- Getting GDLauncher\n- Setting Up GDLauncher\n  - Account\n  - Create an Instance\n- I",
+    "markdownPath": "knowledge/minecolonies/pages/setup/installation-guide/gdlauncher.md",
+    "source": "official"
+  },
+  {
+    "slug": "setup/installation-guide",
+    "category": "setup",
+    "categoryLabel": "Setup & Config",
+    "title": "Installation Guide",
+    "aliases": [],
+    "summary": "There are a variety of ways to install MineColonies, in this installation guide we will describe three possible methods to install MineColonies.\n\n- CurseForge\n- GDLauncher\n- Manual",
+    "markdownPath": "knowledge/minecolonies/pages/setup/installation-guide.md",
+    "source": "official"
+  },
+  {
+    "slug": "setup/installation-guide/manual",
+    "category": "setup",
+    "categoryLabel": "Setup & Config",
+    "title": "Manual Installation",
+    "aliases": [],
+    "summary": "- This process is for installing only the MineColonies mod in your original Minecraft launcher. This is not a modpack installation guide.\n- Installation of the MineColonies mod is ",
+    "markdownPath": "knowledge/minecolonies/pages/setup/installation-guide/manual.md",
+    "source": "official"
+  },
+  {
+    "slug": "setup/configuration/minecolonies",
+    "category": "setup",
+    "categoryLabel": "Setup & Config",
+    "title": "MineColonies Configuration",
+    "aliases": [],
+    "summary": "",
+    "markdownPath": "knowledge/minecolonies/pages/setup/configuration/minecolonies.md",
+    "source": "official"
+  },
+  {
+    "slug": "setup/configuration",
+    "category": "setup",
+    "categoryLabel": "Setup & Config",
+    "title": "Mod Configuration",
+    "aliases": [],
+    "summary": "MineColonies and its dependency mods can be configured through their configuration files. See the pages below for the available settings for each mod.\n\n- MineColonies\n- Structurize",
+    "markdownPath": "knowledge/minecolonies/pages/setup/configuration.md",
+    "source": "official"
+  },
+  {
+    "slug": "setup/configuration/structurize",
+    "category": "setup",
+    "categoryLabel": "Setup & Config",
+    "title": "Structurize Configuration",
+    "aliases": [],
+    "summary": "",
+    "markdownPath": "knowledge/minecolonies/pages/setup/configuration/structurize.md",
+    "source": "official"
+  },
+  {
+    "slug": "systems/border",
+    "category": "systems",
+    "categoryLabel": "Systems",
+    "title": "Colony Border",
+    "aliases": [],
+    "summary": "Colonies have an area of claimed chunks (16x16 block areas) around them. Upon colony creation, a colony claims chunks in a square around it. The radius is set with the config setti",
+    "markdownPath": "knowledge/minecolonies/pages/systems/border.md",
+    "source": "official"
+  },
+  {
+    "slug": "systems/colonyconnections",
+    "category": "systems",
+    "categoryLabel": "Systems",
+    "title": "Colony Connections",
+    "aliases": [],
+    "summary": "Colony connections allow you to link your colony to neighbouring colonies, forming a network that serves as the foundation for future inter-colony features like trading and diploma",
+    "markdownPath": "knowledge/minecolonies/pages/systems/colonyconnections.md",
+    "source": "official"
+  },
+  {
+    "slug": "systems/protection",
+    "category": "systems",
+    "categoryLabel": "Systems",
+    "title": "Colony Protection",
+    "aliases": [],
+    "summary": "Our Colony Protection System (once a Town Hall is placed) can be toggled in the config file.\n\nThe protection turns all explosions off (by default), so creepers, TNT, and any modded",
+    "markdownPath": "knowledge/minecolonies/pages/systems/protection.md",
+    "source": "official"
+  },
+  {
+    "slug": "systems/pathing",
+    "category": "systems",
+    "categoryLabel": "Systems",
+    "title": "Pathfinding",
+    "aliases": [],
+    "summary": "You're sure to have noticed that getting your colonists to run the right way to their job isn't always easy. It almost seems like they have a mind of their own in how they move. Fo",
+    "markdownPath": "knowledge/minecolonies/pages/systems/pathing.md",
+    "source": "official"
+  },
+  {
+    "slug": "systems/quest",
+    "category": "systems",
+    "categoryLabel": "Systems",
+    "title": "Quests",
+    "aliases": [],
+    "summary": "Over time, citizens in your colony will come to you with quests. These can range from introductory quests that walk you through setting up your colony, to one-off side quests from ",
+    "markdownPath": "knowledge/minecolonies/pages/systems/quest.md",
+    "source": "official"
+  },
+  {
+    "slug": "systems/raid",
+    "category": "systems",
+    "categoryLabel": "Systems",
+    "title": "Raids",
+    "aliases": [],
+    "summary": "!Sleep If a raid is currently in progress, your colonists will stop working and run home!\n\n\nAs your colony develops, you may get raided by hostile forces. These forces can spawn al",
+    "markdownPath": "knowledge/minecolonies/pages/systems/raid.md",
+    "source": "official"
+  },
+  {
+    "slug": "systems/request",
+    "category": "systems",
+    "categoryLabel": "Systems",
+    "title": "Requests",
+    "aliases": [],
+    "summary": "As the mayor of a fledgling colony, you are sure to be busy managing your citizens and the multitude of issues that arise. At some point, you’ll have too many citizens to deal with",
+    "markdownPath": "knowledge/minecolonies/pages/systems/request.md",
+    "source": "official"
+  },
+  {
+    "slug": "systems/research",
+    "category": "systems",
+    "categoryLabel": "Systems",
+    "title": "Research",
+    "aliases": [],
+    "summary": "At the University, Researcher can research various upgrades to your colony. These are split into multiple trees:  See the Research tab in the MARMOT Wiki Codex or your Colony Resea",
+    "markdownPath": "knowledge/minecolonies/pages/systems/research.md",
+    "source": "official"
+  },
+  {
+    "slug": "systems/traits",
+    "category": "systems",
+    "categoryLabel": "Systems",
+    "title": "Traits",
+    "aliases": [],
+    "summary": "!Sleep If it is raining, snowing, nighttime, or a citizen died yesterday (in-game time), your citizens will stop working!\n\nWhen hiring a worker at a hut, the primary trait used in ",
+    "markdownPath": "knowledge/minecolonies/pages/systems/traits.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/schematics/advanced",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Advanced Topics",
+    "aliases": [],
+    "summary": "Using the Structurize/Sceptertag, you can place one or more job= tags on a hut block to restrict which workers can actually work in that building. This can be used to create themat",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/schematics/advanced.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/datapacks/citizen_names",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Citizen Names",
+    "aliases": [],
+    "summary": "Citizen names can be changed via a datapack. For the ones already in the mod, you can look it on Github.\nThe default.json file is loaded by default, patreons have a button in the T",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/datapacks/citizen_names.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/datapacks/custom_visitors",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Custom Visitors",
+    "aliases": [],
+    "summary": "Custom visitors can allow you to make specially skinned visitors in your colony that you can hire to become citizens.\n\n Note: Due to limitations, custom visitors skins cannot carry",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/datapacks/custom_visitors.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/datapacks",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Datapacks",
+    "aliases": [],
+    "summary": "MineColonies allows modifications of many features using data packs, including player and worker recipes, loot tables, and mob drops. This allows broad expansion by players or modp",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/datapacks.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/getting-started",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Getting Started",
+    "aliases": [],
+    "summary": "This guide assumes you have already installed the mod or modpack. If not, see the Installation page.\n\nThere are two ways to found a colony. Choose one of the options below. Once yo",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/getting-started.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/datapacks/loot_tables",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Loot Tables",
+    "aliases": [],
+    "summary": "Loot Tables control a variety of item drop behaviors, and can be used to add randomized chance to Crafter Recipes. They are loaded from loottables. See the Official Wiki for techni",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/datapacks/loot_tables.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/datapacks/recipes",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Recipes",
+    "aliases": [],
+    "summary": "While Item Tags determine the recipes that workers can be taught, colonists can also automatically learn special Crafter Recipes. These recipes can be different than those availabl",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/datapacks/recipes.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/datapacks/research",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Research",
+    "aliases": [],
+    "summary": "The Research System used by the University  can be lightly tweaked or heavily modified through the use of data packs in MineColonies versions 0.14.0 or higher. For the default rese",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/datapacks/research.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/schematics/schematic-design",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Schematic Design",
+    "aliases": [],
+    "summary": "This page covers the rules and conventions for designing schematics for style packs, including hut naming, supply camps and ships, building requirements, Plantation fields, minesha",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/schematics/schematic-design.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/schematics",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Schematics",
+    "aliases": [],
+    "summary": "Schematics are files containing block and entity information of an area scanned with the Structurize/Sceptersteel in-game. You can scan any building or structure you like in single",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/schematics.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/schematics/style-packs",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Style Packs",
+    "aliases": [],
+    "summary": "Styles are structured in so-called style packs. This is similar to a resource pack or data pack, in that it has a file with some metadata about the style (the name, a description, ",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/schematics/style-packs.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/datapacks/tags",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "Tags",
+    "aliases": [],
+    "summary": "Tags are a vanilla Minecraft feature, used to give properties to specific items (if within the tags\\items directory) or blocks (if within tags\\blocks directory). Item tags also use",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/datapacks/tags.md",
+    "source": "official"
+  },
+  {
+    "slug": "tutorials/schematics/worldgencolonies",
+    "category": "tutorials",
+    "categoryLabel": "Tutorials",
+    "title": "World Generation Colonies",
+    "aliases": [],
+    "summary": "World generation colonies are pre-built abandoned colonies that spawn naturally during world generation. This page covers how to create your own style for them.\n\n\n\nFirst, you need ",
+    "markdownPath": "knowledge/minecolonies/pages/tutorials/schematics/worldgencolonies.md",
+    "source": "official"
+  }
+]

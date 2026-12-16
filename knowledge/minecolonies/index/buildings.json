@@ -1,0 +1,703 @@
+[
+  {
+    "id": "alchemist",
+    "name": "Alchemist Laboratory",
+    "plural": "Alchemist Laboratories",
+    "aliases": [],
+    "group": "Magic & Special",
+    "description": "The Alchemist Laboratory is where your workers can brew potions, harvest netherwart and harvest mistletoe.",
+    "workers": [
+      "alchemist"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/alchemist",
+    "unlockedByResearchId": "technology/magic_potion"
+  },
+  {
+    "id": "beekeeper",
+    "name": "Apiary",
+    "plural": "Apiaries",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Apiary is where you keep your bees, the Beekeeper is responsible for breeding your bees whilst also harvesting their honey and honeycombs.",
+    "workers": [
+      "beekeeper"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/beekeeper",
+    "unlockedByResearchId": "unlockables/beekeeper"
+  },
+  {
+    "id": "archery",
+    "name": "Archery",
+    "plural": "Archeries",
+    "aliases": [],
+    "group": "Defense",
+    "description": "The Archery is where your Archers in training will train to become fully fledged Archers.",
+    "workers": [
+      "archer"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/archery",
+    "unlockedByResearchId": "combat/archery"
+  },
+  {
+    "id": "baker",
+    "name": "Bakery",
+    "plural": "Bakeries",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Bakery will make several products like bread, cookies, pastries, pies and so forth.",
+    "workers": [
+      "baker"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/baker"
+  },
+  {
+    "id": "barracks",
+    "name": "Barracks",
+    "plural": "Barracks",
+    "aliases": [],
+    "group": "Defense",
+    "description": "The Barracks is the ultimate protection for your colony. The Barracks consists of multiple towers that house up to 5 Guards, allowing you to get your military up and running fast.",
+    "workers": [
+      "archer",
+      "druid",
+      "knight"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/barracks",
+    "unlockedByResearchId": "combat/tactic_training"
+  },
+  {
+    "id": "barrackstower",
+    "name": "Barracks Tower",
+    "plural": "Barracks Towers",
+    "aliases": [],
+    "group": "Defense",
+    "description": "The Barracks Towers are part of the Barracks and can employ up to 5 Guards.",
+    "workers": [
+      "archer",
+      "druid",
+      "knight"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/barrackstower"
+  },
+  {
+    "id": "blacksmith",
+    "name": "Blacksmith's Hut",
+    "plural": "Blacksmith Huts",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Blacksmith is responsible for creating tools and armor of any material for your colonists.",
+    "workers": [
+      "blacksmith"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/blacksmith",
+    "unlockedByResearchId": "technology/blacksmithing"
+  },
+  {
+    "id": "builder",
+    "name": "Builder's Hut",
+    "plural": "Builder Huts",
+    "aliases": [],
+    "group": "Core",
+    "description": "The Builder is the most vital building in your colony, the Builder will construct any other building and is the first building you need in your colony.",
+    "workers": [
+      "builder"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/builder"
+  },
+  {
+    "id": "chickenherder",
+    "name": "Chicken Farmer's Hut",
+    "plural": "Chicken Farmer Huts",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Chicken Farmer is responsible for herding your chickens.",
+    "workers": [
+      "chickenherder"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/chickenherder"
+  },
+  {
+    "id": "combatacademy",
+    "name": "Combat Academy",
+    "plural": "Combat Academies",
+    "aliases": [],
+    "group": "Defense",
+    "description": "The Combat Academy is where your Knights in training will train to become fully fledged Knights.",
+    "workers": [
+      "knight"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/combatacademy",
+    "unlockedByResearchId": "combat/improved_swords"
+  },
+  {
+    "id": "composter",
+    "name": "Composter's Hut",
+    "plural": "Composter Huts",
+    "aliases": [],
+    "group": "Gathering",
+    "description": "The Composter is responsible for recycling organic materials into compost, which can be used by Farms, Plantations and Florists to more efficiently work.",
+    "workers": [
+      "composter"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/composter",
+    "unlockedByResearchId": "technology/biodegradable"
+  },
+  {
+    "id": "concretemixer",
+    "name": "Concrete Mixer's Hut",
+    "plural": "Concrete Mixer Huts",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Concrete Mixer is responsible for creating concrete powder and concrete in your colony.",
+    "workers": [
+      "concretemixer"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/concretemixer",
+    "unlockedByResearchId": "technology/concrete_mixing"
+  },
+  {
+    "id": "kitchen",
+    "name": "Cookery",
+    "plural": "Cookeries",
+    "aliases": [
+      "Chef's Kitchen"
+    ],
+    "group": "Food & Farming",
+    "description": "The Cookery is where food for your colonists will be cooked.",
+    "workers": [
+      "chef"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/kitchen",
+    "unlockedByResearchId": "civilian/gourmand"
+  },
+  {
+    "id": "deliveryman",
+    "name": "Courier's Hut",
+    "plural": "Courier Huts",
+    "aliases": [],
+    "group": "Logistics",
+    "description": "The Courier is a vital building to the automation of your colony, Couriers are employed by the Warehouse to ensure items are brought around your colony.",
+    "workers": [
+      "courier"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/deliveryman"
+  },
+  {
+    "id": "cowboy",
+    "name": "Cowhand's Hut",
+    "plural": "Cowhand Huts",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Cowhand is responsible for herding your cows.",
+    "workers": [
+      "cowboy"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/cowboy"
+  },
+  {
+    "id": "crusher",
+    "name": "Crusher's Hut",
+    "plural": "Crusher Huts",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Crusher will crush certain blocks into other blocks, like cobblestone into gravel, allowing your colony access to new materials.",
+    "workers": [
+      "crusher"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/crusher",
+    "unlockedByResearchId": "technology/rocking_roll"
+  },
+  {
+    "id": "dyer",
+    "name": "Dyer's Hut",
+    "plural": "Dyer Huts",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Dyer is able to turn blocks like wool into their dyed variants.",
+    "workers": [
+      "dyer"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/dyer",
+    "unlockedByResearchId": "technology/rainbow_heaven"
+  },
+  {
+    "id": "enchanter",
+    "name": "Enchanter's Tower",
+    "plural": "Enchanter Towers",
+    "aliases": [],
+    "group": "Magic & Special",
+    "description": "The Enchanter will create enchanted books using ancient tomes and experience. The Enchanter automatically goes around your colony collecting experience from other citizens.",
+    "workers": [
+      "enchanter"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/enchanter",
+    "unlockedByResearchId": "unlockables/enchanter"
+  },
+  {
+    "id": "farmer",
+    "name": "Farmer's Hut",
+    "plural": "Farmer's Huts",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Farm is one of the main sources of food production for your colony, farms are able to grow any root crop that has to be placed on farmland.",
+    "workers": [
+      "farmer"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/farmer"
+  },
+  {
+    "id": "fisherman",
+    "name": "Fisher's Hut",
+    "plural": "Fisher Huts",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Fisher will catch fish and treasure from the vast oceans in your world.",
+    "workers": [
+      "fisher"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/fisherman"
+  },
+  {
+    "id": "fletcher",
+    "name": "Fletcher's Hut",
+    "plural": "Fletcher Huts",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Fletcher is your master bowmaker, they will craft bows and arrows. But also anything else to do with string, like fishing rods.",
+    "workers": [
+      "fletcher"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/fletcher",
+    "unlockedByResearchId": "technology/stringwork"
+  },
+  {
+    "id": "florist",
+    "name": "Flowershop",
+    "plural": "Flowershops",
+    "aliases": [],
+    "group": "Gathering",
+    "description": "The Florist will grow flowers for you, they need compost from the Composter to be able to do this.",
+    "workers": [
+      "florist"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/florist",
+    "unlockedByResearchId": "technology/flower_power"
+  },
+  {
+    "id": "lumberjack",
+    "name": "Forester's Hut",
+    "plural": "Forester's Huts",
+    "aliases": [],
+    "group": "Gathering",
+    "description": "The Forester will cut down trees in your colony, you can tell them what trees to cut down and even in what area they're allowed to cut trees down.",
+    "workers": [
+      "forester"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/lumberjack"
+  },
+  {
+    "id": "gatehouse",
+    "name": "Gatehouse",
+    "plural": "Gatehouses",
+    "aliases": [],
+    "group": "Defense",
+    "description": "The Gatehouse stations two guards at fixed positions to defend your colony's entrance and enables colony connections to other colonies.",
+    "workers": [
+      "archer",
+      "knight"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/gatehouse"
+  },
+  {
+    "id": "glassblower",
+    "name": "Glassblower's Hut",
+    "plural": "Glassblower Huts",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Glassblower creates glass and other created using glass.",
+    "workers": [
+      "glassblower"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/glassblower",
+    "unlockedByResearchId": "technology/glassblowing"
+  },
+  {
+    "id": "graveyard",
+    "name": "Graveyard",
+    "plural": "Graveyards",
+    "aliases": [],
+    "group": "Services",
+    "description": "The Graveyard is where your deceased citizens will be laid to rest. Every citizen will get a gravestone with their name on it, as long as there is room.",
+    "workers": [
+      "undertaker"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/graveyard",
+    "unlockedByResearchId": "civilian/remembrance"
+  },
+  {
+    "id": "guardtower",
+    "name": "Guard Tower",
+    "plural": "Guard Towers",
+    "aliases": [],
+    "group": "Defense",
+    "description": "The Guard Tower is your primary defense, every tower will employ a single Guard and can greatly expand your colony claim radius.",
+    "workers": [
+      "archer",
+      "druid",
+      "knight"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/guardtower"
+  },
+  {
+    "id": "hospital",
+    "name": "Hospital",
+    "plural": "Hospitals",
+    "aliases": [],
+    "group": "Services",
+    "description": "The Hospital will treat your sick citizens. Several types of diseases will be able to spread through your colony, make sure they don't get out of control!",
+    "workers": [
+      "healer"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/hospital",
+    "unlockedByResearchId": "civilian/stamina"
+  },
+  {
+    "id": "residence",
+    "name": "House",
+    "plural": "Houses",
+    "aliases": [
+      "Residence"
+    ],
+    "group": "Residential",
+    "description": "The House, the place to call home for your citizens, your citizens will live and sleep here. Every citizen wants a roof above their head so they can be as efficient as possible.",
+    "workers": [],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/residence"
+  },
+  {
+    "id": "library",
+    "name": "Library",
+    "plural": "Libraries",
+    "aliases": [],
+    "group": "Education & Research",
+    "description": "The Library is where your citizens can come to study, increasing their intelligence. This will make them more efficient learning other skills.",
+    "workers": [
+      "librarystudent"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/library",
+    "unlockedByResearchId": "civilian/higher_learning"
+  },
+  {
+    "id": "mechanic",
+    "name": "Mechanic's Hut",
+    "plural": "Mechanic Huts",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Mechanic is the master of redstone, because the Mechanic is so smart, he will also be able to make things that no one else in the colony could.",
+    "workers": [
+      "mechanic"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/mechanic",
+    "unlockedByResearchId": "technology/hitting_iron"
+  },
+  {
+    "id": "miner",
+    "name": "Mine",
+    "plural": "Mines",
+    "aliases": [],
+    "group": "Gathering",
+    "description": "The Miner will gather stone and ores from the depths below, they will make a vast tunnel network underground to gather all of your valuables.",
+    "workers": [
+      "miner"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/miner"
+  },
+  {
+    "id": "mysticalsite",
+    "name": "Mystical Site",
+    "plural": "Mystical Sites",
+    "aliases": [],
+    "group": "Magic & Special",
+    "description": "The Mystical Site is a place where your citizens can come and pray, which will make them a little bit happier.",
+    "workers": [],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/mysticalsite",
+    "unlockedByResearchId": "civilian/monument"
+  },
+  {
+    "id": "netherworker",
+    "name": "Nether Mine",
+    "plural": "Nether Mines",
+    "aliases": [],
+    "group": "Gathering",
+    "description": "The Nether Miner is a dangerous job, this worker will venture to the Nether to gather special items that can only be found in the Nether.",
+    "workers": [
+      "netherminer"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/netherworker",
+    "unlockedByResearchId": "technology/nether_expedition"
+  },
+  {
+    "id": "plantation",
+    "name": "Plantation",
+    "plural": "Plantations",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Plantation is the place to go for any plants or non-farmland food that your colony may need.",
+    "workers": [
+      "planter"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/plantation",
+    "unlockedByResearchId": "unlockables/plantation"
+  },
+  {
+    "id": "quarry",
+    "name": "Quarry",
+    "plural": "Quarries",
+    "aliases": [],
+    "group": "Gathering",
+    "description": "The Quarry is the big brother of the Mine, need a whole load of stone? Build a Quarry, they will be digging enormous holes to gather vast amounts of materials. Quarries come in different sizes.",
+    "workers": [
+      "quarrier"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/quarry",
+    "unlockedByResearchId": "unlockables/quarry"
+  },
+  {
+    "id": "rabbithutch",
+    "name": "Rabbit Hutch",
+    "plural": "Rabbit Hutches",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Rabbit Hutch is responsible for herding your rabbits.",
+    "workers": [
+      "rabbitherder"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/rabbithutch"
+  },
+  {
+    "id": "cook",
+    "name": "Restaurant",
+    "plural": "Restaurants",
+    "aliases": [
+      "Dining Hall"
+    ],
+    "group": "Food & Farming",
+    "description": "The Restaurant will ensure that your citizens are well fed, make sure you keep them supplied with food so that they can keep your colonist fed.",
+    "workers": [
+      "cook"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/cook"
+  },
+  {
+    "id": "sawmill",
+    "name": "Sawmill",
+    "plural": "Sawmills",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Sawmill is where all your wood is transformed into more useful wood! Carpenters can craft nearly all wooden materials there are.",
+    "workers": [
+      "carpenter"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/sawmill",
+    "unlockedByResearchId": "technology/woodwork"
+  },
+  {
+    "id": "school",
+    "name": "School",
+    "plural": "Schools",
+    "aliases": [],
+    "group": "Education & Research",
+    "description": "The School is where your children come to learn from their teachers. They can level up their intelligence before growing up, and heading off to work.",
+    "workers": [
+      "teacher",
+      "pupil"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/school",
+    "unlockedByResearchId": "civilian/keen"
+  },
+  {
+    "id": "shepherd",
+    "name": "Shepherd's Hut",
+    "plural": "Shepherd's Huts",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Shepherd's Hut is responsible for herding your sheep.",
+    "workers": [
+      "shepherd"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/shepherd"
+  },
+  {
+    "id": "sifter",
+    "name": "Sifter's Hut",
+    "plural": "Sifter Huts",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Sifter can turn \"useless\" materials into valuable materials, by seeing what comes out from sieving them through a mesh.",
+    "workers": [
+      "sifter"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/sifter",
+    "unlockedByResearchId": "technology/sifting"
+  },
+  {
+    "id": "smeltery",
+    "name": "Smeltery",
+    "plural": "Smelteries",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Smeltery can turn all of your ores into ingots, higher level Smelteries can utilize more furnaces.",
+    "workers": [
+      "smelter"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/smeltery",
+    "unlockedByResearchId": "technology/hot_boots"
+  },
+  {
+    "id": "stable",
+    "name": "Stable",
+    "plural": "Stables",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Stable is where the Stablemaster trains horses into Cavalry Horses and prepares mounted units for combat.",
+    "workers": [
+      "stablemaster",
+      "cavalry"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/stable"
+  },
+  {
+    "id": "stonesmeltery",
+    "name": "Stone Smeltery",
+    "plural": "Stone Smelteries",
+    "aliases": [
+      "Brick Yard"
+    ],
+    "group": "Crafting",
+    "description": "The Stone Smeltery is your general smelter for your colony, they can smelt things like cobblestone into stone, sand into sandstone and so forth.",
+    "workers": [
+      "stonesmelter"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/stonesmeltery",
+    "unlockedByResearchId": "technology/stone_smelting"
+  },
+  {
+    "id": "stonemason",
+    "name": "Stonemason's Hut",
+    "plural": "Stonemason Huts",
+    "aliases": [],
+    "group": "Crafting",
+    "description": "The Stonemason is where all your stone produts are sculped into other stone products! Stonemasons can craft nearly all stone materials there are.",
+    "workers": [
+      "stonemason"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/stonemason",
+    "unlockedByResearchId": "technology/stone_cake"
+  },
+  {
+    "id": "swineherder",
+    "name": "Swineherd's Hut",
+    "plural": "Swineherd Huts",
+    "aliases": [],
+    "group": "Food & Farming",
+    "description": "The Swineherd's Hut is responsible for herding your pigs.",
+    "workers": [
+      "swineherder"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/swineherder"
+  },
+  {
+    "id": "tavern",
+    "name": "Tavern",
+    "plural": "Taverns",
+    "aliases": [],
+    "group": "Residential",
+    "description": "The Tavern is where you can get visitors to your colony who are eager to join your colony. The Tavern also functions as basic housing for your starting citizens.",
+    "workers": [],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/tavern"
+  },
+  {
+    "id": "townhall",
+    "name": "Town Hall",
+    "plural": "Town Halls",
+    "aliases": [],
+    "group": "Core",
+    "description": "The Townhall is the starting point of your colony, from here you can manage everything regarding your colony.",
+    "workers": [],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/townhall"
+  },
+  {
+    "id": "university",
+    "name": "University",
+    "plural": "Universities",
+    "aliases": [],
+    "group": "Education & Research",
+    "description": "The University is where you research new technologies, unlocking new buildings, bonuses for your citizens or other new features. This is an essential building to have.",
+    "workers": [
+      "researcher"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/university"
+  },
+  {
+    "id": "warehouse",
+    "name": "Warehouse",
+    "plural": "Warehouses",
+    "aliases": [],
+    "group": "Logistics",
+    "description": "The Warehouse is the main building you need for colony automation. The Warehouse serves as the storage for your entire colony and employs Couriers to haul goods around your colony.",
+    "workers": [
+      "courier"
+    ],
+    "maxLevel": 5,
+    "wikiSlug": "buildings/warehouse"
+  }
+]
