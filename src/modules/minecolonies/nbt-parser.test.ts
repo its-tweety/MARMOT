@@ -117,6 +117,72 @@ describe("MineColonies NBT Parser", () => {
             },
           },
         },
+        work: {
+          type: nbt.TagType.Compound,
+          value: {
+            workOrders: {
+              type: nbt.TagType.List,
+              value: {
+                type: nbt.TagType.Compound,
+                value: [
+                  {
+                    id: { type: nbt.TagType.Int, value: 11 },
+                    type: { type: nbt.TagType.String, value: "building" },
+                    workOrderType: { type: nbt.TagType.Int, value: 1 }, // UPGRADE
+                    priority: { type: nbt.TagType.Int, value: 5 },
+                    currentLevel: { type: nbt.TagType.Int, value: 3 },
+                    targetLevel: { type: nbt.TagType.Int, value: 4 },
+                    structurePack: { type: nbt.TagType.String, value: "medievaloak" },
+                    structurePath: { type: nbt.TagType.String, value: "buildings/townhall4.blueprint" },
+                    cleared: { type: nbt.TagType.Byte, value: 1 },
+                    requested: { type: nbt.TagType.Byte, value: 1 },
+                    location: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        x: { type: nbt.TagType.Int, value: 120 },
+                        y: { type: nbt.TagType.Int, value: 68 },
+                        z: { type: nbt.TagType.Int, value: -45 },
+                      },
+                    },
+                    claimedByBuilding: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        x: { type: nbt.TagType.Int, value: 110 },
+                        y: { type: nbt.TagType.Int, value: 68 },
+                        z: { type: nbt.TagType.Int, value: -50 },
+                      },
+                    },
+                  },
+                  {
+                    id: { type: nbt.TagType.Int, value: 12 },
+                    type: { type: nbt.TagType.String, value: "decoration" },
+                    workOrderType: { type: nbt.TagType.Int, value: 2 }, // REPAIR
+                    priority: { type: nbt.TagType.Int, value: 2 },
+                    currentLevel: { type: nbt.TagType.Int, value: 1 },
+                    targetLevel: { type: nbt.TagType.Int, value: 1 },
+                    structurePath: { type: nbt.TagType.String, value: "decorations/stone_bridge.blueprint" },
+                    location: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        x: { type: nbt.TagType.Int, value: 160 },
+                        y: { type: nbt.TagType.Int, value: 64 },
+                        z: { type: nbt.TagType.Int, value: -10 },
+                      },
+                    },
+                    claimedByBuilding: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        x: { type: nbt.TagType.Int, value: 0 },
+                        y: { type: nbt.TagType.Int, value: 0 },
+                        z: { type: nbt.TagType.Int, value: 0 },
+                      },
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        },
         citizenManager: {
           type: nbt.TagType.Compound,
           value: {
@@ -199,6 +265,26 @@ describe("MineColonies NBT Parser", () => {
         status: "in_progress",
       })
     );
+
+    // Active Work Orders parsed (upgrade claimed + repair queued)
+    expect(parsed.workOrders).toHaveLength(2);
+    expect(parsed.workOrders[0]).toMatchObject({
+      id: 11,
+      action: "upgrade",
+      buildingType: "townhall",
+      currentLevel: 3,
+      targetLevel: 4,
+      cleared: true,
+      requested: true,
+      claimedByBuilder: { x: 110, y: 68, z: -50 },
+    });
+    expect(parsed.workOrders[1]).toMatchObject({
+      id: 12,
+      action: "repair",
+      orderKind: "decoration",
+      claimedByBuilder: null,
+    });
+    expect(parsed.citizensSummary.workOrders).toHaveLength(2);
 
     // Weighted happiness: (1.0*2 + 0.6*2)/4 * 10 = 8.0; avg(8.0, 7.0) = 7.5
     expect(parsed.citizensSummary.citizens[0].happiness).toBe(8);
