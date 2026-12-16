@@ -6,7 +6,11 @@ import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
 import type {
+  BuildingFootprint,
+  ClaimedChunk,
   ColonyBuilding,
+  ColonyField,
+  ColonyRaidEvent,
   ColonyTerrainMapData,
   ColonyWorkOrder,
 } from "@/core/types";
@@ -33,6 +37,10 @@ interface ColonyMap2DProps {
   wikiBuildings: WikiBuilding[];
   terrainMap?: ColonyTerrainMapData | null;
   workOrders?: ColonyWorkOrder[];
+  buildingFootprints?: BuildingFootprint[];
+  claimedChunks?: ClaimedChunk[];
+  raidHistory?: ColonyRaidEvent[];
+  fields?: ColonyField[];
   onRefresh: () => Promise<void>;
 }
 
@@ -42,6 +50,10 @@ export function ColonyMap2D({
   wikiBuildings,
   terrainMap,
   workOrders = [],
+  buildingFootprints = [],
+  claimedChunks = [],
+  raidHistory = [],
+  fields = [],
   onRefresh,
 }: ColonyMap2DProps) {
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -81,6 +93,53 @@ export function ColonyMap2D({
     );
   }, [workOrders, placed]);
 
+  const footprintByCoord = useMemo(() => {
+    const map = new Map<string, BuildingFootprint>();
+    for (const fp of buildingFootprints) {
+      map.set(`${fp.x},${fp.z}`, fp);
+    }
+    return map;
+  }, [buildingFootprints]);
+
+  const claimPerimeterSegments = useMemo(() => {
+    if (claimedChunks.length === 0) return [];
+    const set = new Set(claimedChunks.map((c) => `${c.cx},${c.cz}`));
+    const segs: Array<{ x1: number; y1: number; x2: number; y2: number }> = [];
+    for (const { cx, cz } of claimedChunks) {
+      const x0 = cx * 16;
+      const z0 = cz * 16;
+      const x1 = x0 + 16;
+      const z1 = z0 + 16;
+      if (!set.has(`${cx},${cz - 1}`)) segs.push({ x1: x0, y1: z0, x2: x1, y2: z0 });
+      if (!set.has(`${cx},${cz + 1}`)) segs.push({ x1: x0, y1: z1, x2: x1, y2: z1 });
+      if (!set.has(`${cx - 1},${cz}`)) segs.push({ x1: x0, y1: z0, x2: x0, y2: z1 });
+      if (!set.has(`${cx + 1},${cz}`)) segs.push({ x1: x1, y1: z0, x2: x1, y2: z1 });
+    }
+    return segs;
+  }, [claimedChunks]);
+
+  const raidSpawns = useMemo(() => {
+    const list: Array<{
+      x: number;
+      z: number;
+      raidType: string;
+      raiderAmount: number;
+      lostCitizens: number;
+    }> = [];
+    for (const r of raidHistory) {
+      for (const s of r.spawns) {
+        list.push({
+          x: s.x,
+          z: s.z,
+          raidType: s.raidType || r.raidType,
+          raiderAmount: r.raiderAmount,
+          lostCitizens: r.lostCitizens,
+        });
+      }
+    }
+    return list;
+  }, [raidHistory]);
+
   const bounds = useMemo(() => {
     if (placed.length === 0) {
       if (terrainMap) {
@@ -108,6 +167,9 @@ export function ColonyMap2D({
   const [pan, setPan] = useState({ dx: 0, dz: 0 });
   const [showTerrain, setShowTerrain] = useState(true);
   const [showGrid, setShowGrid] = useState(true);
+  const [showFootprints, setShowFootprints] = useState(true);
+  const [showClaims, setShowClaims] = useState(true);
+  const [showRaids, setShowRaids] = useState(true);
   const [terrainOpacity, setTerrainOpacity] = useState(0.9);
   const [hoverCoords, setHoverCoords] = useState<{ x: number; z: number } | null>(
     null
@@ -227,6 +289,33 @@ export function ColonyMap2D({
               onClick={() => setShowTerrain((v) => !v)}
             >
               {showTerrain ? "Blocks: ON" : "Blocks: OFF"}
+            </PixelButton>
+          )}
+          {buildingFootprints.length > 0 && (
+            <PixelButton
+              size="sm"
+              variant={showFootprints ? "gold" : "stone"}
+              onClick={() => setShowFootprints((v) => !v)}
+            >
+              {showFootprints ? "Footprints: ON" : "Footprints: OFF"}
+            </PixelButton>
+          )}
+          {claimedChunks.length > 0 && (
+            <PixelButton
+              size="sm"
+              variant={showClaims ? "copper" : "stone"}
+              onClick={() => setShowClaims((v) => !v)}
+            >
+              {showClaims ? `Claims (${claimedChunks.length})` : "Claims: OFF"}
+            </PixelButton>
+          )}
+          {raidSpawns.length > 0 && (
+            <PixelButton
+              size="sm"
+              variant={showRaids ? "danger" : "stone"}
+              onClick={() => setShowRaids((v) => !v)}
+            >
+              {showRaids ? `Raids (${raidSpawns.length})` : "Raids: OFF"}
             </PixelButton>
           )}
           <PixelButton
@@ -352,6 +441,114 @@ export function ColonyMap2D({
                   opacity={terrainOpacity}
                   style={{ imageRendering: "pixelated" }}
                 />
+              )}
+
+              {/* Colony Claimed Chunks & Exact Outer Border */}
+              {showClaims && claimedChunks.length > 0 && (
+                <g pointerEvents="none">
+                  {claimedChunks.map((ch) => (
+                    <rect
+                      key={`cl-${ch.cx}-${ch.cz}`}
+                      x={ch.cx * 16}
+                      y={ch.cz * 16}
+                      width={16}
+                      height={16}
+                      fill="rgba(46, 194, 107, 0.08)"
+                    />
+                  ))}
+                  {claimPerimeterSegments.map((seg, i) => (
+                    <line
+                      key={`cseg-${i}`}
+                      x1={seg.x1}
+                      y1={seg.y1}
+                      x2={seg.x2}
+                      y2={seg.y2}
+                      stroke="#2ec26b"
+                      strokeWidth={Math.max(0.5, viewSpan * 0.006)}
+                    />
+                  ))}
+                </g>
+              )}
+
+              {/* Farm Fields Overlay */}
+              {showFootprints && fields.length > 0 && (
+                <g pointerEvents="none">
+                  {fields.map((f, idx) => {
+                    const fx0 = f.x - f.radius[3];
+                    const fz0 = f.z - f.radius[0];
+                    const fw = f.radius[3] + f.radius[1] + 1;
+                    const fh = f.radius[0] + f.radius[2] + 1;
+                    return (
+                      <g key={`field-${idx}`}>
+                        <rect
+                          x={fx0}
+                          y={fz0}
+                          width={fw}
+                          height={fh}
+                          fill="rgba(166, 206, 62, 0.22)"
+                          stroke="#a6ce3e"
+                          strokeWidth={Math.max(0.35, viewSpan * 0.004)}
+                          strokeDasharray={`${viewSpan * 0.008} ${viewSpan * 0.005}`}
+                        />
+                        <text
+                          x={f.x + 0.5}
+                          y={f.z + 0.5}
+                          textAnchor="middle"
+                          fill="#dff79e"
+                          stroke="#090b0f"
+                          strokeWidth={Math.max(0.3, viewSpan * 0.0045)}
+                          paintOrder="stroke"
+                          fontSize={Math.max(1.4, viewSpan * 0.018)}
+                          fontFamily="monospace"
+                        >
+                          {f.crop}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </g>
+              )}
+
+              {/* Real Building Footprints (corner1..corner2) */}
+              {showFootprints && buildingFootprints.length > 0 && (
+                <g>
+                  {placed.map((b) => {
+                    const fp = footprintByCoord.get(`${b.x},${b.z}`);
+                    if (!fp) return null;
+                    const meta = metaMap.get(b.buildingType);
+                    const palette =
+                      GROUP_COLORS[meta?.group || "Other"] || GROUP_COLORS.Other;
+                    const isSelected = b.id === selectedId;
+                    return (
+                      <rect
+                        key={`fp-${b.id}`}
+                        x={fp.minX}
+                        y={fp.minZ}
+                        width={fp.maxX - fp.minX + 1}
+                        height={fp.maxZ - fp.minZ + 1}
+                        fill={palette.fill}
+                        fillOpacity={isSelected ? 0.36 : 0.2}
+                        stroke={isSelected ? "#ffffff" : palette.fill}
+                        strokeWidth={
+                          isSelected
+                            ? Math.max(0.5, viewSpan * 0.006)
+                            : Math.max(0.3, viewSpan * 0.0038)
+                        }
+                        strokeDasharray={
+                          fp.isBuilt
+                            ? undefined
+                            : `${viewSpan * 0.01} ${viewSpan * 0.006}`
+                        }
+                        style={{ cursor: "pointer" }}
+                        onClick={(ev) => {
+                          if (placingId) return;
+                          ev.stopPropagation();
+                          setSelectedId(b.id);
+                        }}
+                      />
+                    );
+                  })}
+                </g>
               )}
 
               {/* Chunk / Block Grid */}
@@ -532,6 +729,56 @@ export function ColonyMap2D({
                   </g>
                 );
               })}
+              {/* Past Raid Spawn Markers */}
+              {showRaids && raidSpawns.length > 0 && (
+                <g pointerEvents="none">
+                  {raidSpawns.map((rs, idx) => {
+                    const rSize = Math.max(2.4, viewSpan * 0.02);
+                    return (
+                      <g key={`raid-${idx}`}>
+                        <circle
+                          cx={rs.x + 0.5}
+                          cy={rs.z + 0.5}
+                          r={rSize * 0.8}
+                          fill="rgba(217, 76, 76, 0.25)"
+                          stroke="#d94c4c"
+                          strokeWidth={viewSpan * 0.0045}
+                        />
+                        <line
+                          x1={rs.x + 0.5 - rSize * 0.55}
+                          y1={rs.z + 0.5 - rSize * 0.55}
+                          x2={rs.x + 0.5 + rSize * 0.55}
+                          y2={rs.z + 0.5 + rSize * 0.55}
+                          stroke="#ff6b6b"
+                          strokeWidth={viewSpan * 0.0055}
+                        />
+                        <line
+                          x1={rs.x + 0.5 + rSize * 0.55}
+                          y1={rs.z + 0.5 - rSize * 0.55}
+                          x2={rs.x + 0.5 - rSize * 0.55}
+                          y2={rs.z + 0.5 + rSize * 0.55}
+                          stroke="#ff6b6b"
+                          strokeWidth={viewSpan * 0.0055}
+                        />
+                        <text
+                          x={rs.x + 0.5}
+                          y={rs.z + 0.5 - rSize}
+                          textAnchor="middle"
+                          fill="#ff9393"
+                          stroke="#090b0f"
+                          strokeWidth={Math.max(0.35, viewSpan * 0.005)}
+                          paintOrder="stroke"
+                          fontSize={Math.max(1.5, viewSpan * 0.019)}
+                          fontFamily="monospace"
+                          fontWeight="bold"
+                        >
+                          RAID ({rs.raiderAmount})
+                        </text>
+                      </g>
+                    );
+                  })}
+                </g>
+              )}
             </svg>
           </div>
 

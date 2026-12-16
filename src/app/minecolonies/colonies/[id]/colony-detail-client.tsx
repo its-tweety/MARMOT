@@ -822,6 +822,10 @@ export function ColonyDetailClient({
             wikiBuildings={wikiBuildings}
             terrainMap={state.terrainMap}
             workOrders={activeWorkOrders}
+            buildingFootprints={state.latestSnapshot?.summary.buildingFootprints}
+            claimedChunks={state.latestSnapshot?.summary.claimedChunks}
+            raidHistory={state.latestSnapshot?.summary.raidHistory}
+            fields={state.latestSnapshot?.summary.fields}
             onRefresh={refreshState}
           />
         </div>
