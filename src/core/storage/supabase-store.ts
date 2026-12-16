@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { getSupabaseSecretKey, getSupabaseUrl } from "@/core/auth/supabase-env";
 import type {
   ChatMessageRecord,
   ChatSession,
@@ -24,14 +25,12 @@ import type {
 } from "./types";
 
 function createAdminClient(): SupabaseClient {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !serviceKey) {
+  const url = getSupabaseUrl();
+  const secretKey = getSupabaseSecretKey();
+  if (!url || !secretKey) {
     throw new Error("Supabase credentials missing");
   }
-  return createClient(url, serviceKey, {
+  return createClient(url, secretKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

@@ -11,8 +11,17 @@ import {
   isSupabaseConfigured,
 } from "@/core/auth/supabase-browser";
 
-export function LoginClient({ reason }: { reason?: string }) {
-  const configured = isSupabaseConfigured();
+export function LoginClient({
+  reason,
+  supabaseUrl,
+  supabasePublicKey,
+}: {
+  reason?: string;
+  supabaseUrl?: string;
+  supabasePublicKey?: string;
+}) {
+  const sbConfig = { url: supabaseUrl, publicKey: supabasePublicKey };
+  const configured = isSupabaseConfigured(sbConfig);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [status, setStatus] = useState<string | null>(null);
@@ -22,7 +31,7 @@ export function LoginClient({ reason }: { reason?: string }) {
     setLoading(true);
     setStatus(null);
     try {
-      const supabase = createSupabaseBrowserClient();
+      const supabase = createSupabaseBrowserClient(sbConfig);
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
@@ -40,7 +49,7 @@ export function LoginClient({ reason }: { reason?: string }) {
     setLoading(true);
     setStatus(null);
     try {
-      const supabase = createSupabaseBrowserClient();
+      const supabase = createSupabaseBrowserClient(sbConfig);
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
