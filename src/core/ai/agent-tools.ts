@@ -162,6 +162,7 @@ export function createMarmotAgentTools(params: {
               requirements: r.requirements,
             })),
           openGoals: state.goals.filter((g) => !g.completed),
+          activeWorkOrders: state.latestSnapshot?.summary.workOrders ?? [],
           citizensSnapshot: state.latestSnapshot?.summary ?? null,
         };
       },

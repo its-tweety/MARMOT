@@ -85,7 +85,38 @@ describe("MARMOT Live Context Builder", () => {
             updatedAt: "",
           },
         ],
-        latestSnapshot: null,
+        latestSnapshot: {
+          id: "snap-1",
+          colonyId: "col-1",
+          sourceFilename: "colony1.dat",
+          importedAt: "",
+          summary: {
+            citizenCount: 10,
+            averageHappiness: 8.2,
+            guardCount: 2,
+            unemployedCount: 1,
+            jobBreakdown: { Builder: 1, Chef: 1 },
+            citizens: [],
+            workOrders: [
+              {
+                id: 1,
+                orderKind: "building",
+                action: "upgrade",
+                buildingType: "kitchen",
+                displayName: "Cookery",
+                currentLevel: 1,
+                targetLevel: 2,
+                priority: 5,
+                x: 112,
+                y: 64,
+                z: -15,
+                claimedByBuilder: { x: 100, y: 64, z: -20 },
+                cleared: true,
+                requested: true,
+              },
+            ],
+          },
+        },
       },
       mods: [
         {
@@ -116,6 +147,8 @@ describe("MARMOT Live Context Builder", () => {
     expect(md).toContain("Chef's Kitchen");
     expect(md).toContain("Farmer's Delight");
     expect(md).toContain("Build Hospital");
+    expect(md).toContain("Active Work Orders");
+    expect(md).toContain("UPGRADE Lv 1 -> Lv 2");
     expect(md).toContain("Knowledge Base File Index");
   });
 });

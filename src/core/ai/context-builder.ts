@@ -170,6 +170,28 @@ export function formatContextMarkdown(params: {
       if (jobs) {
         lines.push(`- Job Breakdown: ${jobs}`);
       }
+
+      const workOrders = snap.workOrders || [];
+      if (workOrders.length > 0) {
+        lines.push("");
+        lines.push(
+          `#### Active Work Orders — Under Construction / Upgrade / Repair (${workOrders.length})`
+        );
+        for (const wo of workOrders) {
+          const meta = wo.buildingType ? buildingNameMap.get(wo.buildingType) : undefined;
+          const label = meta?.name || wo.displayName;
+          const status = wo.claimedByBuilder ? "In Progress (Builder assigned)" : "Queued";
+          const actionDesc =
+            wo.action === "upgrade"
+              ? `UPGRADE Lv ${wo.currentLevel} -> Lv ${wo.targetLevel}`
+              : wo.action === "build"
+                ? `BUILD Lv ${wo.targetLevel}`
+                : wo.action.toUpperCase();
+          const coords =
+            wo.x != null && wo.z != null ? ` @ (${wo.x}, ${wo.y ?? "?"}, ${wo.z})` : "";
+          lines.push(`- **${label}**: ${actionDesc} — ${status}${coords}`);
+        }
+      }
     }
     lines.push("");
   }
