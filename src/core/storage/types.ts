@@ -134,6 +134,7 @@ export interface DataStore {
     >
   ): Promise<ServerMod>;
   deleteMod(modId: string): Promise<void>;
+  deleteMods(workspaceId: string, modIds?: string[]): Promise<number>;
 
   listChatSessions(workspaceId: string): Promise<ChatSession[]>;
   createChatSession(input: {

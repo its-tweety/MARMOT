@@ -37,6 +37,10 @@ describe("Modlist Importers & MineColonies Integration Detection", () => {
 
     const unknown = detectMinecoloniesIntegration("random-torch-mod", "Random Torch");
     expect(unknown).toBeNull();
+
+    // Short aliases like "create" or "rei" must not false-positive on substrings
+    expect(detectMinecoloniesIntegration("alexs-creatures", "Alex's Creatures")).toBeNull();
+    expect(detectMinecoloniesIntegration("reimagined-biomes", "Reimagined Biomes")).toBeNull();
   });
 
   it("parses modrinth.index.json and plain text lists deduplicating slugs", () => {

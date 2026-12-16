@@ -492,6 +492,21 @@ export class LocalJsonDataStore implements DataStore {
     writeDb(db);
   }
 
+  async deleteMods(workspaceId: string, modIds?: string[]): Promise<number> {
+    const db = readDb();
+    const before = db.mods.length;
+    if (modIds && modIds.length > 0) {
+      const idSet = new Set(modIds);
+      db.mods = db.mods.filter(
+        (m) => !(m.workspaceId === workspaceId && idSet.has(m.id))
+      );
+    } else {
+      db.mods = db.mods.filter((m) => m.workspaceId !== workspaceId);
+    }
+    writeDb(db);
+    return before - db.mods.length;
+  }
+
   async listChatSessions(workspaceId: string): Promise<ChatSession[]> {
     return readDb()
       .chatSessions.filter((s) => s.workspaceId === workspaceId)

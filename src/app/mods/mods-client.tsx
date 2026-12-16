@@ -20,6 +20,7 @@ export function ModsClient({
   const [filter, setFilter] = useState<"all" | "minecolonies" | "notes">("all");
   const [panelMode, setPanelMode] = useState<"none" | "add" | "import">("none");
   const [editingMod, setEditingMod] = useState<ServerMod | null>(null);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   // Single Add state
   const [modName, setModName] = useState("");
@@ -163,7 +164,69 @@ export function ModsClient({
     const res = await fetch(`/api/mods?modId=${modId}`, { method: "DELETE" });
     if (res.ok) {
       if (editingMod?.id === modId) setEditingMod(null);
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        next.delete(modId);
+        return next;
+      });
       await refreshMods();
+    }
+  }
+
+  function toggleSelectMod(modId: string) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(modId)) next.delete(modId);
+      else next.add(modId);
+      return next;
+    });
+  }
+
+  function selectAllVisible() {
+    setSelectedIds(new Set(filteredMods.map((m) => m.id)));
+  }
+
+  function clearSelection() {
+    setSelectedIds(new Set());
+  }
+
+  async function handleBulkDelete(mode: "selected" | "all") {
+    const count = mode === "all" ? mods.length : selectedIds.size;
+    if (count === 0) return;
+    const msg =
+      mode === "all"
+        ? `Delete ALL ${mods.length} mods from the server modlist? This cannot be undone.`
+        : `Delete ${count} selected mod${count > 1 ? "s" : ""} from the server modlist?`;
+    if (!confirm(msg)) return;
+
+    setBusy(true);
+    setImportStatus(null);
+    try {
+      const res = await fetch("/api/mods", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          mode === "all"
+            ? { all: true }
+            : { modIds: Array.from(selectedIds) }
+        ),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        if (
+          editingMod &&
+          (mode === "all" || selectedIds.has(editingMod.id))
+        ) {
+          setEditingMod(null);
+        }
+        setSelectedIds(new Set());
+        await refreshMods();
+        setImportStatus(`Deleted ${data.deletedCount} mod(s) from the server modlist.`);
+      } else {
+        setImportStatus(`Error: ${data.error || "Bulk delete failed"}`);
+      }
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -394,6 +457,54 @@ export function ModsClient({
             </PixelButton>
           </div>
         </div>
+
+        {/* Bulk Selection & Deletion Bar */}
+        {mods.length > 0 && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#262d40] pt-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <button
+                type="button"
+                onClick={selectAllVisible}
+                className="font-pixel text-[10px] text-[#70e6d8] hover:underline"
+              >
+                Select Visible ({filteredMods.length})
+              </button>
+              {selectedIds.size > 0 && (
+                <>
+                  <span className="text-[#495473]">·</span>
+                  <button
+                    type="button"
+                    onClick={clearSelection}
+                    className="font-pixel text-[10px] text-[#98a3bc] hover:text-white"
+                  >
+                    Clear Selection ({selectedIds.size})
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {selectedIds.size > 0 && (
+                <PixelButton
+                  size="sm"
+                  variant="danger"
+                  disabled={busy}
+                  onClick={() => void handleBulkDelete("selected")}
+                >
+                  Delete Selected ({selectedIds.size})
+                </PixelButton>
+              )}
+              <PixelButton
+                size="sm"
+                variant="stone"
+                disabled={busy}
+                onClick={() => void handleBulkDelete("all")}
+              >
+                Clear All Mods
+              </PixelButton>
+            </div>
+          </div>
+        )}
       </PixelPanel>
 
       {/* Mod Editor Drawer / Inline Panel */}
@@ -509,24 +620,38 @@ export function ModsClient({
             const askQuery = encodeURIComponent(
               `How does the installed mod "${m.name}" work, and how can I use it alongside my MineColonies colony?`
             );
+            const isSelected = selectedIds.has(m.id);
             return (
               <PixelPanel
                 key={m.id}
                 className={`flex flex-col justify-between p-4 ${
-                  m.integratesMinecolonies ? "border-[#2ec26b]/80" : ""
+                  isSelected
+                    ? "border-[#d94c4c] bg-[#24161a]"
+                    : m.integratesMinecolonies
+                      ? "border-[#2ec26b]/80"
+                      : ""
                 }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <h3 className="truncate font-pixel text-sm text-[#f4f7ff]">
-                        {m.name}
-                      </h3>
-                      {m.version && (
-                        <p className="font-mono-code text-[10px] text-[#7f8ba6]">
-                          v{m.version} · {m.sourcePlatform}
-                        </p>
-                      )}
+                    <div className="flex min-w-0 items-start gap-2.5">
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        onChange={() => toggleSelectMod(m.id)}
+                        aria-label={`Select ${m.name}`}
+                        className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#d94c4c]"
+                      />
+                      <div className="min-w-0">
+                        <h3 className="truncate font-pixel text-sm text-[#f4f7ff]">
+                          {m.name}
+                        </h3>
+                        {m.version && (
+                          <p className="font-mono-code text-[10px] text-[#7f8ba6]">
+                            v{m.version} · {m.sourcePlatform}
+                          </p>
+                        )}
+                      </div>
                     </div>
                     <div className="flex shrink-0 flex-wrap gap-1">
                       {m.integratesMinecolonies && (
