@@ -49,6 +49,7 @@ export function AssistantClient({
   const [colonyId, setColonyId] = useState<string>(initialColonyId);
   const [selectedModel, setSelectedModel] = useState<string>(modelName);
   const [input, setInput] = useState<string>(initialPrompt);
+  const [clientError, setClientError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const sessionIdRef = useRef<string | null>(activeSessionId);
@@ -142,12 +143,19 @@ export function AssistantClient({
   async function handleSend(textToSend?: string) {
     const text = (textToSend ?? input).trim();
     if (!text || isBusy) return;
-    if (!sessionIdRef.current) {
-      await createNewSession();
+    setClientError(null);
+    try {
+      if (!sessionIdRef.current) {
+        await createNewSession();
+      }
+      setInput("");
+      await sendMessage({ text });
+      await refreshSessions();
+    } catch (e) {
+      setClientError(
+        e instanceof Error ? e.message : "Failed to send message to MARMOT AI."
+      );
     }
-    setInput("");
-    await sendMessage({ text });
-    await refreshSessions();
   }
 
   return (
@@ -346,9 +354,14 @@ export function AssistantClient({
                         ) : (
                           <MarkdownRenderer content={textContent} />
                         )
-                      ) : (
+                      ) : isBusy ? (
                         <p className="font-mono-code text-xs text-[#70e6d8]">
-                          Consulting wiki & colony data...
+                          Consulting wiki &amp; colony data...
+                        </p>
+                      ) : (
+                        <p className="font-mono-code text-xs text-[#f7d665]">
+                          No text response was generated after tool lookup. Please try
+                          sending again or switching model.
                         </p>
                       )}
                     </div>
@@ -357,9 +370,17 @@ export function AssistantClient({
               })
             )}
 
-            {error && (
+            {status === "submitted" && (
+              <div className="flex items-start">
+                <div className="border-2 border-[#2e364c] bg-[#131722] px-3.5 py-2.5 font-mono-code text-xs text-[#70e6d8]">
+                  MARMOT is thinking ({selectedModel})...
+                </div>
+              </div>
+            )}
+
+            {(error || clientError) && (
               <div className="border-2 border-[#d94c4c] bg-[#3f1616] p-3 text-xs text-[#ffb0b0]">
-                {error.message || "Error contacting MARMOT AI."}
+                {clientError || error?.message || "Error contacting MARMOT AI."}
               </div>
             )}
           </div>
