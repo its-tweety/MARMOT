@@ -3,6 +3,8 @@ import type {
   CitizenSnapshotItem,
   ColonyBuilding,
   ColonySnapshotSummary,
+  ColonyWorkOrder,
+  WorkOrderAction,
 } from "@/core/types";
 
 export interface ParsedNbtBuilding {
@@ -31,6 +33,7 @@ export interface ParsedMinecoloniesNbt {
   style?: string;
   buildings: ParsedNbtBuilding[];
   research: ParsedNbtResearch[];
+  workOrders: ColonyWorkOrder[];
   citizensSummary: ColonySnapshotSummary;
   availableColonies?: Array<{ id: number; name: string }>;
 }
@@ -437,6 +440,153 @@ export function extractResearchFromColonyNbt(
   return results.sort((a, b) => a.researchId.localeCompare(b.researchId));
 }
 
+function parseWorkOrderAction(raw: unknown): WorkOrderAction {
+  if (typeof raw === "number") {
+    if (raw === 1) return "upgrade";
+    if (raw === 2) return "repair";
+    if (raw === 3) return "remove";
+    return "build";
+  }
+  const s = String(raw || "").toUpperCase();
+  if (s.includes("UPGRADE")) return "upgrade";
+  if (s.includes("REPAIR")) return "repair";
+  if (s.includes("REMOVE") || s.includes("DECONSTRUCT")) return "remove";
+  return "build";
+}
+
+function inferWorkOrderBuildingType(
+  rawOrder: Record<string, unknown>,
+  matchedBuilding?: ParsedNbtBuilding
+): string | null {
+  if (matchedBuilding) return matchedBuilding.buildingType;
+
+  const translationKey = String(rawOrder.translationKey ?? "");
+  if (translationKey) {
+    const hutMatch = translationKey.match(/blockhut([a-z0-9_]+)/i);
+    if (hutMatch) {
+      return normalizeBuildingType(hutMatch[1]);
+    }
+  }
+
+  const structurePath = String(rawOrder.structurePath ?? "");
+  if (structurePath) {
+    const base = structurePath
+      .replace(/\\/g, "/")
+      .split("/")
+      .pop()
+      ?.replace(/\.blueprint$/i, "")
+      .replace(/\d+$/, "");
+    if (base && String(rawOrder.type ?? "").toLowerCase().includes("building")) {
+      return normalizeBuildingType(base);
+    }
+  }
+
+  return null;
+}
+
+function formatWorkOrderDisplayName(
+  rawOrder: Record<string, unknown>,
+  buildingType: string | null,
+  matchedBuilding?: ParsedNbtBuilding
+): string {
+  if (matchedBuilding?.displayName) return matchedBuilding.displayName;
+  if (buildingType) {
+    return buildingType.replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+  const structurePath = String(rawOrder.structurePath ?? "");
+  if (structurePath) {
+    const leaf = structurePath
+      .replace(/\\/g, "/")
+      .split("/")
+      .pop()
+      ?.replace(/\.blueprint$/i, "")
+      .replace(/[_-]+/g, " ")
+      .trim();
+    if (leaf) {
+      return leaf.replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+  }
+  return String(rawOrder.type ?? "Work Order");
+}
+
+/**
+ * Extracts active construction/upgrade/repair/removal Work Orders from
+ * MineColonies' `work.workOrders` NBT compound.
+ */
+export function extractWorkOrdersFromColonyNbt(
+  colonyObj: Record<string, unknown>,
+  buildings: ParsedNbtBuilding[]
+): ColonyWorkOrder[] {
+  const workCompound = (colonyObj.work ??
+    colonyObj.workManager) as Record<string, unknown> | undefined;
+  const rawOrders = asArray<Record<string, unknown>>(
+    workCompound?.workOrders ?? colonyObj.workOrders
+  );
+
+  const buildingByCoord = new Map<string, ParsedNbtBuilding>();
+  for (const b of buildings) {
+    if (b.x != null && b.z != null) {
+      buildingByCoord.set(`${b.x},${b.z}`, b);
+    }
+  }
+
+  const orders: ColonyWorkOrder[] = [];
+  for (let i = 0; i < rawOrders.length; i++) {
+    const raw = rawOrders[i];
+    const loc = extractCoords(raw.location);
+    const rawClaimed = extractCoords(raw.claimedByBuilding ?? raw.claimedBy);
+    const claimedByBuilder =
+      rawClaimed && !(rawClaimed.x === 0 && rawClaimed.y === 0 && rawClaimed.z === 0)
+        ? rawClaimed
+        : null;
+
+    const matchedBuilding =
+      loc != null ? buildingByCoord.get(`${loc.x},${loc.z}`) : undefined;
+    const buildingType = inferWorkOrderBuildingType(raw, matchedBuilding);
+    const displayName = formatWorkOrderDisplayName(
+      raw,
+      buildingType,
+      matchedBuilding
+    );
+
+    const currentLevel = Math.max(0, Number(raw.currentLevel ?? 0) || 0);
+    const targetLevel = Math.max(0, Number(raw.targetLevel ?? 0) || 0);
+
+    orders.push({
+      id: Number(raw.id ?? i + 1) || i + 1,
+      orderKind: String(raw.type ?? "building"),
+      action: parseWorkOrderAction(raw.workOrderType),
+      buildingType,
+      displayName,
+      structurePack:
+        typeof raw.structurePack === "string" && raw.structurePack
+          ? raw.structurePack
+          : null,
+      structurePath:
+        typeof raw.structurePath === "string" && raw.structurePath
+          ? raw.structurePath
+          : null,
+      currentLevel,
+      targetLevel,
+      priority: Number(raw.priority ?? 0) || 0,
+      x: loc?.x ?? null,
+      y: loc?.y ?? null,
+      z: loc?.z ?? null,
+      claimedByBuilder,
+      cleared: Boolean(raw.cleared),
+      requested: Boolean(raw.requested),
+    });
+  }
+
+  // Sort: claimed (in progress) first, then highest priority, then id
+  return orders.sort(
+    (a, b) =>
+      Number(Boolean(b.claimedByBuilder)) - Number(Boolean(a.claimedByBuilder)) ||
+      b.priority - a.priority ||
+      a.id - b.id
+  );
+}
+
 export async function parseMinecoloniesNbtBuffer(
   buffer: Buffer,
   targetColonyId?: number
@@ -503,8 +653,9 @@ export async function parseMinecoloniesNbtBuffer(
     })
     .filter((b) => b.buildingType !== "unknown");
 
-  // Extract University Research
+  // Extract University Research & Active Work Orders
   const research = extractResearchFromColonyNbt(colonyObj);
+  const workOrders = extractWorkOrdersFromColonyNbt(colonyObj, buildings);
 
   // Extract Citizens + Happiness
   const citizenManager = colonyObj.citizenManager as
@@ -567,6 +718,7 @@ export async function parseMinecoloniesNbtBuffer(
     unemployedCount,
     jobBreakdown,
     citizens,
+    workOrders,
   };
 
   return {
@@ -575,6 +727,7 @@ export async function parseMinecoloniesNbtBuffer(
     style,
     buildings,
     research,
+    workOrders,
     citizensSummary,
     availableColonies,
   };

@@ -62,8 +62,9 @@ export function NbtImporterPanel({
         const inProgRes = (data.parsed.research || []).filter(
           (r: { status: string }) => r.status === "in_progress"
         ).length;
+        const workOrdersCount = (data.parsed.workOrders || []).length;
         setSuccessMsg(
-          `Imported ${data.parsed.buildings.length} buildings, ${data.parsed.citizensSummary.citizenCount} citizens, and ${unlockedRes} unlocked / ${inProgRes} in-progress University researches from ${activeFile.name}!`
+          `Imported ${data.parsed.buildings.length} buildings, ${data.parsed.citizensSummary.citizenCount} citizens, ${workOrdersCount} active work orders, and ${unlockedRes} unlocked / ${inProgRes} in-progress University researches from ${activeFile.name}!`
         );
         await onApplied();
       }
@@ -161,6 +162,11 @@ export function NbtImporterPanel({
                 {preview.parsed.citizensSummary.averageHappiness != null && (
                   <PixelBadge tone="emerald">
                     Happiness {preview.parsed.citizensSummary.averageHappiness.toFixed(1)}/10
+                  </PixelBadge>
+                )}
+                {preview.parsed.workOrders.length > 0 && (
+                  <PixelBadge tone="gold">
+                    {preview.parsed.workOrders.length} Work Orders
                   </PixelBadge>
                 )}
                 {preview.parsed.research.length > 0 && (

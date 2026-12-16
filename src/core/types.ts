@@ -80,6 +80,27 @@ export interface CitizenSnapshotItem {
   skills?: Record<string, number>;
 }
 
+export type WorkOrderAction = "build" | "upgrade" | "repair" | "remove";
+
+export interface ColonyWorkOrder {
+  id: number;
+  orderKind: string;
+  action: WorkOrderAction;
+  buildingType?: string | null;
+  displayName: string;
+  structurePack?: string | null;
+  structurePath?: string | null;
+  currentLevel: number;
+  targetLevel: number;
+  priority: number;
+  x: number | null;
+  y: number | null;
+  z: number | null;
+  claimedByBuilder: { x: number; y: number; z: number } | null;
+  cleared: boolean;
+  requested: boolean;
+}
+
 export interface ColonySnapshotSummary {
   colonyNameFromNbt?: string;
   colonyIdFromNbt?: number;
@@ -90,6 +111,7 @@ export interface ColonySnapshotSummary {
   unemployedCount: number;
   jobBreakdown: Record<string, number>;
   citizens: CitizenSnapshotItem[];
+  workOrders?: ColonyWorkOrder[];
 }
 
 export interface ColonySnapshot {
