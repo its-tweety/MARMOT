@@ -109,15 +109,37 @@ export async function PATCH(request: Request) {
   return NextResponse.json({ mod });
 }
 
+const bulkDeleteSchema = z.object({
+  modIds: z.array(z.string().min(1)).optional(),
+  all: z.boolean().optional(),
+});
+
 export async function DELETE(request: Request) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+  const store = getDataStore();
   const { searchParams } = new URL(request.url);
   const modId = searchParams.get("modId");
-  if (!modId) return NextResponse.json({ error: "Missing modId" }, { status: 400 });
 
-  const store = getDataStore();
-  await store.deleteMod(modId);
-  return NextResponse.json({ ok: true });
+  if (modId) {
+    await store.deleteMod(modId);
+    return NextResponse.json({ ok: true, deletedCount: 1 });
+  }
+
+  const body = await request.json().catch(() => null);
+  const parsed = bulkDeleteSchema.safeParse(body);
+  if (!parsed.success || (!parsed.data.all && !parsed.data.modIds?.length)) {
+    return NextResponse.json(
+      { error: "Provide modId query param, modIds array, or all: true" },
+      { status: 400 }
+    );
+  }
+
+  const workspace = await store.getOrCreateWorkspace(user);
+  const deletedCount = await store.deleteMods(
+    workspace.id,
+    parsed.data.all ? undefined : parsed.data.modIds
+  );
+  return NextResponse.json({ ok: true, deletedCount });
 }

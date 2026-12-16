@@ -21,14 +21,28 @@ export function detectMinecoloniesIntegration(
   name: string
 ): WikiIntegrationEntry | null {
   const registry = getMinecoloniesIntegrationsRegistry();
-  const s = slug.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const n = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const sCompact = slug.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const nCompact = name.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const sTokens = new Set(slug.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+  const nTokens = new Set(name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
 
   for (const entry of registry) {
     for (const alias of entry.aliases) {
-      const a = alias.toLowerCase().replace(/[^a-z0-9]/g, "");
-      if (s === a || n === a || s.includes(a) || n.includes(a)) {
+      const aCompact = alias.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (sCompact === aCompact || nCompact === aCompact) {
         return entry;
+      }
+      // For multi-word / long aliases (e.g. "minecoloniescompatibility", "farmersdelight"),
+      // allow compact substring match; for short single-word aliases (e.g. "create", "jei", "emi", "rei"),
+      // require an exact token match so words like "creature" or "recreate" never false-positive.
+      if (aCompact.length >= 8) {
+        if (sCompact.includes(aCompact) || nCompact.includes(aCompact)) {
+          return entry;
+        }
+      } else {
+        if (sTokens.has(aCompact) || nTokens.has(aCompact)) {
+          return entry;
+        }
       }
     }
   }

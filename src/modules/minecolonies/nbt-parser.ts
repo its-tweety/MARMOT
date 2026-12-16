@@ -16,11 +16,21 @@ export interface ParsedNbtBuilding {
   z: number | null;
 }
 
+export interface ParsedNbtResearch {
+  researchId: string;
+  rawId: string;
+  branch: string;
+  status: "in_progress" | "unlocked";
+  progress: number;
+  depth: number;
+}
+
 export interface ParsedMinecoloniesNbt {
   colonyName?: string;
   colonyId?: number;
   style?: string;
   buildings: ParsedNbtBuilding[];
+  research: ParsedNbtResearch[];
   citizensSummary: ColonySnapshotSummary;
   availableColonies?: Array<{ id: number; name: string }>;
 }
@@ -91,8 +101,77 @@ const BUILDING_TYPE_ALIASES: Record<string, string> = {
   school: "school",
   library: "library",
   stable: "stable",
-  postbox: "warehouse",
-  stash: "warehouse",
+  postbox: "postbox",
+  stash: "stash",
+};
+
+const RESEARCH_BRANCH_ALIASES: Record<string, string> = {
+  civilian: "civilian",
+  technology: "technology",
+  combat: "combat",
+  unlockable: "unlockables",
+  unlockables: "unlockables",
+};
+
+const RESEARCH_ID_ALIASES: Record<string, string> = {
+  "civilian/stamina": "civilian/stamina",
+  "civilian/bandaid": "civilian/band_aid",
+  "civilian/band_aid": "civilian/band_aid",
+  "civilian/keen": "civilian/keen",
+  "civilian/higherlearning": "civilian/higher_learning",
+  "civilian/higher_learning": "civilian/higher_learning",
+  "civilian/firstaid": "civilian/first_aid",
+  "civilian/first_aid": "civilian/first_aid",
+  "civilian/remembrance": "civilian/remembrance",
+  "civilian/resurrection": "civilian/resurrection",
+  "civilian/gourmand": "civilian/gourmand",
+  "civilian/monument": "civilian/monument",
+  "civilian/outpost": "civilian/outpost",
+  "civilian/hamlet": "civilian/outpost",
+  "civilian/city": "civilian/outpost",
+  "technology/woodwork": "technology/woodwork",
+  "technology/stonecake": "technology/stone_cake",
+  "technology/stone_cake": "technology/stone_cake",
+  "technology/hot": "technology/hot_boots",
+  "technology/hot_boots": "technology/hot_boots",
+  "technology/blacksmithing": "technology/blacksmithing",
+  "technology/stonesmelting": "technology/stone_smelting",
+  "technology/stone_smelting": "technology/stone_smelting",
+  "technology/hittingiron": "technology/hitting_iron",
+  "technology/hitting_iron": "technology/hitting_iron",
+  "technology/rockingroll": "technology/rocking_roll",
+  "technology/rocking_roll": "technology/rocking_roll",
+  "technology/sifting": "technology/sifting",
+  "technology/glassblowing": "technology/glassblowing",
+  "technology/concretemixing": "technology/concrete_mixing",
+  "technology/concrete_mixing": "technology/concrete_mixing",
+  "technology/stringwork": "technology/stringwork",
+  "technology/rainbowheaven": "technology/rainbow_heaven",
+  "technology/rainbow_heaven": "technology/rainbow_heaven",
+  "technology/magicpotion": "technology/magic_potion",
+  "technology/magic_potion": "technology/magic_potion",
+  "technology/biodegradable": "technology/biodegradable",
+  "technology/flowerpower": "technology/flower_power",
+  "technology/flower_power": "technology/flower_power",
+  "technology/warehousemaster": "technology/warehouse_master",
+  "technology/warehouse_master": "technology/warehouse_master",
+  "technology/deeppockets": "technology/deep_pockets",
+  "technology/deep_pockets": "technology/deep_pockets",
+  "technology/netherexpedition": "technology/nether_expedition",
+  "technology/nether_expedition": "technology/nether_expedition",
+  "combat/tactictraining": "combat/tactic_training",
+  "combat/tactic_training": "combat/tactic_training",
+  "combat/avoidance": "combat/avoidance",
+  "combat/improvedswords": "combat/improved_swords",
+  "combat/improved_swords": "combat/improved_swords",
+  "combat/druids": "combat/druids",
+  "combat/platearmor": "combat/plate_armor",
+  "combat/plate_armor": "combat/plate_armor",
+  "combat/archery": "combat/archery",
+  "unlockables/enchanter": "unlockables/enchanter",
+  "unlockables/quarry": "unlockables/quarry",
+  "unlockables/plantation": "unlockables/plantation",
+  "unlockables/beekeeper": "unlockables/beekeeper",
 };
 
 export function normalizeBuildingType(raw: string): string {
@@ -105,6 +184,26 @@ export function normalizeBuildingType(raw: string): string {
   }
   s = s.replace(/^building/, "").replace(/[^a-z0-9]/g, "");
   return BUILDING_TYPE_ALIASES[s] || s || "unknown";
+}
+
+function stripNamespace(value: string): string {
+  const trimmed = value.trim().toLowerCase();
+  return trimmed.includes(":") ? trimmed.split(":").pop() || trimmed : trimmed;
+}
+
+export function normalizeResearchEntry(
+  rawId: string,
+  rawBranch?: string
+): { researchId: string; branch: string } {
+  const cleanId = stripNamespace(rawId);
+  const rawBranchClean = stripNamespace(
+    rawBranch || (cleanId.includes("/") ? cleanId.split("/")[0] : "general")
+  );
+  const branch = RESEARCH_BRANCH_ALIASES[rawBranchClean] || rawBranchClean || "general";
+  const leaf = cleanId.includes("/") ? cleanId.split("/").slice(1).join("/") : cleanId;
+  const candidate = `${branch}/${leaf}`;
+  const researchId = RESEARCH_ID_ALIASES[candidate] || candidate;
+  return { researchId, branch };
 }
 
 function extractCoords(loc: unknown): { x: number; y: number; z: number } | null {
@@ -134,7 +233,6 @@ function extractCoords(loc: unknown): { x: number; y: number; z: number } | null
       }
     }
   }
-  // Minecraft 1.14+ packed BlockPos (64-bit BigInt: X 26 bits, Z 26 bits, Y 12 bits)
   if (typeof loc === "bigint") {
     const x = Number(BigInt.asIntN(26, loc >> BigInt(38)));
     const z = Number(BigInt.asIntN(26, (loc << BigInt(26)) >> BigInt(38)));
@@ -156,13 +254,11 @@ function extractColonyRoot(
   colonyObj: Record<string, unknown>;
   availableColonies?: Array<{ id: number; name: string }>;
 } {
-  // Wrapper with `data` tag (SavedData format)
   const root =
     simplified.data && typeof simplified.data === "object"
       ? (simplified.data as Record<string, unknown>)
       : simplified;
 
-  // Multi-colony minecolonies.dat format
   const manager = root.colonyManager as Record<string, unknown> | undefined;
   const coloniesList = asArray<Record<string, unknown>>(
     manager?.colonies ?? root.colonies
@@ -191,10 +287,154 @@ function cleanJobName(rawJob: unknown): string {
   }
   if (typeof rawJob === "object") {
     const obj = rawJob as Record<string, unknown>;
-    const candidate = obj.type ?? obj.jobType ?? obj.name;
+    const candidate = obj.type ?? obj.jobType ?? obj.name ?? obj.jobName;
     if (typeof candidate === "string") return cleanJobName(candidate);
   }
   return "Unemployed";
+}
+
+/**
+ * Computes citizen happiness (0.0 - 10.0) using MineColonies' exact CitizenHappinessHandler
+ * weighted average formula from `newhappinesshandler`, with fallbacks for older formats.
+ */
+export function computeCitizenHappiness(
+  citizenObj: Record<string, unknown>
+): number | undefined {
+  // Modern MineColonies (1.19+ / 1.20+ / 1.21+): `newhappinesshandler` ListTag of modifiers
+  const rawModifiers = asArray<Record<string, unknown>>(
+    citizenObj.newhappinesshandler ?? citizenObj.newHappinessHandler
+  );
+
+  if (rawModifiers.length > 0) {
+    let total = 0;
+    let totalWeight = 0;
+
+    for (const mod of rawModifiers) {
+      const weight = Number(mod.weight ?? 0);
+      if (!Number.isFinite(weight) || weight <= 0) continue;
+
+      const supplier = (mod.supplier ?? {}) as Record<string, unknown>;
+      const rawBase =
+        supplier.Value ?? supplier.value ?? mod.Value ?? mod.value ?? mod.factor;
+      let factor = Number(rawBase);
+      if (!Number.isFinite(factor)) continue;
+
+      // Apply TimeBasedHappinessModifier day multiplier curve if persisted
+      const days = Number(mod.day ?? 0);
+      const timeList = asArray<Record<string, unknown>>(mod.list);
+      if (timeList.length > 0 && Number.isFinite(days)) {
+        let matchedMultiplier: number | null = null;
+        let highestThreshold = -Infinity;
+        for (const entry of timeList) {
+          const threshold = Number(entry.day ?? 0);
+          const mult = Number(entry.Value ?? entry.value ?? 1);
+          if (
+            Number.isFinite(threshold) &&
+            Number.isFinite(mult) &&
+            days >= threshold &&
+            threshold >= highestThreshold
+          ) {
+            highestThreshold = threshold;
+            matchedMultiplier = mult;
+          }
+        }
+        if (matchedMultiplier !== null) {
+          factor = factor * matchedMultiplier;
+        }
+      }
+
+      total += factor * weight;
+      totalWeight += weight;
+    }
+
+    if (totalWeight > 0) {
+      const score = Math.max(0, Math.min(10, (total / totalWeight) * 10));
+      return Math.round(score * 10) / 10;
+    }
+  }
+
+  // Fallback for legacy / simplified formats
+  if (typeof citizenObj.happiness === "number" && Number.isFinite(citizenObj.happiness)) {
+    return Math.max(0, Math.min(10, Math.round(citizenObj.happiness * 10) / 10));
+  }
+  if (
+    citizenObj.happinessHandler &&
+    typeof citizenObj.happinessHandler === "object" &&
+    typeof (citizenObj.happinessHandler as Record<string, unknown>).happiness ===
+      "number"
+  ) {
+    const val = Number(
+      (citizenObj.happinessHandler as Record<string, unknown>).happiness
+    );
+    if (Number.isFinite(val)) {
+      return Math.max(0, Math.min(10, Math.round(val * 10) / 10));
+    }
+  }
+
+  return undefined;
+}
+
+/**
+ * Extracts University research progression from MineColonies' `research.researchTree` NBT.
+ */
+export function extractResearchFromColonyNbt(
+  colonyObj: Record<string, unknown>
+): ParsedNbtResearch[] {
+  const researchCompound = (colonyObj.research ??
+    colonyObj.researchManager) as Record<string, unknown> | undefined;
+  const rawList = asArray<Record<string, unknown>>(
+    researchCompound?.researchTree ?? colonyObj.researchTree
+  );
+
+  const results: ParsedNbtResearch[] = [];
+  const seen = new Map<string, ParsedNbtResearch>();
+
+  for (const entry of rawList) {
+    // StandardFactoryController wraps serialized LocalResearch inside `Data`
+    const data =
+      entry.Data && typeof entry.Data === "object"
+        ? (entry.Data as Record<string, unknown>)
+        : entry.data && typeof entry.data === "object"
+          ? (entry.data as Record<string, unknown>)
+          : entry;
+
+    const rawId = typeof data.id === "string" ? data.id : "";
+    if (!rawId) continue;
+
+    const rawState = data.state;
+    let status: "in_progress" | "unlocked" | null = null;
+    if (rawState === 2 || String(rawState).toUpperCase() === "FINISHED") {
+      status = "unlocked";
+    } else if (
+      rawState === 1 ||
+      String(rawState).toUpperCase() === "IN_PROGRESS"
+    ) {
+      status = "in_progress";
+    }
+    if (!status) continue;
+
+    const rawBranch = typeof data.branch === "string" ? data.branch : undefined;
+    const { researchId, branch } = normalizeResearchEntry(rawId, rawBranch);
+
+    const parsedEntry: ParsedNbtResearch = {
+      researchId,
+      rawId,
+      branch,
+      status,
+      progress: Number(data.progress ?? 0) || 0,
+      depth: Number(data.depth ?? 1) || 1,
+    };
+
+    const existing = seen.get(researchId);
+    if (!existing || (existing.status === "in_progress" && status === "unlocked")) {
+      seen.set(researchId, parsedEntry);
+    }
+  }
+
+  for (const item of seen.values()) {
+    results.push(item);
+  }
+  return results.sort((a, b) => a.researchId.localeCompare(b.researchId));
 }
 
 export async function parseMinecoloniesNbtBuffer(
@@ -219,7 +459,7 @@ export async function parseMinecoloniesNbtBuffer(
         ? colonyObj.style
         : undefined;
 
-  // Extract Buildings
+  // Extract Buildings (preserving postbox & stash as distinct types!)
   const buildingManager = colonyObj.buildingManager as
     | Record<string, unknown>
     | undefined;
@@ -263,7 +503,10 @@ export async function parseMinecoloniesNbtBuffer(
     })
     .filter((b) => b.buildingType !== "unknown");
 
-  // Extract Citizens
+  // Extract University Research
+  const research = extractResearchFromColonyNbt(colonyObj);
+
+  // Extract Citizens + Happiness
   const citizenManager = colonyObj.citizenManager as
     | Record<string, unknown>
     | undefined;
@@ -297,18 +540,7 @@ export async function parseMinecoloniesNbtBuffer(
       guardCount++;
     }
 
-    let happiness: number | undefined;
-    if (typeof c.happiness === "number") {
-      happiness = c.happiness;
-    } else if (
-      c.happinessHandler &&
-      typeof c.happinessHandler === "object" &&
-      typeof (c.happinessHandler as Record<string, unknown>).happiness === "number"
-    ) {
-      happiness = Number(
-        (c.happinessHandler as Record<string, unknown>).happiness
-      );
-    }
+    const happiness = computeCitizenHappiness(c);
     if (happiness != null && Number.isFinite(happiness)) {
       happinessSum += happiness;
       happinessCount++;
@@ -342,6 +574,7 @@ export async function parseMinecoloniesNbtBuffer(
     colonyId,
     style,
     buildings,
+    research,
     citizensSummary,
     availableColonies,
   };

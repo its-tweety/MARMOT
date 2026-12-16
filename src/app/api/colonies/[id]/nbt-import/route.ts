@@ -55,6 +55,14 @@ export async function POST(
           source: "nbt",
         }))
       );
+      for (const r of parsed.research) {
+        await store.setResearchStatus(
+          colonyId,
+          r.researchId,
+          r.branch,
+          r.status
+        );
+      }
       await store.saveSnapshot(colonyId, file.name, parsed.citizensSummary);
       const updatedState = await store.getColonyFullState(colonyId);
       return NextResponse.json({

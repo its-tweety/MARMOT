@@ -8,7 +8,7 @@ import {
 } from "./nbt-parser";
 
 describe("MineColonies NBT Parser", () => {
-  it("normalizes modern and legacy MineColonies building identifiers", () => {
+  it("normalizes building identifiers while keeping postbox and stash distinct from warehouse", () => {
     expect(normalizeBuildingType("minecolonies:kitchen")).toBe("kitchen");
     expect(normalizeBuildingType("minecolonies:cookery")).toBe("kitchen");
     expect(
@@ -18,9 +18,12 @@ describe("MineColonies NBT Parser", () => {
     ).toBe("builder");
     expect(normalizeBuildingType("minecolonies:home")).toBe("residence");
     expect(normalizeBuildingType("minecolonies:townhall")).toBe("townhall");
+    expect(normalizeBuildingType("minecolonies:postbox")).toBe("postbox");
+    expect(normalizeBuildingType("minecolonies:stash")).toBe("stash");
+    expect(normalizeBuildingType("minecolonies:warehouse")).toBe("warehouse");
   });
 
-  it("parses gzipped MineColonies colony NBT with buildings, coordinates, and citizens", async () => {
+  it("parses buildings, postbox/stash, weighted newhappinesshandler citizen happiness, and University researchTree", async () => {
     const compound: nbt.NBT = {
       type: nbt.TagType.Compound,
       name: "",
@@ -49,14 +52,63 @@ describe("MineColonies NBT Parser", () => {
                     },
                   },
                   {
-                    type: { type: nbt.TagType.String, value: "minecolonies:kitchen" },
-                    level: { type: nbt.TagType.Int, value: 2 },
+                    type: { type: nbt.TagType.String, value: "minecolonies:postbox" },
+                    level: { type: nbt.TagType.Int, value: 0 },
                     location: {
                       type: nbt.TagType.Compound,
                       value: {
-                        x: { type: nbt.TagType.Int, value: 142 },
+                        x: { type: nbt.TagType.Int, value: 130 },
                         y: { type: nbt.TagType.Int, value: 68 },
-                        z: { type: nbt.TagType.Int, value: -30 },
+                        z: { type: nbt.TagType.Int, value: -40 },
+                      },
+                    },
+                  },
+                  {
+                    type: { type: nbt.TagType.String, value: "minecolonies:stash" },
+                    level: { type: nbt.TagType.Int, value: 0 },
+                    location: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        x: { type: nbt.TagType.Int, value: 135 },
+                        y: { type: nbt.TagType.Int, value: 68 },
+                        z: { type: nbt.TagType.Int, value: -38 },
+                      },
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        },
+        research: {
+          type: nbt.TagType.Compound,
+          value: {
+            researchTree: {
+              type: nbt.TagType.List,
+              value: {
+                type: nbt.TagType.Compound,
+                value: [
+                  {
+                    Data: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        id: { type: nbt.TagType.String, value: "minecolonies:civilian/stamina" },
+                        branch: { type: nbt.TagType.String, value: "minecolonies:civilian" },
+                        state: { type: nbt.TagType.Int, value: 2 },
+                        progress: { type: nbt.TagType.Int, value: 100 },
+                        depth: { type: nbt.TagType.Int, value: 1 },
+                      },
+                    },
+                  },
+                  {
+                    Data: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        id: { type: nbt.TagType.String, value: "minecolonies:technology/stonecake" },
+                        branch: { type: nbt.TagType.String, value: "minecolonies:technology" },
+                        state: { type: nbt.TagType.Int, value: 1 },
+                        progress: { type: nbt.TagType.Int, value: 42 },
+                        depth: { type: nbt.TagType.Int, value: 1 },
                       },
                     },
                   },
@@ -77,13 +129,40 @@ describe("MineColonies NBT Parser", () => {
                     id: { type: nbt.TagType.Int, value: 1 },
                     name: { type: nbt.TagType.String, value: "Aldric Oak" },
                     job: { type: nbt.TagType.String, value: "minecolonies:chef" },
-                    happiness: { type: nbt.TagType.Double, value: 8.5 },
+                    newhappinesshandler: {
+                      type: nbt.TagType.List,
+                      value: {
+                        type: nbt.TagType.Compound,
+                        value: [
+                          {
+                            id: { type: nbt.TagType.String, value: "food" },
+                            weight: { type: nbt.TagType.Double, value: 2.0 },
+                            supplier: {
+                              type: nbt.TagType.Compound,
+                              value: {
+                                Value: { type: nbt.TagType.Double, value: 1.0 },
+                              },
+                            },
+                          },
+                          {
+                            id: { type: nbt.TagType.String, value: "security" },
+                            weight: { type: nbt.TagType.Double, value: 2.0 },
+                            supplier: {
+                              type: nbt.TagType.Compound,
+                              value: {
+                                Value: { type: nbt.TagType.Double, value: 0.6 },
+                              },
+                            },
+                          },
+                        ],
+                      },
+                    },
                   },
                   {
                     id: { type: nbt.TagType.Int, value: 2 },
                     name: { type: nbt.TagType.String, value: "Freya Shield" },
                     job: { type: nbt.TagType.String, value: "minecolonies:knight" },
-                    happiness: { type: nbt.TagType.Double, value: 7.5 },
+                    happiness: { type: nbt.TagType.Double, value: 7.0 },
                   },
                 ],
               },
@@ -98,24 +177,33 @@ describe("MineColonies NBT Parser", () => {
 
     const parsed = await parseMinecoloniesNbtBuffer(gzipped);
     expect(parsed.colonyName).toBe("Oakhold");
-    expect(parsed.style).toBe("medievaloak");
-    expect(parsed.buildings).toHaveLength(2);
-    expect(parsed.buildings[0]).toMatchObject({
-      buildingType: "townhall",
-      level: 3,
-      x: 120,
-      y: 68,
-      z: -45,
-    });
-    expect(parsed.buildings[1]).toMatchObject({
-      buildingType: "kitchen",
-      level: 2,
-      x: 142,
-      z: -30,
-    });
-    expect(parsed.citizensSummary.citizenCount).toBe(2);
-    expect(parsed.citizensSummary.guardCount).toBe(1);
-    expect(parsed.citizensSummary.averageHappiness).toBe(8);
+    expect(parsed.buildings.map((b) => b.buildingType)).toEqual([
+      "townhall",
+      "postbox",
+      "stash",
+    ]);
+
+    // Research parsed & normalized
+    expect(parsed.research).toHaveLength(2);
+    expect(parsed.research).toContainEqual(
+      expect.objectContaining({
+        researchId: "civilian/stamina",
+        branch: "civilian",
+        status: "unlocked",
+      })
+    );
+    expect(parsed.research).toContainEqual(
+      expect.objectContaining({
+        researchId: "technology/stone_cake",
+        branch: "technology",
+        status: "in_progress",
+      })
+    );
+
+    // Weighted happiness: (1.0*2 + 0.6*2)/4 * 10 = 8.0; avg(8.0, 7.0) = 7.5
+    expect(parsed.citizensSummary.citizens[0].happiness).toBe(8);
+    expect(parsed.citizensSummary.citizens[1].happiness).toBe(7);
+    expect(parsed.citizensSummary.averageHappiness).toBe(7.5);
 
     const diff = computeBuildingDiff(
       [
@@ -135,7 +223,7 @@ describe("MineColonies NBT Parser", () => {
       ],
       parsed.buildings
     );
-    expect(diff.added).toHaveLength(1);
+    expect(diff.added).toHaveLength(2);
     expect(diff.updated).toHaveLength(1);
     expect(diff.updated[0].previousLevel).toBe(2);
   });

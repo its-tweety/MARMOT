@@ -587,6 +587,19 @@ export class SupabaseDataStore implements DataStore {
     if (error) throw new Error(error.message);
   }
 
+  async deleteMods(workspaceId: string, modIds?: string[]): Promise<number> {
+    let query = this.db
+      .from("server_mods")
+      .delete({ count: "exact" })
+      .eq("workspace_id", workspaceId);
+    if (modIds && modIds.length > 0) {
+      query = query.in("id", modIds);
+    }
+    const { count, error } = await query;
+    if (error) throw new Error(error.message);
+    return count ?? 0;
+  }
+
   async listChatSessions(workspaceId: string): Promise<ChatSession[]> {
     const { data, error } = await this.db
       .from("chat_sessions")
