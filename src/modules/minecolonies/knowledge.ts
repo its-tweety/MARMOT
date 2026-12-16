@@ -96,12 +96,47 @@ function readJson<T>(filePath: string, fallback: T): T {
   return JSON.parse(fs.readFileSync(filePath, "utf-8")) as T;
 }
 
+const EXTRA_LOGISTICS_STRUCTURES: WikiBuilding[] = [
+  {
+    id: "postbox",
+    name: "Postbox",
+    plural: "Postboxes",
+    aliases: ["Post Box"],
+    group: "Logistics",
+    description:
+      "Logistics request station allowing players to request items from the colony Warehouse via Couriers without walking to the Warehouse.",
+    workers: [],
+    maxLevel: 0,
+    wikiSlug: "items/postbox",
+  },
+  {
+    id: "stash",
+    name: "Stash",
+    plural: "Stashes",
+    aliases: [],
+    group: "Logistics",
+    description:
+      "Drop-off chest where players deposit items for Couriers to pick up and deliver directly to the colony Warehouse.",
+    workers: [],
+    maxLevel: 0,
+    wikiSlug: "items/stash",
+  },
+];
+
 export function getWikiBuildings(): WikiBuilding[] {
   if (!cache.buildings) {
-    cache.buildings = readJson<WikiBuilding[]>(
+    const loaded = readJson<WikiBuilding[]>(
       path.join(INDEX_DIR, "buildings.json"),
       []
     );
+    const existingIds = new Set(loaded.map((b) => b.id));
+    for (const extra of EXTRA_LOGISTICS_STRUCTURES) {
+      if (!existingIds.has(extra.id)) {
+        loaded.push(extra);
+      }
+    }
+    loaded.sort((a, b) => a.name.localeCompare(b.name));
+    cache.buildings = loaded;
   }
   return cache.buildings;
 }

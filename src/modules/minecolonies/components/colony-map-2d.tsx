@@ -14,6 +14,7 @@ const GROUP_COLORS: Record<string, { fill: string; stroke: string; label: string
   "Food & Farming": { fill: "#2ec26b", stroke: "#99f5be", label: "Food & Farming" },
   Crafting: { fill: "#33a396", stroke: "#9ff0e7", label: "Crafting" },
   Logistics: { fill: "#4d80e6", stroke: "#b3ceff", label: "Logistics" },
+  "Postbox / Stash": { fill: "#38d9f5", stroke: "#c7f7ff", label: "Postbox / Stash" },
   Residential: { fill: "#b87e4d", stroke: "#f0c9a3", label: "Residential" },
   Gathering: { fill: "#7db844", stroke: "#c7ed9f", label: "Gathering" },
   "Education & Research": { fill: "#9f6be0", stroke: "#dec7ff", label: "Research" },
@@ -273,12 +274,21 @@ export function ColonyMap2D({
               {/* Building Markers */}
               {placed.map((b) => {
                 const meta = metaMap.get(b.buildingType);
-                const palette =
-                  GROUP_COLORS[meta?.group || "Other"] || GROUP_COLORS.Other;
+                const isLogisticsNode =
+                  b.buildingType === "postbox" || b.buildingType === "stash";
+                const palette = isLogisticsNode
+                  ? GROUP_COLORS["Postbox / Stash"]
+                  : GROUP_COLORS[meta?.group || "Other"] || GROUP_COLORS.Other;
                 const isSelected = b.id === selectedId;
                 const x = b.x as number;
                 const z = b.z as number;
-                const s = isSelected ? markerSize * 1.25 : markerSize;
+                const baseSize = isLogisticsNode ? markerSize * 0.8 : markerSize;
+                const s = isSelected ? baseSize * 1.25 : baseSize;
+                const labelBase =
+                  b.displayName || meta?.name || b.buildingType;
+                const markerLabel = isLogisticsNode
+                  ? labelBase.slice(0, 14)
+                  : `${labelBase.slice(0, 14)} L${b.level}`;
 
                 return (
                   <g
@@ -290,25 +300,34 @@ export function ColonyMap2D({
                     }}
                     style={{ cursor: "pointer" }}
                   >
-                    <rect
-                      x={x - s / 2}
-                      y={z - s / 2}
-                      width={s}
-                      height={s}
-                      fill={palette.fill}
-                      stroke={isSelected ? "#ffffff" : "#090b0f"}
-                      strokeWidth={viewSpan * 0.0045}
-                    />
+                    {isLogisticsNode ? (
+                      <polygon
+                        points={`${x},${z - s * 0.65} ${x + s * 0.65},${z} ${x},${z + s * 0.65} ${x - s * 0.65},${z}`}
+                        fill={b.buildingType === "stash" ? "#f59e0b" : palette.fill}
+                        stroke={isSelected ? "#ffffff" : "#090b0f"}
+                        strokeWidth={viewSpan * 0.0045}
+                      />
+                    ) : (
+                      <rect
+                        x={x - s / 2}
+                        y={z - s / 2}
+                        width={s}
+                        height={s}
+                        fill={palette.fill}
+                        stroke={isSelected ? "#ffffff" : "#090b0f"}
+                        strokeWidth={viewSpan * 0.0045}
+                      />
+                    )}
                     <text
                       x={x}
-                      y={z - s * 0.72}
+                      y={z - s * 0.78}
                       textAnchor="middle"
                       fill="#eef2fa"
                       fontSize={Math.max(2.6, viewSpan * 0.022)}
                       fontFamily="monospace"
                       fontWeight="bold"
                     >
-                      {(meta?.name || b.buildingType).slice(0, 14)} L{b.level}
+                      {markerLabel}
                     </text>
                   </g>
                 );

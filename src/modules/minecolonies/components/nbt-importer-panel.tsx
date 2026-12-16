@@ -56,8 +56,14 @@ export function NbtImporterPanel({
       } else {
         setPreview(null);
         setFile(null);
+        const unlockedRes = (data.parsed.research || []).filter(
+          (r: { status: string }) => r.status === "unlocked"
+        ).length;
+        const inProgRes = (data.parsed.research || []).filter(
+          (r: { status: string }) => r.status === "in_progress"
+        ).length;
         setSuccessMsg(
-          `Imported ${data.parsed.buildings.length} buildings & ${data.parsed.citizensSummary.citizenCount} citizens from ${activeFile.name}!`
+          `Imported ${data.parsed.buildings.length} buildings, ${data.parsed.citizensSummary.citizenCount} citizens, and ${unlockedRes} unlocked / ${inProgRes} in-progress University researches from ${activeFile.name}!`
         );
         await onApplied();
       }
@@ -152,6 +158,19 @@ export function NbtImporterPanel({
                 <PixelBadge tone="lapis">
                   {preview.parsed.citizensSummary.citizenCount} Citizens
                 </PixelBadge>
+                {preview.parsed.citizensSummary.averageHappiness != null && (
+                  <PixelBadge tone="emerald">
+                    Happiness {preview.parsed.citizensSummary.averageHappiness.toFixed(1)}/10
+                  </PixelBadge>
+                )}
+                {preview.parsed.research.length > 0 && (
+                  <PixelBadge tone="amethyst">
+                    {preview.parsed.research.filter((r) => r.status === "unlocked").length}{" "}
+                    Researched /{" "}
+                    {preview.parsed.research.filter((r) => r.status === "in_progress").length}{" "}
+                    In Progress
+                  </PixelBadge>
+                )}
               </div>
             </div>
 
