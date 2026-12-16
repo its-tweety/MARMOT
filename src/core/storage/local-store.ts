@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import type {
@@ -35,7 +36,9 @@ interface LocalDbFile {
   chatMessages: ChatMessageRecord[];
 }
 
-const DATA_DIR = path.join(process.cwd(), ".marmot-data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "marmot-data")
+  : path.join(process.cwd(), ".marmot-data");
 const DATA_FILE = path.join(DATA_DIR, "store.json");
 
 function nowIso(): string {

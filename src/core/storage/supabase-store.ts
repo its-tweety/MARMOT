@@ -171,11 +171,17 @@ export class SupabaseDataStore implements DataStore {
   }
 
   async getOrCreateWorkspace(user?: WorkspaceUser | null): Promise<Workspace> {
-    const { data: existing } = await this.db
+    const { data: existing, error: selectErr } = await this.db
       .from("workspaces")
       .select("*")
       .eq("slug", "default")
       .maybeSingle();
+
+    if (selectErr) {
+      throw new Error(
+        `Supabase workspaces query failed (${selectErr.code || "ERR"}): ${selectErr.message}`
+      );
+    }
 
     let workspace: Workspace;
     if (existing) {
@@ -183,30 +189,42 @@ export class SupabaseDataStore implements DataStore {
     } else {
       const { data: created, error } = await this.db
         .from("workspaces")
-        .insert({
-          slug: "default",
-          name: "Campfire Realm",
-          mc_version: "1.21.1",
-          modloader: "neoforge",
-          hosting_notes: "Hosted on Campfire Hosting",
-        })
+        .upsert(
+          {
+            slug: "default",
+            name: "Campfire Realm",
+            mc_version: "1.21.1",
+            modloader: "neoforge",
+            hosting_notes: "Hosted on Campfire Hosting",
+          },
+          { onConflict: "slug" }
+        )
         .select("*")
         .single();
-      if (error || !created) throw new Error(error?.message || "Failed to create workspace");
+      if (error || !created) {
+        throw new Error(
+          `Failed to create workspace (${error?.code || "ERR"}): ${error?.message || "Unknown error"}`
+        );
+      }
       workspace = mapWorkspace(created);
     }
 
     if (user && !user.isLocalDev) {
-      await this.db.from("workspace_members").upsert(
-        {
-          workspace_id: workspace.id,
-          user_id: user.id,
-          email: user.email,
-          display_name: user.displayName,
-          role: "member",
-        },
-        { onConflict: "workspace_id,email" }
-      );
+      const { error: memberErr } = await this.db
+        .from("workspace_members")
+        .upsert(
+          {
+            workspace_id: workspace.id,
+            user_id: user.id,
+            email: user.email,
+            display_name: user.displayName,
+            role: "member",
+          },
+          { onConflict: "workspace_id,email" }
+        );
+      if (memberErr) {
+        console.error("[MARMOT] Failed to upsert workspace_member:", memberErr);
+      }
     }
 
     return workspace;
