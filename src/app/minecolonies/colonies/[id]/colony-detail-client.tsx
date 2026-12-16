@@ -20,6 +20,7 @@ import type {
 } from "@/modules/minecolonies/knowledge";
 import { ColonyMap2D } from "@/modules/minecolonies/components/colony-map-2d";
 import { NbtImporterPanel } from "@/modules/minecolonies/components/nbt-importer-panel";
+import { TerrainUploaderPanel } from "@/modules/minecolonies/components/terrain-uploader-panel";
 
 type ColonyTab = "buildings" | "map" | "research" | "goals" | "citizens" | "settings";
 
@@ -666,11 +667,20 @@ export function ColonyDetailClient({
       {/* TAB: MAP & NBT */}
       {tab === "map" && (
         <div className="space-y-5">
-          <NbtImporterPanel colonyId={state.colony.id} onApplied={refreshState} />
+          <div className="grid gap-5 xl:grid-cols-2">
+            <NbtImporterPanel colonyId={state.colony.id} onApplied={refreshState} />
+            <TerrainUploaderPanel
+              colonyId={state.colony.id}
+              buildings={state.buildings}
+              existingTerrain={state.terrainMap}
+              onUpdated={refreshState}
+            />
+          </div>
           <ColonyMap2D
             colonyId={state.colony.id}
             buildings={state.buildings}
             wikiBuildings={wikiBuildings}
+            terrainMap={state.terrainMap}
             onRefresh={refreshState}
           />
         </div>

@@ -12,6 +12,7 @@ import type {
   ColonyResearch,
   ColonySnapshot,
   ColonySnapshotSummary,
+  ColonyTerrainMapData,
   ServerMod,
   Workspace,
 } from "@/core/types";
@@ -31,6 +32,7 @@ interface LocalDbFile {
   research: ColonyResearch[];
   goals: ColonyGoal[];
   snapshots: ColonySnapshot[];
+  terrainMaps?: Record<string, ColonyTerrainMapData>;
   mods: ServerMod[];
   chatSessions: ChatSession[];
   chatMessages: ChatMessageRecord[];
@@ -123,7 +125,7 @@ export class LocalJsonDataStore implements DataStore {
       .filter((g) => g.colonyId === colonyId)
       .sort((a, b) => Number(a.completed) - Number(b.completed) || b.createdAt.localeCompare(a.createdAt));
     const snapshots = db.snapshots
-      .filter((s) => s.colonyId === colonyId)
+      .filter((s) => s.colonyId === colonyId && s.sourceFilename !== "__marmot_terrain_map__")
       .sort((a, b) => b.importedAt.localeCompare(a.importedAt));
 
     return {
@@ -132,6 +134,7 @@ export class LocalJsonDataStore implements DataStore {
       research,
       goals,
       latestSnapshot: snapshots[0] ?? null,
+      terrainMap: db.terrainMaps?.[colonyId] ?? null,
     };
   }
 
@@ -177,6 +180,9 @@ export class LocalJsonDataStore implements DataStore {
     db.research = db.research.filter((r) => r.colonyId !== colonyId);
     db.goals = db.goals.filter((g) => g.colonyId !== colonyId);
     db.snapshots = db.snapshots.filter((s) => s.colonyId !== colonyId);
+    if (db.terrainMaps) {
+      delete db.terrainMaps[colonyId];
+    }
     writeDb(db);
   }
 
@@ -394,6 +400,25 @@ export class LocalJsonDataStore implements DataStore {
     }
     writeDb(db);
     return snapshot;
+  }
+
+  async saveTerrainMap(
+    colonyId: string,
+    terrain: ColonyTerrainMapData
+  ): Promise<ColonyTerrainMapData> {
+    const db = readDb();
+    if (!db.terrainMaps) db.terrainMaps = {};
+    db.terrainMaps[colonyId] = terrain;
+    writeDb(db);
+    return terrain;
+  }
+
+  async deleteTerrainMap(colonyId: string): Promise<void> {
+    const db = readDb();
+    if (db.terrainMaps) {
+      delete db.terrainMaps[colonyId];
+      writeDb(db);
+    }
   }
 
   async listMods(workspaceId: string): Promise<ServerMod[]> {

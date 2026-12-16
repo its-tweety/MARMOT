@@ -10,6 +10,7 @@ import type {
   ColonyResearch,
   ColonySnapshot,
   ColonySnapshotSummary,
+  ColonyTerrainMapData,
   Modloader,
   ServerMod,
   Workspace,
@@ -265,29 +266,42 @@ export class SupabaseDataStore implements DataStore {
       .maybeSingle();
     if (!colonyRow) return null;
 
-    const [buildingsRes, researchRes, goalsRes, snapshotsRes] = await Promise.all([
-      this.db.from("colony_buildings").select("*").eq("colony_id", colonyId).order("building_type"),
-      this.db.from("colony_research").select("*").eq("colony_id", colonyId),
-      this.db
-        .from("colony_goals")
-        .select("*")
-        .eq("colony_id", colonyId)
-        .order("completed", { ascending: true })
-        .order("created_at", { ascending: false }),
-      this.db
-        .from("colony_snapshots")
-        .select("*")
-        .eq("colony_id", colonyId)
-        .order("imported_at", { ascending: false })
-        .limit(1),
-    ]);
+    const [buildingsRes, researchRes, goalsRes, snapshotsRes, terrainRes] =
+      await Promise.all([
+        this.db.from("colony_buildings").select("*").eq("colony_id", colonyId).order("building_type"),
+        this.db.from("colony_research").select("*").eq("colony_id", colonyId),
+        this.db
+          .from("colony_goals")
+          .select("*")
+          .eq("colony_id", colonyId)
+          .order("completed", { ascending: true })
+          .order("created_at", { ascending: false }),
+        this.db
+          .from("colony_snapshots")
+          .select("*")
+          .eq("colony_id", colonyId)
+          .neq("source_filename", "__marmot_terrain_map__")
+          .order("imported_at", { ascending: false })
+          .limit(1),
+        this.db
+          .from("colony_snapshots")
+          .select("*")
+          .eq("colony_id", colonyId)
+          .eq("source_filename", "__marmot_terrain_map__")
+          .order("imported_at", { ascending: false })
+          .limit(1),
+      ]);
 
+    const terrainRow = terrainRes.data?.[0];
     return {
       colony: mapColony(colonyRow),
       buildings: (buildingsRes.data || []).map(mapBuilding),
       research: (researchRes.data || []).map(mapResearch),
       goals: (goalsRes.data || []).map(mapGoal),
       latestSnapshot: snapshotsRes.data?.[0] ? mapSnapshot(snapshotsRes.data[0]) : null,
+      terrainMap: terrainRow
+        ? (terrainRow.raw_summary_json as ColonyTerrainMapData)
+        : null,
     };
   }
 
@@ -514,6 +528,35 @@ export class SupabaseDataStore implements DataStore {
       .eq("id", colonyId);
 
     return mapSnapshot(data);
+  }
+
+  async saveTerrainMap(
+    colonyId: string,
+    terrain: ColonyTerrainMapData
+  ): Promise<ColonyTerrainMapData> {
+    await this.db
+      .from("colony_snapshots")
+      .delete()
+      .eq("colony_id", colonyId)
+      .eq("source_filename", "__marmot_terrain_map__");
+
+    const { error } = await this.db.from("colony_snapshots").insert({
+      colony_id: colonyId,
+      source_filename: "__marmot_terrain_map__",
+      imported_at: terrain.renderedAt || new Date().toISOString(),
+      raw_summary_json: terrain,
+    });
+    if (error) throw new Error(error.message);
+    return terrain;
+  }
+
+  async deleteTerrainMap(colonyId: string): Promise<void> {
+    const { error } = await this.db
+      .from("colony_snapshots")
+      .delete()
+      .eq("colony_id", colonyId)
+      .eq("source_filename", "__marmot_terrain_map__");
+    if (error) throw new Error(error.message);
   }
 
   async listMods(workspaceId: string): Promise<ServerMod[]> {

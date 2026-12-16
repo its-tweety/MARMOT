@@ -8,6 +8,7 @@ import type {
   ColonyResearch,
   ColonySnapshot,
   ColonySnapshotSummary,
+  ColonyTerrainMapData,
   Modloader,
   ServerMod,
   Workspace,
@@ -113,6 +114,12 @@ export interface DataStore {
     sourceFilename: string,
     summary: ColonySnapshotSummary
   ): Promise<ColonySnapshot>;
+
+  saveTerrainMap(
+    colonyId: string,
+    terrain: ColonyTerrainMapData
+  ): Promise<ColonyTerrainMapData>;
+  deleteTerrainMap(colonyId: string): Promise<void>;
 
   listMods(workspaceId: string): Promise<ServerMod[]>;
   upsertMods(mods: UpsertModInput[]): Promise<ServerMod[]>;
