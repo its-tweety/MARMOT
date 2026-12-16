@@ -2,6 +2,7 @@ import React from "react";
 import { getCurrentUser } from "@/core/auth/session";
 import { getDataStore } from "@/core/storage";
 import { getDefaultAiModel } from "@/core/ai/model-config";
+import { getConfiguredAiProviders } from "@/core/ai/provider";
 import { AssistantClient } from "./assistant-client";
 
 export const dynamic = "force-dynamic";
@@ -20,14 +21,17 @@ export default async function AssistantPage({
     store.listChatSessions(workspace.id),
   ]);
 
+  const configuredProviders = getConfiguredAiProviders();
+  const defaultModel = getDefaultAiModel(configuredProviders);
+
   return (
     <AssistantClient
       colonies={colonies}
       initialSessions={sessions}
       initialColonyId={params.colonyId || colonies[0]?.id || ""}
       initialPrompt={params.q || ""}
-      aiConfigured={Boolean(process.env.GOOGLE_GENERATIVE_AI_API_KEY)}
-      modelName={getDefaultAiModel()}
+      configuredProviders={configuredProviders}
+      modelName={defaultModel}
     />
   );
 }

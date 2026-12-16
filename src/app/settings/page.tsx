@@ -3,6 +3,7 @@ import { getCurrentUser, getAllowedEmails } from "@/core/auth/session";
 import { isSupabaseServerConfigured } from "@/core/auth/supabase-server";
 import { getDataStore } from "@/core/storage";
 import { getDefaultAiModel } from "@/core/ai/model-config";
+import { getConfiguredAiProviders } from "@/core/ai/provider";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
 import { SettingsForm } from "./settings-form";
@@ -14,7 +15,9 @@ export default async function SettingsPage() {
   const store = getDataStore();
   const workspace = await store.getOrCreateWorkspace(user);
   const supabaseReady = isSupabaseServerConfigured();
-  const aiReady = Boolean(process.env.GOOGLE_GENERATIVE_AI_API_KEY);
+  const aiProviders = getConfiguredAiProviders();
+  const aiReady = aiProviders.google || aiProviders.openrouter;
+  const defaultModel = getDefaultAiModel(aiProviders);
   const allowedEmails = getAllowedEmails();
 
   return (
@@ -48,16 +51,24 @@ export default async function SettingsPage() {
           </div>
 
           <div className="pixel-slot p-3.5">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
               <span className="font-pixel text-xs text-[#dce3f2]">AI Engine</span>
-              <PixelBadge tone={aiReady ? "emerald" : "redstone"}>
-                {aiReady ? getDefaultAiModel() : "API Key Missing"}
-              </PixelBadge>
+              <div className="flex flex-wrap gap-1">
+                {aiProviders.openrouter && (
+                  <PixelBadge tone="amethyst">OpenRouter</PixelBadge>
+                )}
+                {aiProviders.google && (
+                  <PixelBadge tone="emerald">Google Direct</PixelBadge>
+                )}
+                {!aiReady && (
+                  <PixelBadge tone="redstone">API Key Missing</PixelBadge>
+                )}
+              </div>
             </div>
             <p className="mt-2 text-xs text-[#98a3bc]">
               {aiReady
-                ? "Vercel AI SDK + Gemini ready for context-aware colony & mod advice."
-                : "Set GOOGLE_GENERATIVE_AI_API_KEY to activate live streaming AI answers."}
+                ? `Default model: ${defaultModel}. Switch providers, models, and reasoning depth anytime in the AI Advisor.`
+                : "Set OPENROUTER_API_KEY and/or GOOGLE_GENERATIVE_AI_API_KEY to activate live streaming AI answers."}
             </p>
           </div>
 

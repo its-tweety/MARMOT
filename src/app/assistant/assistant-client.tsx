@@ -10,16 +10,25 @@ import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
 import { MarmotMascot } from "@/components/pixel-ui/marmot-mascot";
 import { MarkdownRenderer } from "@/components/pixel-ui/markdown-renderer";
 import {
+  AI_STYLE_PRESETS,
   AVAILABLE_AI_MODELS,
+  inferProviderFromModelId,
+  normalizeResponseStyle,
+  normalizeThinkingLevel,
+  resolveEffectiveThinkingLevel,
   type AiResponseStyle,
+  type AiThinkingLevel,
+  type ConfiguredAiProviders,
 } from "@/core/ai/model-config";
 import type { ChatMessageRecord, ChatSession, Colony } from "@/core/types";
 
+const AI_PREFS_STORAGE_KEY = "marmot_ai_prefs_v1";
+
 const STARTER_PROMPTS = [
   "Come funziona la Chef's Kitchen (Cookery) e come si collega al Restaurant?",
-  "Dato lo stato attuale della mia colonia, cosa dovrei costruire o potenziare ora?",
+  "Dato lo stato attuale della mia colonia (edifici, felicità, skill e ricerche), cosa dovrei fare ora?",
   "Quali mod installate sul server integrano MineColonies e come posso sfruttarle?",
-  "Il mio Builder sembra bloccato o lento: quali sono le cause principali e come risolvo?",
+  "Analizza i fattori di felicità più bassi della mia colonia e dimmi come migliorarli in ordine di priorità.",
 ];
 
 function recordToUIMessage(rec: ChatMessageRecord): UIMessage {
@@ -35,31 +44,85 @@ export function AssistantClient({
   initialSessions,
   initialColonyId,
   initialPrompt,
-  aiConfigured,
+  configuredProviders,
   modelName,
 }: {
   colonies: Colony[];
   initialSessions: ChatSession[];
   initialColonyId: string;
   initialPrompt: string;
-  aiConfigured: boolean;
+  configuredProviders: ConfiguredAiProviders;
   modelName: string;
 }) {
+  const aiConfigured =
+    configuredProviders.google || configuredProviders.openrouter;
+
   const [sessions, setSessions] = useState<ChatSession[]>(initialSessions);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(
     initialSessions[0]?.id ?? null
   );
   const [colonyId, setColonyId] = useState<string>(initialColonyId);
   const [selectedModel, setSelectedModel] = useState<string>(modelName);
-  const [responseStyle, setResponseStyle] = useState<AiResponseStyle>("concise");
+  const [responseStyle, setResponseStyle] = useState<AiResponseStyle>("balanced");
+  const [thinkingLevel, setThinkingLevel] = useState<AiThinkingLevel>("auto");
+  const [prefsLoaded, setPrefsLoaded] = useState(false);
   const [input, setInput] = useState<string>(initialPrompt);
   const [clientError, setClientError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+
+  // Restore user preferences from localStorage (only if the saved model's provider is configured)
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(AI_PREFS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as {
+          modelId?: string;
+          responseStyle?: string;
+          thinkingLevel?: string;
+        };
+        if (parsed.modelId) {
+          const prov = inferProviderFromModelId(parsed.modelId);
+          if (configuredProviders[prov]) {
+            setSelectedModel(parsed.modelId);
+          }
+        }
+        if (parsed.responseStyle) {
+          setResponseStyle(normalizeResponseStyle(parsed.responseStyle));
+        }
+        if (parsed.thinkingLevel) {
+          setThinkingLevel(normalizeThinkingLevel(parsed.thinkingLevel));
+        }
+      }
+    } catch {
+      // Ignore malformed localStorage entries
+    } finally {
+      setPrefsLoaded(true);
+    }
+  }, [configuredProviders]);
+
+  // Save preferences whenever changed after initial load
+  useEffect(() => {
+    if (!prefsLoaded) return;
+    try {
+      window.localStorage.setItem(
+        AI_PREFS_STORAGE_KEY,
+        JSON.stringify({
+          modelId: selectedModel,
+          responseStyle,
+          thinkingLevel,
+        })
+      );
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
+  }, [prefsLoaded, selectedModel, responseStyle, thinkingLevel]);
 
   const sessionIdRef = useRef<string | null>(activeSessionId);
   const colonyIdRef = useRef<string>(colonyId);
   const modelRef = useRef<string>(selectedModel);
   const styleRef = useRef<AiResponseStyle>(responseStyle);
+  const thinkingRef = useRef<AiThinkingLevel>(thinkingLevel);
+
   useEffect(() => {
     sessionIdRef.current = activeSessionId;
   }, [activeSessionId]);
@@ -72,6 +135,9 @@ export function AssistantClient({
   useEffect(() => {
     styleRef.current = responseStyle;
   }, [responseStyle]);
+  useEffect(() => {
+    thinkingRef.current = thinkingLevel;
+  }, [thinkingLevel]);
 
   const transport = useMemo(
     () =>
@@ -82,6 +148,7 @@ export function AssistantClient({
           colonyId: colonyIdRef.current || null,
           modelId: modelRef.current,
           responseStyle: styleRef.current,
+          thinkingLevel: thinkingRef.current,
         }),
       }),
     []
@@ -92,6 +159,20 @@ export function AssistantClient({
   });
 
   const isBusy = status === "submitted" || status === "streaming";
+  const activeProvider = inferProviderFromModelId(selectedModel);
+  const effectiveThinking = resolveEffectiveThinkingLevel(
+    responseStyle,
+    thinkingLevel
+  );
+
+  const openrouterModels = useMemo(
+    () => AVAILABLE_AI_MODELS.filter((m) => m.provider === "openrouter"),
+    []
+  );
+  const googleModels = useMemo(
+    () => AVAILABLE_AI_MODELS.filter((m) => m.provider === "google"),
+    []
+  );
 
   // Load initial session messages on mount
   useEffect(() => {
@@ -170,26 +251,48 @@ export function AssistantClient({
   return (
     <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex items-center gap-3">
-          <MarmotMascot size={46} />
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-pixel text-2xl text-[#f7d665]">
-                MARMOT AI Advisor
-              </h1>
-              <PixelBadge tone={aiConfigured ? "emerald" : "redstone"}>
-                {aiConfigured ? selectedModel : "API Key Not Set"}
-              </PixelBadge>
-              <PixelBadge tone="stone">Read-Only Tools</PixelBadge>
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-center gap-3">
+            <MarmotMascot size={46} />
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-pixel text-2xl text-[#f7d665]">
+                  MARMOT AI Advisor
+                </h1>
+                <PixelBadge
+                  tone={
+                    !aiConfigured
+                      ? "redstone"
+                      : activeProvider === "openrouter"
+                        ? "amethyst"
+                        : "emerald"
+                  }
+                >
+                  {aiConfigured
+                    ? `${activeProvider === "openrouter" ? "OpenRouter" : "Google"} · ${selectedModel}`
+                    : "API Key Not Set"}
+                </PixelBadge>
+                <PixelBadge tone="lapis">
+                  Think: {effectiveThinking}
+                </PixelBadge>
+                <PixelBadge tone="stone">Read-Only Tools</PixelBadge>
+              </div>
+              <p className="mt-0.5 text-xs text-[#98a3bc]">
+                Ask in Italian or English. MARMOT consults the official MineColonies
+                wiki, your active colony state, and your server modlist on demand.
+              </p>
             </div>
-            <p className="mt-0.5 text-xs text-[#98a3bc]">
-              Ask in Italian or English. MARMOT consults the official MineColonies
-              wiki, your active colony state, and your server modlist on demand.
-            </p>
           </div>
+
+          <Link href={colonyId ? `/context?colonyId=${colonyId}` : "/context"}>
+            <PixelButton size="sm" variant="stone">
+              Inspect CONTEXT.md
+            </PixelButton>
+          </Link>
         </div>
 
+        {/* Model, Style, Thinking & Colony Controls Bar */}
         <div className="flex flex-wrap items-center gap-2">
           <select
             value={selectedModel}
@@ -198,23 +301,79 @@ export function AssistantClient({
             aria-label="AI model"
           >
             {!AVAILABLE_AI_MODELS.some((m) => m.id === selectedModel) && (
-              <option value={selectedModel}>{selectedModel} (Env)</option>
+              <option value={selectedModel}>{selectedModel} (Custom / Env)</option>
             )}
-            {AVAILABLE_AI_MODELS.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.label}
-              </option>
-            ))}
+            <optgroup
+              label={
+                configuredProviders.openrouter
+                  ? "OpenRouter (Active)"
+                  : "OpenRouter (Set OPENROUTER_API_KEY)"
+              }
+            >
+              {openrouterModels.map((m) => (
+                <option
+                  key={m.id}
+                  value={m.id}
+                  disabled={!configuredProviders.openrouter}
+                >
+                  {m.label}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup
+              label={
+                configuredProviders.google
+                  ? "Google AI Studio Direct (Active)"
+                  : "Google AI Studio Direct (Set GOOGLE_GENERATIVE_AI_API_KEY)"
+              }
+            >
+              {googleModels.map((m) => (
+                <option
+                  key={m.id}
+                  value={m.id}
+                  disabled={!configuredProviders.google}
+                >
+                  {m.label}
+                </option>
+              ))}
+            </optgroup>
           </select>
+
           <select
             value={responseStyle}
-            onChange={(e) => setResponseStyle(e.target.value as AiResponseStyle)}
+            onChange={(e) =>
+              setResponseStyle(normalizeResponseStyle(e.target.value))
+            }
             className="pixel-input px-3 py-1.5 text-xs"
             aria-label="Response style"
           >
-            <option value="concise">Style: Concise (temp 0.2 · low think)</option>
-            <option value="detailed">Style: Detailed (temp 0.35 · med think)</option>
+            {(
+              Object.entries(AI_STYLE_PRESETS) as Array<
+                [AiResponseStyle, (typeof AI_STYLE_PRESETS)[AiResponseStyle]]
+              >
+            ).map(([key, preset]) => (
+              <option key={key} value={key}>
+                Style: {preset.label}
+              </option>
+            ))}
           </select>
+
+          <select
+            value={thinkingLevel}
+            onChange={(e) =>
+              setThinkingLevel(normalizeThinkingLevel(e.target.value))
+            }
+            className="pixel-input px-3 py-1.5 text-xs"
+            aria-label="Reasoning / Thinking level"
+          >
+            <option value="auto">
+              Reasoning: Auto ({AI_STYLE_PRESETS[responseStyle].defaultThinkingLevel})
+            </option>
+            <option value="low">Reasoning: Low (Fastest)</option>
+            <option value="medium">Reasoning: Medium (Recommended)</option>
+            <option value="high">Reasoning: High (Deepest)</option>
+          </select>
+
           <select
             value={colonyId}
             onChange={(e) => setColonyId(e.target.value)}
@@ -228,17 +387,13 @@ export function AssistantClient({
               </option>
             ))}
           </select>
-          <Link href={colonyId ? `/context?colonyId=${colonyId}` : "/context"}>
-            <PixelButton size="sm" variant="stone">
-              Inspect CONTEXT.md
-            </PixelButton>
-          </Link>
         </div>
       </div>
 
       {!aiConfigured && (
         <div className="border-2 border-[#e6b83c] bg-[#332912] p-4 text-xs text-[#fae087]">
           <strong>Setup needed for live AI answers:</strong> Add{" "}
+          <code className="font-mono-code">OPENROUTER_API_KEY</code> and/or{" "}
           <code className="font-mono-code">GOOGLE_GENERATIVE_AI_API_KEY</code> to{" "}
           <code className="font-mono-code">.env.local</code> (or Vercel Environment
           Variables) and restart the server. You can already inspect and export the
@@ -308,7 +463,7 @@ export function AssistantClient({
                 <div className="text-center">
                   <MarmotMascot size={56} className="mx-auto" />
                   <h2 className="mt-3 font-pixel text-base text-[#f7d665]">
-                    Ready to advise on your colony & mods
+                    Ready to advise on your colony &amp; mods
                   </h2>
                   <p className="mt-1 text-xs text-[#98a3bc]">
                     Try one of these prompts, or ask anything about MineColonies or
@@ -391,7 +546,7 @@ export function AssistantClient({
             {status === "submitted" && (
               <div className="flex items-start">
                 <div className="border-2 border-[#2e364c] bg-[#131722] px-3.5 py-2.5 font-mono-code text-xs text-[#70e6d8]">
-                  MARMOT is thinking ({selectedModel})...
+                  MARMOT is thinking ({selectedModel} · {effectiveThinking})...
                 </div>
               </div>
             )}
