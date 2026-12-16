@@ -1,0 +1,135 @@
+[
+  {
+    "slug": "minecolonies",
+    "aliases": ["minecolonies", "mine-colonies"],
+    "name": "MineColonies",
+    "role": "Core Mod",
+    "summary": "The core interactive town-building mod adding citizens, buildings, guards, university research, and colony logistics."
+  },
+  {
+    "slug": "structurize",
+    "aliases": ["structurize"],
+    "name": "Structurize",
+    "role": "Required Dependency",
+    "summary": "Core schematic engine used by MineColonies for the Build Tool, blueprint preview/placement, style packs, and multi-block building construction."
+  },
+  {
+    "slug": "domum-ornamentum",
+    "aliases": ["domum-ornamentum", "domum_ornamentum", "domumornamentum"],
+    "name": "Domum Ornamentum",
+    "role": "Required Dependency",
+    "summary": "Provides the Architect's Cutter and thousands of customizable decorative blocks (shingles, timber frames, doors, fences, pillars) heavily required by MineColonies building schematics."
+  },
+  {
+    "slug": "blockui",
+    "aliases": ["blockui", "block-ui"],
+    "name": "BlockUI",
+    "role": "Required Dependency",
+    "summary": "UI framework library used by MineColonies, Structurize, and Domum Ornamentum for all colony management screens and hut interfaces."
+  },
+  {
+    "slug": "multipiston",
+    "aliases": ["multipiston", "multi-piston"],
+    "name": "Multi-Piston",
+    "role": "Required Dependency",
+    "summary": "Adds the Multi-Piston block used by MineColonies schematics (such as gates and portcullises) and automated moving structures."
+  },
+  {
+    "slug": "towntalk",
+    "aliases": ["towntalk", "town-talk"],
+    "name": "TownTalk",
+    "role": "Required Dependency",
+    "summary": "Gives MineColonies citizens contextual dialogue, chatter, and voiced/text reactions based on their mood, job, weather, and colony events."
+  },
+  {
+    "slug": "stylecolonies",
+    "aliases": ["stylecolonies", "style-colonies"],
+    "name": "Stylecolonies",
+    "role": "Official Style Pack",
+    "summary": "Adds extra official and community architectural style packs for MineColonies (selectable in the Build Tool and Town Hall)."
+  },
+  {
+    "slug": "minecolonies-compatibility",
+    "aliases": ["minecolonies-compatibility", "minecolonies_compatibility", "minecoloniescompatibility"],
+    "name": "MineColonies Compatibility",
+    "role": "Direct Addon",
+    "summary": "Extends MineColonies with cross-mod jobs, recipes, and compatibility bridges (such as Farmer's Delight crops/cooking, Create/tech integrations, and modded orchards/smithing)."
+  },
+  {
+    "slug": "minecolonies-tweaks",
+    "aliases": ["minecolonies-tweaks", "minecolonies_tweaks", "minecoloniestweaks"],
+    "name": "MineColonies Tweaks",
+    "role": "Direct Addon",
+    "summary": "Quality-of-life tweaks and configurable colony enhancements including clipboard/request tools, worker adjustments, and admin utilities."
+  },
+  {
+    "slug": "farmers-delight",
+    "aliases": ["farmers-delight", "farmersdelight", "farmers_delight"],
+    "name": "Farmer's Delight",
+    "role": "Synergy / Food Integration",
+    "summary": "Expands farming and cooking; pairs strongly with MineColonies Cook, Cookery/Chef's Kitchen, and Farmer (especially alongside MineColonies Compatibility or datapacks for modded crops & meals)."
+  },
+  {
+    "slug": "create",
+    "aliases": ["create"],
+    "name": "Create",
+    "role": "Synergy / Automation",
+    "summary": "Kinetic automation mod commonly used to bulk-supply the colony Warehouse (stone, cobble, wood, iron, food) and feed Postboxes/Stashes via belts, funnels, and trains."
+  },
+  {
+    "slug": "applied-energistics-2",
+    "aliases": ["ae2", "applied-energistics-2", "appliedenergistics2"],
+    "name": "Applied Energistics 2",
+    "role": "Synergy / Logistics",
+    "summary": "Digital storage & autocrafting network that can feed a MineColonies Stash or interface with Warehouse supply chains to solve high-tier Builder material bottlenecks."
+  },
+  {
+    "slug": "refined-storage",
+    "aliases": ["refined-storage", "refinedstorage"],
+    "name": "Refined Storage",
+    "role": "Synergy / Logistics",
+    "summary": "Centralized storage network useful for staging Architect's Cutter outputs and feeding bulk building materials into your colony Stash."
+  },
+  {
+    "slug": "sophisticated-storage",
+    "aliases": ["sophisticated-storage", "sophisticatedstorage", "sophisticated-backpacks"],
+    "name": "Sophisticated Storage / Backpacks",
+    "role": "Synergy / Logistics",
+    "summary": "High-capacity storage & backpacks ideal for hauling large Builder schematic material lists; note that MineColonies Warehouse uses its own Rack blocks internally."
+  },
+  {
+    "slug": "jei",
+    "aliases": ["jei", "just-enough-items", "emi", "rei"],
+    "name": "JEI / EMI / REI",
+    "role": "Direct Integration",
+    "summary": "Displays MineColonies crafting recipes taught to specific crafters (Sawmill, Stonemason, Blacksmith, Cookery, Mechanic, etc.) directly inside the recipe viewer."
+  },
+  {
+    "slug": "waystones",
+    "aliases": ["waystones"],
+    "name": "Waystones",
+    "role": "Utility Synergy",
+    "summary": "Fast travel between two players' colonies or remote resource outposts without interfering with MineColonies chunk protection."
+  },
+  {
+    "slug": "journeymap",
+    "aliases": ["journeymap", "xaeros-world-map", "xaeros-minimap", "xaeroworldmap", "xaerominimap"],
+    "name": "JourneyMap / Xaero's Maps",
+    "role": "Direct Integration",
+    "summary": "Supports MineColonies colony border overlays and citizen/building map markers in-game (MineColonies ships native JourneyMap integration)."
+  },
+  {
+    "slug": "ftb-chunks",
+    "aliases": ["ftb-chunks", "ftbchunks"],
+    "name": "FTB Chunks",
+    "role": "Important Interaction",
+    "summary": "Chunk claiming & force-loading mod. Important: force-loading colony chunks keeps workers running while players are away, but avoid overlapping FTB claim permissions with MineColonies officers."
+  },
+  {
+    "slug": "biomes-o-plenty",
+    "aliases": ["biomes-o-plenty", "biomesoplenty", "oh-the-biomes-weve-gone", "biomeswevegone"],
+    "name": "Biome Mods (BoP / BWG)",
+    "role": "Worldgen Synergy",
+    "summary": "Adds modded wood types and stones that work in Domum Ornamentum's Architect's Cutter and can be harvested by Foresters/Miners depending on datapack tags."
+  }
+]
