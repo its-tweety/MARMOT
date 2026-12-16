@@ -71,6 +71,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## Modular Architecture
+## Modular Architecture & AI-Agent Development
 
-See [docs/creating-a-module.md](docs/creating-a-module.md) for the step-by-step guide to adding new Minecraft modules (e.g., Create, Applied Energistics 2, World Waypoints, Server Journal) to MARMOT.
+- [`AGENTS.md`](AGENTS.md) / [`CLAUDE.md`](CLAUDE.md) — Root context & invariants for coding agents
+- [`docs/dev-workflow.md`](docs/dev-workflow.md) — Branching, atomic Conventional Commits, testing, and Supabase rules
+- [`docs/ui-design-system.md`](docs/ui-design-system.md) — Minecraft pixel-art palette, typography, and reusable components
+- [`docs/architecture.md`](docs/architecture.md) — Subsystem architecture and verified MineColonies NBT / `.mca` schemas
+- [`docs/creating-a-module.md`](docs/creating-a-module.md) — Step-by-step guide to adding new Minecraft modules
+- [`docs/backlog.md`](docs/backlog.md) — Prioritized next features and module ideas
