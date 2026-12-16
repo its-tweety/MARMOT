@@ -163,7 +163,37 @@ export function createMarmotAgentTools(params: {
             })),
           openGoals: state.goals.filter((g) => !g.completed),
           activeWorkOrders: state.latestSnapshot?.summary.workOrders ?? [],
-          citizensSnapshot: state.latestSnapshot?.summary ?? null,
+          fields: state.latestSnapshot?.summary.fields ?? [],
+          raidOverview: state.latestSnapshot
+            ? {
+                colonyDay: state.latestSnapshot.summary.colonyDay ?? null,
+                difficulty: state.latestSnapshot.summary.difficulty ?? null,
+                nightsSinceLastRaid:
+                  state.latestSnapshot.summary.nightsSinceLastRaid ?? null,
+                raidHistory: state.latestSnapshot.summary.raidHistory ?? [],
+              }
+            : null,
+          citizensSnapshot: state.latestSnapshot
+            ? {
+                citizenCount: state.latestSnapshot.summary.citizenCount,
+                averageHappiness: state.latestSnapshot.summary.averageHappiness,
+                happinessBreakdown:
+                  state.latestSnapshot.summary.happinessBreakdown ?? null,
+                guardCount: state.latestSnapshot.summary.guardCount,
+                unemployedCount: state.latestSnapshot.summary.unemployedCount,
+                jobBreakdown: state.latestSnapshot.summary.jobBreakdown,
+                citizens: state.latestSnapshot.summary.citizens.map((c) => ({
+                  name: c.name,
+                  job: c.job,
+                  happiness: c.happiness,
+                  skills: c.skills,
+                  saturation: c.saturation,
+                  isChild: c.isChild,
+                  diseaseName: c.diseaseName,
+                  isMourning: c.isMourning,
+                })),
+              }
+            : null,
         };
       },
     }),

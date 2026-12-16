@@ -155,6 +155,11 @@ export function formatContextMarkdown(params: {
       lines.push(
         `#### Latest NBT Citizen Snapshot (${activeColony.latestSnapshot.sourceFilename})`
       );
+      if (snap.colonyDay != null || snap.difficulty != null) {
+        lines.push(
+          `- Colony Day: ${snap.colonyDay ?? "?"} · Raid Difficulty: ${snap.difficulty ?? "?"} · Nights Since Last Raid: ${snap.nightsSinceLastRaid ?? "?"} · Past Raids: ${snap.raidHistory?.length ?? 0} · Claimed Chunks: ${snap.claimedChunks?.length ?? 0}`
+        );
+      }
       lines.push(
         `- Citizens: ${snap.citizenCount} · Guards: ${snap.guardCount} · Unemployed: ${snap.unemployedCount}${
           snap.averageHappiness != null
@@ -162,6 +167,13 @@ export function formatContextMarkdown(params: {
             : ""
         }`
       );
+      if (snap.happinessBreakdown && Object.keys(snap.happinessBreakdown).length > 0) {
+        const sortedMods = Object.entries(snap.happinessBreakdown)
+          .sort((a, b) => a[1] - b[1])
+          .map(([k, v]) => `${k}: ${v.toFixed(2)}`)
+          .join(", ");
+        lines.push(`- Happiness Modifiers (lowest first): ${sortedMods}`);
+      }
       const jobs = Object.entries(snap.jobBreakdown)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 15)
@@ -169,6 +181,13 @@ export function formatContextMarkdown(params: {
         .join(", ");
       if (jobs) {
         lines.push(`- Job Breakdown: ${jobs}`);
+      }
+      if (snap.fields && snap.fields.length > 0) {
+        lines.push(
+          `- Farm Fields (${snap.fields.length}): ${snap.fields
+            .map((f) => `${f.crop} (${f.stage}) @ (${f.x}, ${f.z})`)
+            .join(" · ")}`
+        );
       }
 
       const workOrders = snap.workOrders || [];
