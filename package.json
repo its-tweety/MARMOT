@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@ai-sdk/google": "latest",
+    "@ai-sdk/openai-compatible": "^3.0.107",
     "@ai-sdk/react": "latest",
     "@supabase/ssr": "latest",
     "@supabase/supabase-js": "latest",
