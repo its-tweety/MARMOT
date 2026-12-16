@@ -31,9 +31,43 @@ describe("MineColonies NBT Parser", () => {
         id: { type: nbt.TagType.Int, value: 1 },
         name: { type: nbt.TagType.String, value: "Oakhold" },
         pack: { type: nbt.TagType.String, value: "medievaloak" },
+        colonyday: { type: nbt.TagType.Int, value: 153 },
+        difficulty: { type: nbt.TagType.Int, value: 14 },
+        nightsRaid: { type: nbt.TagType.Int, value: 5 },
         buildingManager: {
           type: nbt.TagType.Compound,
           value: {
+            building_extensions: {
+              type: nbt.TagType.List,
+              value: {
+                type: nbt.TagType.Compound,
+                value: [
+                  {
+                    name: { type: nbt.TagType.String, value: "minecolonies:farmfield" },
+                    position: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        x: { type: nbt.TagType.Int, value: 150 },
+                        y: { type: nbt.TagType.Int, value: 64 },
+                        z: { type: nbt.TagType.Int, value: -30 },
+                      },
+                    },
+                    data: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        stage: { type: nbt.TagType.String, value: "PLANTED" },
+                        seed: {
+                          type: nbt.TagType.Compound,
+                          value: {
+                            id: { type: nbt.TagType.String, value: "minecolonies:durum" },
+                          },
+                        },
+                      },
+                    },
+                  },
+                ],
+              },
+            },
             buildings: {
               type: nbt.TagType.List,
               value: {
@@ -42,6 +76,23 @@ describe("MineColonies NBT Parser", () => {
                   {
                     type: { type: nbt.TagType.String, value: "minecolonies:townhall" },
                     level: { type: nbt.TagType.Int, value: 3 },
+                    isBuilt: { type: nbt.TagType.Byte, value: 1 },
+                    corner1: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        x: { type: nbt.TagType.Int, value: 112 },
+                        y: { type: nbt.TagType.Int, value: 64 },
+                        z: { type: nbt.TagType.Int, value: -55 },
+                      },
+                    },
+                    corner2: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        x: { type: nbt.TagType.Int, value: 128 },
+                        y: { type: nbt.TagType.Int, value: 80 },
+                        z: { type: nbt.TagType.Int, value: -35 },
+                      },
+                    },
                     location: {
                       type: nbt.TagType.Compound,
                       value: {
@@ -195,6 +246,28 @@ describe("MineColonies NBT Parser", () => {
                     id: { type: nbt.TagType.Int, value: 1 },
                     name: { type: nbt.TagType.String, value: "Aldric Oak" },
                     job: { type: nbt.TagType.String, value: "minecolonies:chef" },
+                    saturation: { type: nbt.TagType.Double, value: 18.5 },
+                    newSkills: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        levelMap: {
+                          type: nbt.TagType.List,
+                          value: {
+                            type: nbt.TagType.Compound,
+                            value: [
+                              {
+                                skill: { type: nbt.TagType.Int, value: 8 },
+                                level: { type: nbt.TagType.Int, value: 17 },
+                              },
+                              {
+                                skill: { type: nbt.TagType.Int, value: 9 },
+                                level: { type: nbt.TagType.Int, value: 12 },
+                              },
+                            ],
+                          },
+                        },
+                      },
+                    },
                     newhappinesshandler: {
                       type: nbt.TagType.List,
                       value: {
@@ -288,6 +361,26 @@ describe("MineColonies NBT Parser", () => {
 
     // Weighted happiness: (1.0*2 + 0.6*2)/4 * 10 = 8.0; avg(8.0, 7.0) = 7.5
     expect(parsed.citizensSummary.citizens[0].happiness).toBe(8);
+    expect(parsed.citizensSummary.citizens[0].skills).toMatchObject({
+      Creativity: 17,
+      Knowledge: 12,
+    });
+    expect(parsed.citizensSummary.citizens[0].saturation).toBe(18.5);
+    expect(parsed.citizensSummary.colonyDay).toBe(153);
+    expect(parsed.citizensSummary.difficulty).toBe(14);
+    expect(parsed.citizensSummary.buildingFootprints).toHaveLength(1);
+    expect(parsed.citizensSummary.buildingFootprints?.[0]).toMatchObject({
+      buildingType: "townhall",
+      minX: 112,
+      maxX: 128,
+      minZ: -55,
+      maxZ: -35,
+    });
+    expect(parsed.citizensSummary.fields).toHaveLength(1);
+    expect(parsed.citizensSummary.fields?.[0]).toMatchObject({
+      crop: "Durum",
+      stage: "Planted",
+    });
     expect(parsed.citizensSummary.citizens[1].happiness).toBe(7);
     expect(parsed.citizensSummary.averageHappiness).toBe(7.5);
 

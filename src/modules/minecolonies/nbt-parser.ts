@@ -1,11 +1,32 @@
 import * as nbt from "prismarine-nbt";
 import type {
+  BuildingFootprint,
+  CitizenHappinessModifier,
   CitizenSnapshotItem,
+  ClaimedChunk,
   ColonyBuilding,
+  ColonyChronicleEvent,
+  ColonyField,
+  ColonyRaidEvent,
   ColonySnapshotSummary,
+  ColonyStatSeries,
   ColonyWorkOrder,
   WorkOrderAction,
 } from "@/core/types";
+
+export const MINECOLONIES_SKILLS = [
+  "Athletics",
+  "Dexterity",
+  "Strength",
+  "Agility",
+  "Stamina",
+  "Mana",
+  "Adaptability",
+  "Focus",
+  "Creativity",
+  "Knowledge",
+  "Intelligence",
+] as const;
 
 export interface ParsedNbtBuilding {
   buildingType: string;
@@ -16,6 +37,9 @@ export interface ParsedNbtBuilding {
   x: number | null;
   y: number | null;
   z: number | null;
+  corner1?: { x: number; y: number; z: number } | null;
+  corner2?: { x: number; y: number; z: number } | null;
+  isBuilt?: boolean;
 }
 
 export interface ParsedNbtResearch {
@@ -297,13 +321,13 @@ function cleanJobName(rawJob: unknown): string {
 }
 
 /**
- * Computes citizen happiness (0.0 - 10.0) using MineColonies' exact CitizenHappinessHandler
- * weighted average formula from `newhappinesshandler`, with fallbacks for older formats.
+ * Extracts individual happiness modifiers and computes overall citizen happiness (0.0 - 10.0)
+ * using MineColonies' CitizenHappinessHandler weighted average formula.
+ * Inactive `expiration` modifiers (day <= 0) are marked inactive and excluded from weighting.
  */
-export function computeCitizenHappiness(
+export function parseCitizenHappiness(
   citizenObj: Record<string, unknown>
-): number | undefined {
-  // Modern MineColonies (1.19+ / 1.20+ / 1.21+): `newhappinesshandler` ListTag of modifiers
+): { score?: number; modifiers: CitizenHappinessModifier[] } {
   const rawModifiers = asArray<Record<string, unknown>>(
     citizenObj.newhappinesshandler ?? citizenObj.newHappinessHandler
   );
@@ -311,10 +335,17 @@ export function computeCitizenHappiness(
   if (rawModifiers.length > 0) {
     let total = 0;
     let totalWeight = 0;
+    const modifiers: CitizenHappinessModifier[] = [];
 
     for (const mod of rawModifiers) {
+      const id = String(mod.id ?? "").trim();
       const weight = Number(mod.weight ?? 0);
-      if (!Number.isFinite(weight) || weight <= 0) continue;
+      if (!id || !Number.isFinite(weight) || weight <= 0) continue;
+
+      const modKind = String(mod.modifier ?? "").toLowerCase();
+      const days = Number(mod.day ?? 0);
+      const isExpiration = modKind.includes("expiration");
+      const active = !isExpiration || days > 0;
 
       const supplier = (mod.supplier ?? {}) as Record<string, unknown>;
       const rawBase =
@@ -322,8 +353,6 @@ export function computeCitizenHappiness(
       let factor = Number(rawBase);
       if (!Number.isFinite(factor)) continue;
 
-      // Apply TimeBasedHappinessModifier day multiplier curve if persisted
-      const days = Number(mod.day ?? 0);
       const timeList = asArray<Record<string, unknown>>(mod.list);
       if (timeList.length > 0 && Number.isFinite(days)) {
         let matchedMultiplier: number | null = null;
@@ -346,19 +375,33 @@ export function computeCitizenHappiness(
         }
       }
 
-      total += factor * weight;
-      totalWeight += weight;
+      modifiers.push({
+        id,
+        factor: Math.round(factor * 100) / 100,
+        weight,
+        active,
+        ...(Number.isFinite(days) && days > 0 ? { days } : {}),
+      });
+
+      if (active) {
+        total += factor * weight;
+        totalWeight += weight;
+      }
     }
 
     if (totalWeight > 0) {
       const score = Math.max(0, Math.min(10, (total / totalWeight) * 10));
-      return Math.round(score * 10) / 10;
+      return { score: Math.round(score * 10) / 10, modifiers };
     }
+    return { modifiers };
   }
 
   // Fallback for legacy / simplified formats
   if (typeof citizenObj.happiness === "number" && Number.isFinite(citizenObj.happiness)) {
-    return Math.max(0, Math.min(10, Math.round(citizenObj.happiness * 10) / 10));
+    return {
+      score: Math.max(0, Math.min(10, Math.round(citizenObj.happiness * 10) / 10)),
+      modifiers: [],
+    };
   }
   if (
     citizenObj.happinessHandler &&
@@ -370,11 +413,228 @@ export function computeCitizenHappiness(
       (citizenObj.happinessHandler as Record<string, unknown>).happiness
     );
     if (Number.isFinite(val)) {
-      return Math.max(0, Math.min(10, Math.round(val * 10) / 10));
+      return {
+        score: Math.max(0, Math.min(10, Math.round(val * 10) / 10)),
+        modifiers: [],
+      };
     }
   }
 
-  return undefined;
+  return { modifiers: [] };
+}
+
+export function computeCitizenHappiness(
+  citizenObj: Record<string, unknown>
+): number | undefined {
+  return parseCitizenHappiness(citizenObj).score;
+}
+
+function extractCitizenSkills(
+  citizenObj: Record<string, unknown>
+): Record<string, number> | undefined {
+  const newSkills = citizenObj.newSkills as Record<string, unknown> | undefined;
+  const levelMap = asArray<Record<string, unknown>>(newSkills?.levelMap);
+  if (levelMap.length === 0) return undefined;
+
+  const skills: Record<string, number> = {};
+  for (const entry of levelMap) {
+    const idx = Number(entry.skill);
+    const level = Number(entry.level ?? 0);
+    if (
+      Number.isInteger(idx) &&
+      idx >= 0 &&
+      idx < MINECOLONIES_SKILLS.length &&
+      Number.isFinite(level)
+    ) {
+      skills[MINECOLONIES_SKILLS[idx]] = level;
+    }
+  }
+  return Object.keys(skills).length > 0 ? skills : undefined;
+}
+
+function formatCleanLabel(raw: string): string {
+  const stripped = raw
+    .replace(/^com\.minecolonies\.building\./i, "")
+    .replace(/^minecolonies:/i, "")
+    .replace(/^minecraft:/i, "")
+    .replace(/^[a-z0-9_]+:/i, "")
+    .toLowerCase();
+  return stripped
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .trim();
+}
+
+function extractClaimedChunks(
+  colonyObj: Record<string, unknown>,
+  colonyId?: number
+): ClaimedChunk[] {
+  const rawClaims = asArray<Record<string, unknown>>(colonyObj.colonyclaimdata);
+  const chunks: ClaimedChunk[] = [];
+  const seen = new Set<string>();
+
+  for (const entry of rawClaims) {
+    const claimData = entry.chunkclaimdata as Record<string, unknown> | undefined;
+    const ownerId = claimData?.id != null ? Number(claimData.id) : 0;
+    const coloniesArr = asArray<number>(claimData?.colonies).map(Number);
+
+    const isOwned =
+      colonyId != null
+        ? ownerId === colonyId || coloniesArr.includes(colonyId)
+        : ownerId > 0 || coloniesArr.length > 0;
+    if (!isOwned) continue;
+
+    // MineColonies serializes ChunkPos.asLong(x, z) as big-endian 64-bit long -> [hi=chunkZ, lo=chunkX]
+    const pos = entry.chunkpos;
+    let cx: number | null = null;
+    let cz: number | null = null;
+    if (Array.isArray(pos) && pos.length >= 2) {
+      cz = Number(pos[0]);
+      cx = Number(pos[1]);
+    } else if (typeof pos === "bigint") {
+      cx = Number(BigInt.asIntN(32, pos & BigInt(0xffffffff)));
+      cz = Number(BigInt.asIntN(32, pos >> BigInt(32)));
+    }
+    if (cx != null && cz != null && Number.isFinite(cx) && Number.isFinite(cz)) {
+      const key = `${cx},${cz}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        chunks.push({ cx, cz });
+      }
+    }
+  }
+
+  return chunks;
+}
+
+function extractRaidHistory(colonyObj: Record<string, unknown>): ColonyRaidEvent[] {
+  const rawRaids = asArray<Record<string, unknown>>(colonyObj.raidhistory);
+  return rawRaids.map((r) => {
+    const rawSpawns = asArray<Record<string, unknown>>(r.spawnInfo);
+    const spawns = rawSpawns
+      .map((s) => {
+        const coords = extractCoords(s);
+        if (!coords) return null;
+        return {
+          ...coords,
+          raidType: formatCleanLabel(String(s.raidtype ?? "raid")),
+        };
+      })
+      .filter(
+        (s): s is { x: number; y: number; z: number; raidType: string } =>
+          s !== null
+      );
+
+    return {
+      raidType: spawns[0]?.raidType || "Raid",
+      raiderAmount: Number(r.raiderAmount ?? 0) || 0,
+      lostCitizens: Number(r.lostCitizens ?? 0) || 0,
+      difficulty: Math.round((Number(r.difficulty ?? 0) || 0) * 100) / 100,
+      spawns,
+    };
+  });
+}
+
+function extractChronicleEvents(
+  colonyObj: Record<string, unknown>
+): ColonyChronicleEvent[] {
+  const manager = colonyObj.event_desc_manager as Record<string, unknown> | undefined;
+  const rawEvents = asArray<Record<string, unknown>>(manager?.event_descs_list);
+  // Keep latest 60 events, newest first
+  return rawEvents
+    .slice(-60)
+    .reverse()
+    .map((e) => {
+      const eventType = String(e.name ?? "event");
+      const pos = extractCoords(e.eventPos);
+      const buildingName =
+        typeof e.buildingName === "string" && e.buildingName
+          ? formatCleanLabel(e.buildingName.split("/").pop() || e.buildingName)
+          : "";
+      const level = e.buildingLevel != null ? Number(e.buildingLevel) : null;
+      const citizenName =
+        typeof e.citizenName === "string" && e.citizenName
+          ? e.citizenName
+          : "";
+
+      let detail = "";
+      if (buildingName) {
+        detail = level != null ? `${buildingName} (Lv ${level})` : buildingName;
+      } else if (citizenName) {
+        detail = citizenName;
+      }
+
+      return {
+        eventType,
+        label: formatCleanLabel(eventType),
+        ...(detail ? { detail } : {}),
+        x: pos?.x ?? null,
+        y: pos?.y ?? null,
+        z: pos?.z ?? null,
+      };
+    });
+}
+
+function extractDailyStats(colonyObj: Record<string, unknown>): ColonyStatSeries[] {
+  const rawStats = asArray<Record<string, unknown>>(colonyObj.stat_manager);
+  return rawStats
+    .map((s) => {
+      const id = String(s.id ?? "");
+      if (!id) return null;
+      const points = asArray<Record<string, unknown>>(s.stat)
+        .map((p) => ({
+          day: Number(p.time ?? 0) || 0,
+          value: Number(p.quantity ?? 0) || 0,
+        }))
+        .sort((a, b) => a.day - b.day);
+      const total = points.reduce((sum, p) => sum + p.value, 0);
+      return {
+        id,
+        label: formatCleanLabel(id),
+        total,
+        recentDays: points.slice(-30),
+      };
+    })
+    .filter((s): s is ColonyStatSeries => s !== null)
+    .sort((a, b) => b.total - a.total);
+}
+
+function extractFields(colonyObj: Record<string, unknown>): ColonyField[] {
+  const buildingManager = colonyObj.buildingManager as
+    | Record<string, unknown>
+    | undefined;
+  const rawExtensions = asArray<Record<string, unknown>>(
+    buildingManager?.building_extensions
+  );
+
+  const fields: ColonyField[] = [];
+  for (const ext of rawExtensions) {
+    const pos = extractCoords(ext.position);
+    if (!pos) continue;
+    const data = (ext.data ?? {}) as Record<string, unknown>;
+    const seed = (data.seed ?? {}) as Record<string, unknown>;
+    const rawRadius = Array.isArray(data.radius)
+      ? (data.radius as unknown[]).map((v) => Number(v) || 0)
+      : [4, 4, 4, 4];
+    const radius: [number, number, number, number] = [
+      rawRadius[0] ?? 4,
+      rawRadius[1] ?? 4,
+      rawRadius[2] ?? 4,
+      rawRadius[3] ?? 4,
+    ];
+
+    fields.push({
+      kind: formatCleanLabel(String(ext.name ?? "farmfield")),
+      crop: seed.id ? formatCleanLabel(String(seed.id)) : "Empty / No Seed",
+      stage: formatCleanLabel(String(data.stage ?? "EMPTY")),
+      x: pos.x,
+      y: pos.y,
+      z: pos.z,
+      radius,
+      ownerPos: extractCoords(data.owner),
+    });
+  }
+  return fields;
 }
 
 /**
@@ -649,15 +909,44 @@ export async function parseMinecoloniesNbtBuffer(
         x: coords?.x ?? null,
         y: coords?.y ?? null,
         z: coords?.z ?? null,
+        corner1: extractCoords(b.corner1),
+        corner2: extractCoords(b.corner2),
+        isBuilt: b.isBuilt !== undefined ? Boolean(b.isBuilt) : true,
       };
     })
     .filter((b) => b.buildingType !== "unknown");
 
-  // Extract University Research & Active Work Orders
+  const buildingFootprints: BuildingFootprint[] = buildings
+    .filter(
+      (b): b is ParsedNbtBuilding & {
+        x: number;
+        z: number;
+        corner1: { x: number; y: number; z: number };
+        corner2: { x: number; y: number; z: number };
+      } => b.x != null && b.z != null && b.corner1 != null && b.corner2 != null
+    )
+    .map((b) => ({
+      buildingType: b.buildingType,
+      x: b.x,
+      z: b.z,
+      minX: Math.min(b.corner1.x, b.corner2.x),
+      minZ: Math.min(b.corner1.z, b.corner2.z),
+      maxX: Math.max(b.corner1.x, b.corner2.x),
+      maxZ: Math.max(b.corner1.z, b.corner2.z),
+      isBuilt: b.isBuilt ?? true,
+      level: b.level,
+    }));
+
+  // Extract University Research, Work Orders, Claims, Raids, Chronicle, Daily Stats & Fields
   const research = extractResearchFromColonyNbt(colonyObj);
   const workOrders = extractWorkOrdersFromColonyNbt(colonyObj, buildings);
+  const claimedChunks = extractClaimedChunks(colonyObj, colonyId);
+  const raidHistory = extractRaidHistory(colonyObj);
+  const recentEvents = extractChronicleEvents(colonyObj);
+  const dailyStats = extractDailyStats(colonyObj);
+  const fields = extractFields(colonyObj);
 
-  // Extract Citizens + Happiness
+  // Extract Citizens + Happiness Breakdown + 11 Skills + Vital Status
   const citizenManager = colonyObj.citizenManager as
     | Record<string, unknown>
     | undefined;
@@ -666,6 +955,7 @@ export async function parseMinecoloniesNbtBuffer(
   );
 
   const jobBreakdown: Record<string, number> = {};
+  const modifierSums = new Map<string, { sum: number; count: number }>();
   let happinessSum = 0;
   let happinessCount = 0;
   let guardCount = 0;
@@ -691,34 +981,96 @@ export async function parseMinecoloniesNbtBuffer(
       guardCount++;
     }
 
-    const happiness = computeCitizenHappiness(c);
+    const { score: happiness, modifiers } = parseCitizenHappiness(c);
     if (happiness != null && Number.isFinite(happiness)) {
       happinessSum += happiness;
       happinessCount++;
     }
+    for (const m of modifiers) {
+      if (!m.active) continue;
+      const acc = modifierSums.get(m.id) || { sum: 0, count: 0 };
+      acc.sum += m.factor;
+      acc.count += 1;
+      modifierSums.set(m.id, acc);
+    }
+
+    const diseaseObj = c.disease as Record<string, unknown> | undefined;
+    const diseaseName =
+      typeof diseaseObj?.disease === "string" && diseaseObj.disease
+        ? formatCleanLabel(diseaseObj.disease)
+        : null;
+
+    const lastFoods = asArray<string>(c.lastfoods).filter(
+      (f) => typeof f === "string" && !f.endsWith(":air") && f !== "air"
+    );
+    const foodDiversity = new Set(lastFoods).size;
+
+    const rawSat = Number(c.saturation);
+    const saturation =
+      c.saturation != null && Number.isFinite(rawSat)
+        ? Math.round(rawSat * 10) / 10
+        : null;
 
     return {
       id,
       name,
       job,
       happiness,
+      happinessModifiers: modifiers.length > 0 ? modifiers : undefined,
       homePos: extractCoords(c.homeBuilding ?? c.homePos),
-      workPos: extractCoords(c.workBuilding ?? c.workPos),
+      workPos: extractCoords(
+        (c.job as Record<string, unknown> | undefined)?.workPos ??
+          c.workBuilding ??
+          c.workPos
+      ),
+      skills: extractCitizenSkills(c),
+      saturation,
+      isChild: Boolean(c.child),
+      isAsleep: Boolean(c.asleep),
+      isPaused: Boolean(c.paused),
+      isMourning: Boolean(c.mourning),
+      diseaseName,
+      foodDiversity: lastFoods.length > 0 ? foodDiversity : undefined,
     };
   });
+
+  const happinessBreakdown: Record<string, number> = {};
+  for (const [modId, { sum, count }] of modifierSums.entries()) {
+    happinessBreakdown[modId] = Math.round((sum / count) * 100) / 100;
+  }
+
+  const colonyDay =
+    colonyObj.colonyday != null ? Number(colonyObj.colonyday) : null;
+  const difficulty =
+    colonyObj.difficulty != null ? Number(colonyObj.difficulty) : null;
+  const nightsSinceLastRaid =
+    colonyObj.nightsRaid != null ? Number(colonyObj.nightsRaid) : null;
 
   const citizensSummary: ColonySnapshotSummary = {
     colonyNameFromNbt: colonyName,
     colonyIdFromNbt: colonyId,
     styleFromNbt: style,
+    colonyDay: Number.isFinite(colonyDay) ? colonyDay : null,
+    difficulty: Number.isFinite(difficulty) ? difficulty : null,
+    nightsSinceLastRaid: Number.isFinite(nightsSinceLastRaid)
+      ? nightsSinceLastRaid
+      : null,
     citizenCount: citizens.length,
     averageHappiness:
       happinessCount > 0 ? happinessSum / happinessCount : null,
+    happinessBreakdown:
+      Object.keys(happinessBreakdown).length > 0 ? happinessBreakdown : undefined,
     guardCount,
     unemployedCount,
     jobBreakdown,
     citizens,
     workOrders,
+    buildingFootprints,
+    claimedChunks,
+    raidHistory,
+    recentEvents,
+    dailyStats,
+    fields,
   };
 
   return {
