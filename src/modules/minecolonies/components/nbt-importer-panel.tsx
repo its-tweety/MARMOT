@@ -63,8 +63,11 @@ export function NbtImporterPanel({
           (r: { status: string }) => r.status === "in_progress"
         ).length;
         const workOrdersCount = (data.parsed.workOrders || []).length;
+        const claimsCount = (data.parsed.citizensSummary?.claimedChunks || []).length;
+        const raidsCount = (data.parsed.citizensSummary?.raidHistory || []).length;
+        const fieldsCount = (data.parsed.citizensSummary?.fields || []).length;
         setSuccessMsg(
-          `Imported ${data.parsed.buildings.length} buildings, ${data.parsed.citizensSummary.citizenCount} citizens, ${workOrdersCount} active work orders, and ${unlockedRes} unlocked / ${inProgRes} in-progress University researches from ${activeFile.name}!`
+          `Imported ${data.parsed.buildings.length} buildings, ${data.parsed.citizensSummary.citizenCount} citizens, ${workOrdersCount} work orders, ${unlockedRes} unlocked / ${inProgRes} in-progress researches, ${claimsCount} claimed chunks, ${fieldsCount} farm fields, and ${raidsCount} raids from ${activeFile.name}!`
         );
         await onApplied();
       }
@@ -175,6 +178,21 @@ export function NbtImporterPanel({
                     Researched /{" "}
                     {preview.parsed.research.filter((r) => r.status === "in_progress").length}{" "}
                     In Progress
+                  </PixelBadge>
+                )}
+                {(preview.parsed.citizensSummary.claimedChunks?.length ?? 0) > 0 && (
+                  <PixelBadge tone="emerald">
+                    {preview.parsed.citizensSummary.claimedChunks?.length} Claimed Chunks
+                  </PixelBadge>
+                )}
+                {(preview.parsed.citizensSummary.fields?.length ?? 0) > 0 && (
+                  <PixelBadge tone="copper">
+                    {preview.parsed.citizensSummary.fields?.length} Fields
+                  </PixelBadge>
+                )}
+                {(preview.parsed.citizensSummary.raidHistory?.length ?? 0) > 0 && (
+                  <PixelBadge tone="redstone">
+                    {preview.parsed.citizensSummary.raidHistory?.length} Raids
                   </PixelBadge>
                 )}
               </div>

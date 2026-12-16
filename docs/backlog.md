@@ -4,22 +4,20 @@ Prioritized next features identified from real server usage (`Titti & Travis's C
 
 ---
 
-## Priority 1 — High-Impact Colony NBT & Map Upgrades
+## Completed Milestones
 
-1. **Citizen Skills & Happiness Diagnostics (`feat/colony-citizen-insights`)**
-   - Parse all 11 skills (`newSkills.levelMap`) and all 12 individual happiness modifiers (`newhappinesshandler`) + `saturation`, `disease`, `mourning`, `child` from `colony*.dat`.
-   - Show expandable citizen detail rows + colony-wide "Lowest Happiness Factors" alert card (e.g., `security: 0.4`).
-   - Feed citizen skills & happiness breakdown into `CONTEXT.md` / `get_colony_state` so MARMOT AI can recommend the best citizen for any job based on wiki primary/secondary traits.
+- [x] **Rich Colony NBT Extraction (`feat/nbt-rich-colony-data`)** — Real building footprints (`corner1`/`corner2`), claimed chunks (`colonyclaimdata`), 11 citizen skills (`newSkills.levelMap`), 12-factor happiness breakdown (`newhappinesshandler`) & vitals (`saturation`, `disease`, `mourning`, `child`, `asleep`, `paused`, `lastfoods`), colony age/difficulty/raids (`colonyday`, `difficulty`, `nightsRaid`, `raidhistory`), event chronicle (`event_desc_manager`), daily production stats (`stat_manager`), farm fields (`building_extensions`), and AI context integration (`CONTEXT.md` + `get_colony_state`).
+- [x] **Enriched 2D Colony Map (`feat/map-footprints-claims-raids`)** — Toggleable layers on top of `.mca` terrain blocks: exact building footprints & farm field plots, outer claimed chunk border, and past raid spawn markers.
+- [x] **Citizens Insights & Colony Chronicle Dashboard (`feat/colony-insights-and-chronicle-ui`)** — Expandable citizen rows with all 11 skill bars, vitals, and individual happiness modifiers; colony-wide lowest-happiness diagnostics; overview strip, farm fields, daily production charts, raid history, and searchable event chronicle.
 
-2. **Enriched 2D Colony Map (`feat/map-footprints-claims-raids`)**
-   - Parse building exact footprints (`corner1` / `corner2` + `isBuilt`), claimed chunks (`colonyclaimdata`), and past raid spawn coordinates (`raidhistory[].spawnInfo`).
-   - Add toggleable map layers: **Building Footprints**, **Claim Border**, and **Raid Spawn Markers** right on top of the `.mca` terrain blocks.
+---
 
-3. **Tavern Visitors, Colony Chronicle & Raid Dashboard (`feat/colony-activity-dashboard`)**
-   - Parse `colonyday`, `difficulty`, `nightsRaid`, `raidhistory`, `visitManager.visitors`, `graveManager.graves`, `event_desc_manager`, `stat_manager`, and `quest_manager`.
-   - Add an overview panel / tab showing Tavern visitors (skills + recruitment cost), raid history, recent chronicle events, and daily production mini-charts.
+## Priority 1 — Remaining Colony NBT Upgrades
 
-4. **Open Colony Requests / Clipboard (`feat/colony-clipboard-requests`)**
+1. **Tavern Visitors & Graves (`feat/colony-tavern-graves`)**
+   - Parse `visitManager.visitors` (Tavern recruits with skills + recruitment item cost) and `graveManager.graves` (unclaimed graves with coordinates & citizen names).
+
+2. **Open Colony Requests / Clipboard (`feat/colony-clipboard-requests`)**
    - Parse pending worker & Builder item requests from `requestManager` so players can inspect material bottlenecks outside Minecraft and ask MARMOT AI how to solve them.
 
 ---

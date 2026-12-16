@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
-import { PixelIcon } from "@/components/pixel-ui/pixel-icons";
 import type {
   ColonyBuilding,
   ColonyFullState,
@@ -22,8 +21,17 @@ import type {
 import { ColonyMap2D } from "@/modules/minecolonies/components/colony-map-2d";
 import { NbtImporterPanel } from "@/modules/minecolonies/components/nbt-importer-panel";
 import { TerrainUploaderPanel } from "@/modules/minecolonies/components/terrain-uploader-panel";
+import { CitizensInsightsPanel } from "@/modules/minecolonies/components/citizens-insights-panel";
+import { ColonyActivityPanel } from "@/modules/minecolonies/components/colony-activity-panel";
 
-type ColonyTab = "buildings" | "map" | "research" | "goals" | "citizens" | "settings";
+type ColonyTab =
+  | "buildings"
+  | "map"
+  | "research"
+  | "goals"
+  | "citizens"
+  | "activity"
+  | "settings";
 
 interface ColonyDetailClientProps {
   initialState: ColonyFullState;
@@ -53,13 +61,10 @@ export function ColonyDetailClient({
   const [newNotes, setNewNotes] = useState("");
   const [busy, setBusy] = useState(false);
 
-  // Search & Filter state for Buildings and Citizens
+  // Search & Filter state for Buildings
   const [buildingSearch, setBuildingSearch] = useState("");
   const [buildingGroupFilter, setBuildingGroupFilter] = useState("All");
   const [onlyActiveConstruction, setOnlyActiveConstruction] = useState(false);
-  const [citizenSearch, setCitizenSearch] = useState("");
-  const [citizenJobFilter, setCitizenJobFilter] = useState("All");
-  const [citizenSort, setCitizenSort] = useState<"name" | "job" | "happiness-desc" | "happiness-asc">("name");
 
   // Goals state
   const [goalTitle, setGoalTitle] = useState("");
@@ -156,35 +161,6 @@ export function ColonyDetailClient({
     onlyActiveConstruction,
     workOrderByCoord,
   ]);
-
-  const citizenJobsInSnapshot = useMemo(() => {
-    const list = state.latestSnapshot?.summary.citizens || [];
-    const jobs = new Set(list.map((c) => c.job || "Unemployed"));
-    return ["All", ...Array.from(jobs).sort()];
-  }, [state.latestSnapshot]);
-
-  const filteredCitizens = useMemo(() => {
-    const list = state.latestSnapshot?.summary.citizens || [];
-    const q = citizenSearch.trim().toLowerCase();
-    const filtered = list.filter((c) => {
-      if (citizenJobFilter !== "All" && c.job !== citizenJobFilter) return false;
-      if (!q) return true;
-      return (
-        c.name.toLowerCase().includes(q) ||
-        c.job.toLowerCase().includes(q)
-      );
-    });
-    return [...filtered].sort((a, b) => {
-      if (citizenSort === "job") return a.job.localeCompare(b.job) || a.name.localeCompare(b.name);
-      if (citizenSort === "happiness-desc") {
-        return (b.happiness ?? -1) - (a.happiness ?? -1) || a.name.localeCompare(b.name);
-      }
-      if (citizenSort === "happiness-asc") {
-        return (a.happiness ?? 99) - (b.happiness ?? 99) || a.name.localeCompare(b.name);
-      }
-      return a.name.localeCompare(b.name);
-    });
-  }, [state.latestSnapshot, citizenSearch, citizenJobFilter, citizenSort]);
 
   const extraImportedResearch = useMemo(() => {
     const knownIds = new Set(wikiResearch.map((r) => r.id));
@@ -392,6 +368,9 @@ export function ColonyDetailClient({
               {state.latestSnapshot
                 ? ` · ${state.latestSnapshot.summary.citizenCount} citizens (NBT)`
                 : ""}
+              {state.latestSnapshot?.summary.colonyDay != null
+                ? ` · Day ${state.latestSnapshot.summary.colonyDay}`
+                : ""}
             </p>
           </div>
 
@@ -421,6 +400,13 @@ export function ColonyDetailClient({
             {
               id: "citizens",
               label: `Citizens (${state.latestSnapshot?.summary.citizenCount ?? 0})`,
+            },
+            {
+              id: "activity",
+              label:
+                state.latestSnapshot?.summary.colonyDay != null
+                  ? `Chronicle & Stats (Day ${state.latestSnapshot.summary.colonyDay})`
+                  : "Chronicle & Stats",
             },
             { id: "settings", label: "Colony Settings" },
           ] as Array<{ id: ColonyTab; label: string }>
@@ -1013,152 +999,14 @@ export function ColonyDetailClient({
         </div>
       )}
 
-      {/* TAB: CITIZENS SNAPSHOT */}
+      {/* TAB: CITIZENS INSIGHTS */}
       {tab === "citizens" && (
-        <PixelPanel
-          title="Citizens Snapshot (Read-Only from NBT)"
-          subtitle="Automatically populated whenever you upload a MineColonies .dat save from Campfire Hosting."
-        >
-          <div className="p-5">
-            {!state.latestSnapshot ? (
-              <div className="pixel-slot p-6 text-center">
-                <PixelIcon name="users" size={32} className="mx-auto" />
-                <p className="mt-2 font-pixel text-sm text-[#f7d665]">
-                  No NBT Citizen Snapshot Yet
-                </p>
-                <p className="mt-1 text-xs text-[#98a3bc]">
-                  Upload your colony&apos;s <code className="font-mono-code">.dat</code>{" "}
-                  file in the <strong>2D Map & NBT Sync</strong> tab to automatically
-                  import citizen count, jobs, guards, and happiness without manual entry.
-                </p>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                <div className="grid gap-3 sm:grid-cols-4">
-                  <div className="pixel-slot p-3 text-center">
-                    <div className="font-pixel text-xl text-[#6bf0a0]">
-                      {state.latestSnapshot.summary.citizenCount}
-                    </div>
-                    <div className="text-xs text-[#98a3bc]">Total Citizens</div>
-                  </div>
-                  <div className="pixel-slot p-3 text-center">
-                    <div className="font-pixel text-xl text-[#f7d665]">
-                      {state.latestSnapshot.summary.averageHappiness != null
-                        ? `${state.latestSnapshot.summary.averageHappiness.toFixed(1)}/10`
-                        : "—"}
-                    </div>
-                    <div className="text-xs text-[#98a3bc]">Avg Happiness</div>
-                  </div>
-                  <div className="pixel-slot p-3 text-center">
-                    <div className="font-pixel text-xl text-[#9ec0ff]">
-                      {state.latestSnapshot.summary.guardCount}
-                    </div>
-                    <div className="text-xs text-[#98a3bc]">Guards</div>
-                  </div>
-                  <div className="pixel-slot p-3 text-center">
-                    <div className="font-pixel text-xl text-[#e3b080]">
-                      {state.latestSnapshot.summary.unemployedCount}
-                    </div>
-                    <div className="text-xs text-[#98a3bc]">Unemployed</div>
-                  </div>
-                </div>
+        <CitizensInsightsPanel snapshot={state.latestSnapshot} />
+      )}
 
-                {state.latestSnapshot.summary.citizens.length > 0 && (
-                  <div className="space-y-3">
-                    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                      <input
-                        type="search"
-                        value={citizenSearch}
-                        onChange={(e) => setCitizenSearch(e.target.value)}
-                        placeholder="Search citizens by name or job (e.g. Chef, Builder, Knight)..."
-                        className="pixel-input w-full px-3 py-2 text-xs sm:max-w-md"
-                      />
-                      <div className="flex flex-wrap items-center gap-2">
-                        <select
-                          value={citizenJobFilter}
-                          onChange={(e) => setCitizenJobFilter(e.target.value)}
-                          className="pixel-input px-2.5 py-2 text-xs"
-                          aria-label="Filter citizens by job"
-                        >
-                          {citizenJobsInSnapshot.map((job) => (
-                            <option key={job} value={job}>
-                              {job === "All" ? "All Jobs" : job}
-                            </option>
-                          ))}
-                        </select>
-                        <select
-                          value={citizenSort}
-                          onChange={(e) =>
-                            setCitizenSort(
-                              e.target.value as
-                                | "name"
-                                | "job"
-                                | "happiness-desc"
-                                | "happiness-asc"
-                            )
-                          }
-                          className="pixel-input px-2.5 py-2 text-xs"
-                          aria-label="Sort citizens"
-                        >
-                          <option value="name">Sort: Name</option>
-                          <option value="job">Sort: Job</option>
-                          <option value="happiness-desc">Sort: Happiness ↓</option>
-                          <option value="happiness-asc">Sort: Happiness ↑</option>
-                        </select>
-                        <PixelBadge tone="stone">
-                          {filteredCitizens.length} /{" "}
-                          {state.latestSnapshot.summary.citizens.length}
-                        </PixelBadge>
-                      </div>
-                    </div>
-
-                    <div className="overflow-x-auto">
-                      <table className="w-full border-collapse border-2 border-[#262d40] text-left text-xs">
-                        <thead>
-                          <tr className="bg-[#1c2230] font-pixel text-[#e6b83c]">
-                            <th className="border border-[#262d40] px-3 py-2">Name</th>
-                            <th className="border border-[#262d40] px-3 py-2">Job</th>
-                            <th className="border border-[#262d40] px-3 py-2">
-                              Happiness
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {filteredCitizens.length === 0 ? (
-                            <tr>
-                              <td
-                                colSpan={3}
-                                className="border border-[#262d40] px-3 py-4 text-center text-[#98a3bc]"
-                              >
-                                No citizens match your search filter.
-                              </td>
-                            </tr>
-                          ) : (
-                            filteredCitizens.map((cit) => (
-                              <tr key={cit.id} className="hover:bg-[#1a1f2c]">
-                                <td className="border border-[#262d40] px-3 py-1.5 text-[#eef2fa]">
-                                  {cit.name}
-                                </td>
-                                <td className="border border-[#262d40] px-3 py-1.5 text-[#70e6d8]">
-                                  {cit.job}
-                                </td>
-                                <td className="border border-[#262d40] px-3 py-1.5 font-mono-code">
-                                  {cit.happiness != null
-                                    ? `${cit.happiness.toFixed(1)} / 10`
-                                    : "—"}
-                                </td>
-                              </tr>
-                            ))
-                          )}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        </PixelPanel>
+      {/* TAB: CHRONICLE, RAIDS, FIELDS & STATS */}
+      {tab === "activity" && (
+        <ColonyActivityPanel snapshot={state.latestSnapshot} />
       )}
 
       {/* TAB: SETTINGS */}
