@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --mc-void: #0e1015;
+  --mc-deepslate: #161922;
+  --mc-stone: #212633;
+  --mc-stone-light: #2d3345;
+  --mc-stone-border: #3d465e;
+  --mc-oak: #8c5a32;
+  --mc-oak-light: #b87e4d;
+  --mc-oak-dark: #4f3119;
+  --mc-emerald: #2ec26b;
+  --mc-emerald-dark: #166b38;
+  --mc-copper: #33a396;
+  --mc-copper-dark: #1a5c55;
+  --mc-gold: #e6b83c;
+  --mc-gold-dark: #856314;
+  --mc-redstone: #d94c4c;
+  --mc-amethyst: #9f6be0;
+  --mc-lapis: #4d80e6;
+  --mc-ink: #eef2fa;
+  --mc-muted: #98a3bc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--mc-void);
+  color: var(--mc-ink);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* Subtle 24px deepslate block texture background */
+.mc-world-bg {
+  background-color: var(--mc-void);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    radial-gradient(circle at 12% 10%, rgba(46, 194, 107, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(51, 163, 150, 0.08), transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(184, 126, 77, 0.06), transparent 45%);
+  background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel), "Courier New", monospace;
+  letter-spacing: 0.02em;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Chiseled Minecraft-style 3D pixel bevel panel */
+.pixel-panel {
+  position: relative;
+  background-color: var(--mc-deepslate);
+  border: 2px solid #090b0f;
+  box-shadow:
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.1),
+    inset -2px -2px 0 0 rgba(0, 0, 0, 0.55),
+    0 4px 0 0 rgba(0, 0, 0, 0.45);
+}
+
+.pixel-panel-stone {
+  position: relative;
+  background-color: var(--mc-stone);
+  border: 2px solid #090b0f;
+  box-shadow:
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.12),
+    inset -2px -2px 0 0 rgba(0, 0, 0, 0.55),
+    0 3px 0 0 rgba(0, 0, 0, 0.45);
+}
+
+.pixel-panel-oak {
+  position: relative;
+  background-color: #2b1d13;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(184, 126, 77, 0.05) 0px,
+    rgba(184, 126, 77, 0.05) 6px,
+    rgba(0, 0, 0, 0.08) 6px,
+    rgba(0, 0, 0, 0.08) 12px
+  );
+  border: 2px solid #090b0f;
+  box-shadow:
+    inset 2px 2px 0 0 rgba(214, 155, 100, 0.25),
+    inset -2px -2px 0 0 rgba(0, 0, 0, 0.6),
+    0 4px 0 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Recessed inventory slot style */
+.pixel-slot {
+  background-color: #10131b;
+  border: 2px solid #090b0f;
+  box-shadow:
+    inset 2px 2px 0 0 rgba(0, 0, 0, 0.72),
+    inset -2px -2px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Crisp Minecraft button with press depression */
+.pixel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid #090b0f;
+  font-family: var(--font-pixel), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: transform 60ms steps(2), filter 100ms ease;
+  box-shadow:
+    inset 2px 2px 0 0 rgba(255, 255, 255, 0.28),
+    inset -2px -2px 0 0 rgba(0, 0, 0, 0.45),
+    0 3px 0 0 #090b0f;
+  cursor: pointer;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 0 rgba(0, 0, 0, 0.35),
+    inset -2px -2px 0 0 rgba(255, 255, 255, 0.12),
+    0 1px 0 0 #090b0f;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pixel-input {
+  background-color: #0e1118;
+  border: 2px solid #090b0f;
+  box-shadow:
+    inset 2px 2px 0 0 rgba(0, 0, 0, 0.75),
+    inset -2px -2px 0 0 rgba(255, 255, 255, 0.07);
+  color: var(--mc-ink);
+  outline: none;
+}
+
+.pixel-input:focus {
+  border-color: var(--mc-emerald);
+  box-shadow:
+    inset 2px 2px 0 0 rgba(0, 0, 0, 0.75),
+    0 0 0 2px rgba(46, 194, 107, 0.25);
+}
+
+/* Crisp pixel corner rivets decoration */
+.pixel-rivets::before,
+.pixel-rivets::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.pixel-rivets::before {
+  top: 6px;
+  left: 6px;
+  box-shadow: calc(100% - 18px) 0 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0d12;
+  border-left: 2px solid #1e2330;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343c52;
+  border: 2px solid #0b0d12;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #495473;
+}
+
+/* Markdown prose overrides for readable wiki pages & chat */
+.marmot-prose {
+  color: #dce3f2;
+  line-height: 1.72;
+}
+
+.marmot-prose h1,
+.marmot-prose h2,
+.marmot-prose h3 {
+  font-family: var(--font-pixel), monospace;
+  color: #f4f7ff;
+  letter-spacing: 0.02em;
+}
+
+.marmot-prose a {
+  color: #5ce0a0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.marmot-prose code {
+  background: #0d1017;
+  border: 1px solid #2c3448;
+  padding: 0.12rem 0.35rem;
+  color: #f5ce62;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875em;
+}
+
+.marmot-prose pre {
+  background: #0b0e14;
+  border: 2px solid #262e42;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.marmot-prose table {
+  border-collapse: collapse;
+  width: 100%;
+  border: 2px solid #2a3145;
+}
+
+.marmot-prose th {
+  background: #1c2230;
+  border: 1px solid #2e364c;
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  font-family: var(--font-pixel), monospace;
+  font-size: 0.8rem;
+  color: #e6b83c;
+}
+
+.marmot-prose td {
+  border: 1px solid #262d40;
+  padding: 0.5rem 0.75rem;
+}
+
+.marmot-prose blockquote {
+  border-left: 4px solid var(--mc-copper);
+  background: rgba(51, 163, 150, 0.08);
+  padding: 0.65rem 1rem;
+  margin: 1rem 0;
+  color: #c8d6eb;
+}
