@@ -1,0 +1,33 @@
+import React from "react";
+import { notFound } from "next/navigation";
+import { getDataStore } from "@/core/storage";
+import {
+  getWikiBuildings,
+  getWikiResearch,
+  getWikiStyles,
+} from "@/modules/minecolonies/knowledge";
+import { ColonyDetailClient } from "./colony-detail-client";
+
+export const dynamic = "force-dynamic";
+
+export default async function ColonyDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const store = getDataStore();
+  const state = await store.getColonyFullState(id);
+  if (!state) {
+    notFound();
+  }
+
+  return (
+    <ColonyDetailClient
+      initialState={state}
+      wikiBuildings={getWikiBuildings()}
+      wikiResearch={getWikiResearch()}
+      wikiStyles={getWikiStyles()}
+    />
+  );
+}
