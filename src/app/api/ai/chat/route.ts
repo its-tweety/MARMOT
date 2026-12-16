@@ -10,7 +10,11 @@ import { getCurrentUser } from "@/core/auth/session";
 import { getDataStore } from "@/core/storage";
 import { buildLiveContext } from "@/core/ai/context-builder";
 import { createMarmotAgentTools } from "@/core/ai/agent-tools";
-import { getDefaultAiModel } from "@/core/ai/model-config";
+import {
+  AI_STYLE_PRESETS,
+  getDefaultAiModel,
+  type AiResponseStyle,
+} from "@/core/ai/model-config";
 
 export const maxDuration = 60;
 
@@ -53,6 +57,7 @@ export async function POST(request: Request) {
       sessionId?: string | null;
       colonyId?: string | null;
       modelId?: string | null;
+      responseStyle?: AiResponseStyle;
     };
 
     const uiMessages = Array.isArray(body.messages) ? body.messages : [];
@@ -76,9 +81,14 @@ export async function POST(request: Request) {
       }
     }
 
+    const styleKey: AiResponseStyle =
+      body.responseStyle === "detailed" ? "detailed" : "concise";
+    const preset = AI_STYLE_PRESETS[styleKey];
+
     const systemPrompt = [
-      "You are MARMOT (Minecraft Assistant Referred-as Modular Online Tool), an expert, friendly Minecraft & MineColonies advisor for a 2-player personal server.",
+      "You are MARMOT (Minecraft Assistant Referred-as Modular Online Tool), an expert Minecraft & MineColonies advisor for a 2-player personal server.",
       "LANGUAGE RULE: Always reply in the SAME language the user writes in (e.g., respond in natural Italian if the user writes in Italian), while keeping official English Minecraft, MineColonies, building, worker, research, and mod names clear (e.g., Cookery / Chef's Kitchen, Warehouse, Structurize, Domum Ornamentum).",
+      preset.styleInstruction,
       "EFFICIENCY & TOOL RULE: You are strictly read-only. CONTEXT.md below ALREADY contains your active colony's buildings, levels, research, goals, citizen stats, installed mods, and the exact slugs of all wiki pages. Do NOT repeatedly search the wiki for slugs you already see in CONTEXT.md — call `read_wiki_page` directly if you need full details of 1-2 specific pages, or answer directly from CONTEXT.md when sufficient. Never make more than 2-3 tool calls before writing a clear, complete final answer.",
       "ADVICE RULE: When asked what to do next or how to solve a bottleneck, consider Builder level caps, University prerequisites, Restaurant/Cookery food loops, Warehouse/Courier logistics, Hospital/Graveyard safety, and installed synergy mods.",
       "Below is the live MARMOT CONTEXT.md manifest for this server workspace:",
@@ -96,6 +106,15 @@ export async function POST(request: Request) {
 
     const result = streamText({
       model: google(modelId),
+      temperature: preset.temperature,
+      maxOutputTokens: preset.maxOutputTokens,
+      providerOptions: {
+        google: {
+          thinkingConfig: {
+            thinkingLevel: preset.thinkingLevel,
+          },
+        },
+      },
       system: systemPrompt,
       messages: modelMessages,
       tools,

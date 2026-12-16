@@ -9,7 +9,10 @@ import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
 import { MarmotMascot } from "@/components/pixel-ui/marmot-mascot";
 import { MarkdownRenderer } from "@/components/pixel-ui/markdown-renderer";
-import { AVAILABLE_AI_MODELS } from "@/core/ai/model-config";
+import {
+  AVAILABLE_AI_MODELS,
+  type AiResponseStyle,
+} from "@/core/ai/model-config";
 import type { ChatMessageRecord, ChatSession, Colony } from "@/core/types";
 
 const STARTER_PROMPTS = [
@@ -48,6 +51,7 @@ export function AssistantClient({
   );
   const [colonyId, setColonyId] = useState<string>(initialColonyId);
   const [selectedModel, setSelectedModel] = useState<string>(modelName);
+  const [responseStyle, setResponseStyle] = useState<AiResponseStyle>("concise");
   const [input, setInput] = useState<string>(initialPrompt);
   const [clientError, setClientError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -55,6 +59,7 @@ export function AssistantClient({
   const sessionIdRef = useRef<string | null>(activeSessionId);
   const colonyIdRef = useRef<string>(colonyId);
   const modelRef = useRef<string>(selectedModel);
+  const styleRef = useRef<AiResponseStyle>(responseStyle);
   useEffect(() => {
     sessionIdRef.current = activeSessionId;
   }, [activeSessionId]);
@@ -64,6 +69,9 @@ export function AssistantClient({
   useEffect(() => {
     modelRef.current = selectedModel;
   }, [selectedModel]);
+  useEffect(() => {
+    styleRef.current = responseStyle;
+  }, [responseStyle]);
 
   const transport = useMemo(
     () =>
@@ -73,6 +81,7 @@ export function AssistantClient({
           sessionId: sessionIdRef.current,
           colonyId: colonyIdRef.current || null,
           modelId: modelRef.current,
+          responseStyle: styleRef.current,
         }),
       }),
     []
@@ -196,6 +205,15 @@ export function AssistantClient({
                 {m.label}
               </option>
             ))}
+          </select>
+          <select
+            value={responseStyle}
+            onChange={(e) => setResponseStyle(e.target.value as AiResponseStyle)}
+            className="pixel-input px-3 py-1.5 text-xs"
+            aria-label="Response style"
+          >
+            <option value="concise">Style: Concise (temp 0.2 · low think)</option>
+            <option value="detailed">Style: Detailed (temp 0.35 · med think)</option>
           </select>
           <select
             value={colonyId}
