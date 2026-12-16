@@ -9,6 +9,7 @@ import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
 import { MarmotMascot } from "@/components/pixel-ui/marmot-mascot";
 import { MarkdownRenderer } from "@/components/pixel-ui/markdown-renderer";
+import { AVAILABLE_AI_MODELS } from "@/core/ai/model-config";
 import type { ChatMessageRecord, ChatSession, Colony } from "@/core/types";
 
 const STARTER_PROMPTS = [
@@ -46,17 +47,22 @@ export function AssistantClient({
     initialSessions[0]?.id ?? null
   );
   const [colonyId, setColonyId] = useState<string>(initialColonyId);
+  const [selectedModel, setSelectedModel] = useState<string>(modelName);
   const [input, setInput] = useState<string>(initialPrompt);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const sessionIdRef = useRef<string | null>(activeSessionId);
   const colonyIdRef = useRef<string>(colonyId);
+  const modelRef = useRef<string>(selectedModel);
   useEffect(() => {
     sessionIdRef.current = activeSessionId;
   }, [activeSessionId]);
   useEffect(() => {
     colonyIdRef.current = colonyId;
   }, [colonyId]);
+  useEffect(() => {
+    modelRef.current = selectedModel;
+  }, [selectedModel]);
 
   const transport = useMemo(
     () =>
@@ -65,6 +71,7 @@ export function AssistantClient({
         body: () => ({
           sessionId: sessionIdRef.current,
           colonyId: colonyIdRef.current || null,
+          modelId: modelRef.current,
         }),
       }),
     []
@@ -155,7 +162,7 @@ export function AssistantClient({
                 MARMOT AI Advisor
               </h1>
               <PixelBadge tone={aiConfigured ? "emerald" : "redstone"}>
-                {aiConfigured ? modelName : "API Key Not Set"}
+                {aiConfigured ? selectedModel : "API Key Not Set"}
               </PixelBadge>
               <PixelBadge tone="stone">Read-Only Tools</PixelBadge>
             </div>
@@ -167,6 +174,21 @@ export function AssistantClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={selectedModel}
+            onChange={(e) => setSelectedModel(e.target.value)}
+            className="pixel-input px-3 py-1.5 text-xs"
+            aria-label="AI model"
+          >
+            {!AVAILABLE_AI_MODELS.some((m) => m.id === selectedModel) && (
+              <option value={selectedModel}>{selectedModel} (Env)</option>
+            )}
+            {AVAILABLE_AI_MODELS.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.label}
+              </option>
+            ))}
+          </select>
           <select
             value={colonyId}
             onChange={(e) => setColonyId(e.target.value)}

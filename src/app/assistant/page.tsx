@@ -1,6 +1,7 @@
 import React from "react";
 import { getCurrentUser } from "@/core/auth/session";
 import { getDataStore } from "@/core/storage";
+import { getDefaultAiModel } from "@/core/ai/model-config";
 import { AssistantClient } from "./assistant-client";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +27,7 @@ export default async function AssistantPage({
       initialColonyId={params.colonyId || colonies[0]?.id || ""}
       initialPrompt={params.q || ""}
       aiConfigured={Boolean(process.env.GOOGLE_GENERATIVE_AI_API_KEY)}
-      modelName={process.env.MARMOT_AI_MODEL || "gemini-2.5-flash"}
+      modelName={getDefaultAiModel()}
     />
   );
 }

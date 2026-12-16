@@ -2,6 +2,7 @@ import React from "react";
 import { getCurrentUser, getAllowedEmails } from "@/core/auth/session";
 import { isSupabaseServerConfigured } from "@/core/auth/supabase-server";
 import { getDataStore } from "@/core/storage";
+import { getDefaultAiModel } from "@/core/ai/model-config";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
 import { SettingsForm } from "./settings-form";
@@ -50,7 +51,7 @@ export default async function SettingsPage() {
             <div className="flex items-center justify-between">
               <span className="font-pixel text-xs text-[#dce3f2]">AI Engine</span>
               <PixelBadge tone={aiReady ? "emerald" : "redstone"}>
-                {aiReady ? process.env.MARMOT_AI_MODEL || "gemini-2.5-flash" : "API Key Missing"}
+                {aiReady ? getDefaultAiModel() : "API Key Missing"}
               </PixelBadge>
             </div>
             <p className="mt-2 text-xs text-[#98a3bc]">
