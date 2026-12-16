@@ -18,6 +18,8 @@ import type {
   WikiResearchNode,
   WikiStyle,
 } from "@/modules/minecolonies/knowledge";
+import { ColonyMap2D } from "@/modules/minecolonies/components/colony-map-2d";
+import { NbtImporterPanel } from "@/modules/minecolonies/components/nbt-importer-panel";
 
 type ColonyTab = "buildings" | "map" | "research" | "goals" | "citizens" | "settings";
 
@@ -537,17 +539,17 @@ export function ColonyDetailClient({
         </div>
       )}
 
-      {/* TAB: MAP & NBT (Wired fully in feat/minecolonies-nbt-map) */}
+      {/* TAB: MAP & NBT */}
       {tab === "map" && (
-        <PixelPanel
-          title="2D Colony Map & NBT Importer"
-          subtitle="Interactive coordinate map & MineColonies .dat importer loading in next branch."
-          className="p-6"
-        >
-          <p className="text-sm text-[#b7c2d9]">
-            Buildings with X/Z coordinates appear on the 2D coordinate map here.
-          </p>
-        </PixelPanel>
+        <div className="space-y-5">
+          <NbtImporterPanel colonyId={state.colony.id} onApplied={refreshState} />
+          <ColonyMap2D
+            colonyId={state.colony.id}
+            buildings={state.buildings}
+            wikiBuildings={wikiBuildings}
+            onRefresh={refreshState}
+          />
+        </div>
       )}
 
       {/* TAB: RESEARCH */}
