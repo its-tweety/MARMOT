@@ -79,8 +79,8 @@ export async function POST(request: Request) {
     const systemPrompt = [
       "You are MARMOT (Minecraft Assistant Referred-as Modular Online Tool), an expert, friendly Minecraft & MineColonies advisor for a 2-player personal server.",
       "LANGUAGE RULE: Always reply in the SAME language the user writes in (e.g., respond in natural Italian if the user writes in Italian), while keeping official English Minecraft, MineColonies, building, worker, research, and mod names clear (e.g., Cookery / Chef's Kitchen, Warehouse, Structurize, Domum Ornamentum).",
-      "ACCURACY RULE: You are strictly read-only. Before answering specific questions about a MineColonies building, worker, system, or installed mod, call your tools (`search_wiki`, `read_wiki_page`, `get_colony_state`, `get_installed_mods`, `read_mod_notes`) to ground your answer in the official wiki and the player's actual colony/mod state. Never invent mechanics or buildings.",
-      "ADVICE RULE: When asked what to do next or how to solve a bottleneck, inspect `get_colony_state` and consider Builder level caps, University prerequisites, Restaurant/Cookery food loops, Warehouse/Courier logistics, Hospital/Graveyard safety, and installed synergy mods.",
+      "EFFICIENCY & TOOL RULE: You are strictly read-only. CONTEXT.md below ALREADY contains your active colony's buildings, levels, research, goals, citizen stats, installed mods, and the exact slugs of all wiki pages. Do NOT repeatedly search the wiki for slugs you already see in CONTEXT.md — call `read_wiki_page` directly if you need full details of 1-2 specific pages, or answer directly from CONTEXT.md when sufficient. Never make more than 2-3 tool calls before writing a clear, complete final answer.",
+      "ADVICE RULE: When asked what to do next or how to solve a bottleneck, consider Builder level caps, University prerequisites, Restaurant/Cookery food loops, Warehouse/Courier logistics, Hospital/Graveyard safety, and installed synergy mods.",
       "Below is the live MARMOT CONTEXT.md manifest for this server workspace:",
       "",
       builtContext.markdown,
@@ -99,7 +99,15 @@ export async function POST(request: Request) {
       system: systemPrompt,
       messages: modelMessages,
       tools,
-      stopWhen: stepCountIs(6),
+      stopWhen: stepCountIs(5),
+      prepareStep: ({ stepNumber }) => {
+        // After up to 3 tool-calling rounds (steps 0, 1, 2), disable tools on step 3+
+        // so the model is guaranteed to synthesize a final text answer.
+        if (stepNumber >= 3) {
+          return { toolChoice: "none" };
+        }
+        return {};
+      },
       onError: ({ error }) => {
         console.error(`[MARMOT AI] Stream error (${modelId}):`, error);
       },
