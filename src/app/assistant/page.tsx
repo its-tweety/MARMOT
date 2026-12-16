@@ -1,0 +1,32 @@
+import React from "react";
+import { getCurrentUser } from "@/core/auth/session";
+import { getDataStore } from "@/core/storage";
+import { AssistantClient } from "./assistant-client";
+
+export const dynamic = "force-dynamic";
+
+export default async function AssistantPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ colonyId?: string; q?: string }>;
+}) {
+  const params = await searchParams;
+  const user = await getCurrentUser();
+  const store = getDataStore();
+  const workspace = await store.getOrCreateWorkspace(user);
+  const [colonies, sessions] = await Promise.all([
+    store.listColonies(workspace.id),
+    store.listChatSessions(workspace.id),
+  ]);
+
+  return (
+    <AssistantClient
+      colonies={colonies}
+      initialSessions={sessions}
+      initialColonyId={params.colonyId || colonies[0]?.id || ""}
+      initialPrompt={params.q || ""}
+      aiConfigured={Boolean(process.env.GOOGLE_GENERATIVE_AI_API_KEY)}
+      modelName={process.env.MARMOT_AI_MODEL || "gemini-2.5-flash"}
+    />
+  );
+}
