@@ -51,6 +51,13 @@ export function ColonyDetailClient({
   const [newNotes, setNewNotes] = useState("");
   const [busy, setBusy] = useState(false);
 
+  // Search & Filter state for Buildings and Citizens
+  const [buildingSearch, setBuildingSearch] = useState("");
+  const [buildingGroupFilter, setBuildingGroupFilter] = useState("All");
+  const [citizenSearch, setCitizenSearch] = useState("");
+  const [citizenJobFilter, setCitizenJobFilter] = useState("All");
+  const [citizenSort, setCitizenSort] = useState<"name" | "job" | "happiness-desc" | "happiness-asc">("name");
+
   // Goals state
   const [goalTitle, setGoalTitle] = useState("");
   const [goalPriority, setGoalPriority] = useState<"low" | "medium" | "high">("medium");
@@ -84,6 +91,75 @@ export function ColonyDetailClient({
 
   const unlockedCount = state.research.filter((r) => r.status === "unlocked").length;
   const openGoalsCount = state.goals.filter((g) => !g.completed).length;
+
+  const buildingGroupsInColony = useMemo(() => {
+    const groups = new Set<string>();
+    for (const b of state.buildings) {
+      groups.add(buildingMetaMap.get(b.buildingType)?.group || "Other");
+    }
+    return ["All", ...Array.from(groups).sort()];
+  }, [state.buildings, buildingMetaMap]);
+
+  const filteredBuildings = useMemo(() => {
+    const q = buildingSearch.trim().toLowerCase();
+    return state.buildings.filter((b) => {
+      const meta = buildingMetaMap.get(b.buildingType);
+      const group = meta?.group || "Other";
+      if (buildingGroupFilter !== "All" && group !== buildingGroupFilter) {
+        return false;
+      }
+      if (!q) return true;
+      const label = (b.displayName || meta?.name || b.buildingType).toLowerCase();
+      const aliases = (meta?.aliases || []).join(" ").toLowerCase();
+      const coords =
+        b.x != null && b.z != null ? `${b.x} ${b.y ?? ""} ${b.z}` : "";
+      return (
+        label.includes(q) ||
+        b.buildingType.toLowerCase().includes(q) ||
+        aliases.includes(q) ||
+        group.toLowerCase().includes(q) ||
+        b.notes.toLowerCase().includes(q) ||
+        `lv ${b.level}`.includes(q) ||
+        coords.includes(q)
+      );
+    });
+  }, [state.buildings, buildingMetaMap, buildingSearch, buildingGroupFilter]);
+
+  const citizenJobsInSnapshot = useMemo(() => {
+    const list = state.latestSnapshot?.summary.citizens || [];
+    const jobs = new Set(list.map((c) => c.job || "Unemployed"));
+    return ["All", ...Array.from(jobs).sort()];
+  }, [state.latestSnapshot]);
+
+  const filteredCitizens = useMemo(() => {
+    const list = state.latestSnapshot?.summary.citizens || [];
+    const q = citizenSearch.trim().toLowerCase();
+    const filtered = list.filter((c) => {
+      if (citizenJobFilter !== "All" && c.job !== citizenJobFilter) return false;
+      if (!q) return true;
+      return (
+        c.name.toLowerCase().includes(q) ||
+        c.job.toLowerCase().includes(q)
+      );
+    });
+    return [...filtered].sort((a, b) => {
+      if (citizenSort === "job") return a.job.localeCompare(b.job) || a.name.localeCompare(b.name);
+      if (citizenSort === "happiness-desc") {
+        return (b.happiness ?? -1) - (a.happiness ?? -1) || a.name.localeCompare(b.name);
+      }
+      if (citizenSort === "happiness-asc") {
+        return (a.happiness ?? 99) - (b.happiness ?? 99) || a.name.localeCompare(b.name);
+      }
+      return a.name.localeCompare(b.name);
+    });
+  }, [state.latestSnapshot, citizenSearch, citizenJobFilter, citizenSort]);
+
+  const extraImportedResearch = useMemo(() => {
+    const knownIds = new Set(wikiResearch.map((r) => r.id));
+    return state.research
+      .filter((r) => !knownIds.has(r.researchId))
+      .sort((a, b) => a.researchId.localeCompare(b.researchId));
+  }, [state.research, wikiResearch]);
 
   async function refreshState() {
     const res = await fetch(`/api/colonies/${state.colony.id}`);
@@ -432,6 +508,38 @@ export function ColonyDetailClient({
             </form>
           </PixelPanel>
 
+          {/* Buildings Search & Filter Bar */}
+          {state.buildings.length > 0 && (
+            <PixelPanel className="p-3.5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <input
+                  type="search"
+                  value={buildingSearch}
+                  onChange={(e) => setBuildingSearch(e.target.value)}
+                  placeholder="Search buildings by name, alias (e.g. Chef's Kitchen, Stash, Postbox), level, coords, or notes..."
+                  className="pixel-input w-full px-3 py-2 text-xs sm:max-w-md"
+                />
+                <div className="flex flex-wrap items-center gap-2">
+                  <select
+                    value={buildingGroupFilter}
+                    onChange={(e) => setBuildingGroupFilter(e.target.value)}
+                    className="pixel-input px-2.5 py-2 text-xs"
+                    aria-label="Filter buildings by group"
+                  >
+                    {buildingGroupsInColony.map((g) => (
+                      <option key={g} value={g}>
+                        {g === "All" ? "All Groups" : g}
+                      </option>
+                    ))}
+                  </select>
+                  <PixelBadge tone="stone">
+                    {filteredBuildings.length} / {state.buildings.length}
+                  </PixelBadge>
+                </div>
+              </div>
+            </PixelPanel>
+          )}
+
           {/* Buildings List */}
           {state.buildings.length === 0 ? (
             <PixelPanel className="p-8 text-center">
@@ -444,9 +552,25 @@ export function ColonyDetailClient({
                 Campfire Hosting world save.
               </p>
             </PixelPanel>
+          ) : filteredBuildings.length === 0 ? (
+            <PixelPanel className="p-6 text-center">
+              <p className="font-pixel text-xs text-[#f7d665]">
+                No buildings match &ldquo;{buildingSearch}&rdquo;
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setBuildingSearch("");
+                  setBuildingGroupFilter("All");
+                }}
+                className="mt-2 font-pixel text-[11px] text-[#5ce0a0] hover:underline"
+              >
+                Reset Search & Filter
+              </button>
+            </PixelPanel>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {state.buildings.map((b) => {
+              {filteredBuildings.map((b) => {
                 const meta = buildingMetaMap.get(b.buildingType);
                 const label = b.displayName || meta?.name || b.buildingType;
                 return (
@@ -623,6 +747,24 @@ export function ColonyDetailClient({
               );
             }
           )}
+          {extraImportedResearch.length > 0 && (
+            <PixelPanel
+              title="Additional Researches Synced from NBT"
+              subtitle="Minor, tier-upgrade, or modpack-specific researches detected in your colony save file."
+              className="lg:col-span-2"
+            >
+              <div className="flex flex-wrap gap-2 p-4">
+                {extraImportedResearch.map((r) => (
+                  <PixelBadge
+                    key={r.id}
+                    tone={r.status === "unlocked" ? "emerald" : "gold"}
+                  >
+                    {r.researchId} ({r.status === "unlocked" ? "Unlocked" : "Researching"})
+                  </PixelBadge>
+                ))}
+              </div>
+            </PixelPanel>
+          )}
         </div>
       )}
 
@@ -767,33 +909,95 @@ export function ColonyDetailClient({
                 </div>
 
                 {state.latestSnapshot.summary.citizens.length > 0 && (
-                  <div className="overflow-x-auto">
-                    <table className="w-full border-collapse border-2 border-[#262d40] text-left text-xs">
-                      <thead>
-                        <tr className="bg-[#1c2230] font-pixel text-[#e6b83c]">
-                          <th className="border border-[#262d40] px-3 py-2">Name</th>
-                          <th className="border border-[#262d40] px-3 py-2">Job</th>
-                          <th className="border border-[#262d40] px-3 py-2">
-                            Happiness
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {state.latestSnapshot.summary.citizens.map((cit) => (
-                          <tr key={cit.id} className="hover:bg-[#1a1f2c]">
-                            <td className="border border-[#262d40] px-3 py-1.5 text-[#eef2fa]">
-                              {cit.name}
-                            </td>
-                            <td className="border border-[#262d40] px-3 py-1.5 text-[#70e6d8]">
-                              {cit.job}
-                            </td>
-                            <td className="border border-[#262d40] px-3 py-1.5 font-mono-code">
-                              {cit.happiness != null ? cit.happiness.toFixed(1) : "—"}
-                            </td>
+                  <div className="space-y-3">
+                    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+                      <input
+                        type="search"
+                        value={citizenSearch}
+                        onChange={(e) => setCitizenSearch(e.target.value)}
+                        placeholder="Search citizens by name or job (e.g. Chef, Builder, Knight)..."
+                        className="pixel-input w-full px-3 py-2 text-xs sm:max-w-md"
+                      />
+                      <div className="flex flex-wrap items-center gap-2">
+                        <select
+                          value={citizenJobFilter}
+                          onChange={(e) => setCitizenJobFilter(e.target.value)}
+                          className="pixel-input px-2.5 py-2 text-xs"
+                          aria-label="Filter citizens by job"
+                        >
+                          {citizenJobsInSnapshot.map((job) => (
+                            <option key={job} value={job}>
+                              {job === "All" ? "All Jobs" : job}
+                            </option>
+                          ))}
+                        </select>
+                        <select
+                          value={citizenSort}
+                          onChange={(e) =>
+                            setCitizenSort(
+                              e.target.value as
+                                | "name"
+                                | "job"
+                                | "happiness-desc"
+                                | "happiness-asc"
+                            )
+                          }
+                          className="pixel-input px-2.5 py-2 text-xs"
+                          aria-label="Sort citizens"
+                        >
+                          <option value="name">Sort: Name</option>
+                          <option value="job">Sort: Job</option>
+                          <option value="happiness-desc">Sort: Happiness ↓</option>
+                          <option value="happiness-asc">Sort: Happiness ↑</option>
+                        </select>
+                        <PixelBadge tone="stone">
+                          {filteredCitizens.length} /{" "}
+                          {state.latestSnapshot.summary.citizens.length}
+                        </PixelBadge>
+                      </div>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                      <table className="w-full border-collapse border-2 border-[#262d40] text-left text-xs">
+                        <thead>
+                          <tr className="bg-[#1c2230] font-pixel text-[#e6b83c]">
+                            <th className="border border-[#262d40] px-3 py-2">Name</th>
+                            <th className="border border-[#262d40] px-3 py-2">Job</th>
+                            <th className="border border-[#262d40] px-3 py-2">
+                              Happiness
+                            </th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          {filteredCitizens.length === 0 ? (
+                            <tr>
+                              <td
+                                colSpan={3}
+                                className="border border-[#262d40] px-3 py-4 text-center text-[#98a3bc]"
+                              >
+                                No citizens match your search filter.
+                              </td>
+                            </tr>
+                          ) : (
+                            filteredCitizens.map((cit) => (
+                              <tr key={cit.id} className="hover:bg-[#1a1f2c]">
+                                <td className="border border-[#262d40] px-3 py-1.5 text-[#eef2fa]">
+                                  {cit.name}
+                                </td>
+                                <td className="border border-[#262d40] px-3 py-1.5 text-[#70e6d8]">
+                                  {cit.job}
+                                </td>
+                                <td className="border border-[#262d40] px-3 py-1.5 font-mono-code">
+                                  {cit.happiness != null
+                                    ? `${cit.happiness.toFixed(1)} / 10`
+                                    : "—"}
+                                </td>
+                              </tr>
+                            ))
+                          )}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 )}
               </div>
