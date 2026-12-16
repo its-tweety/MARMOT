@@ -1,0 +1,147 @@
+export type Modloader = "neoforge" | "forge" | "fabric" | "quilt";
+
+export interface Workspace {
+  id: string;
+  slug: string;
+  name: string;
+  mcVersion: string;
+  modloader: Modloader;
+  hostingNotes: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WorkspaceUser {
+  id: string;
+  email: string;
+  displayName: string;
+  role: "owner" | "member";
+  isLocalDev?: boolean;
+}
+
+export interface Colony {
+  id: string;
+  workspaceId: string;
+  ownerEmail: string;
+  ownerName: string;
+  name: string;
+  styleId: string;
+  customStyleName?: string | null;
+  dimension: string;
+  summaryNotes: string;
+  lastNbtImportAt?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ColonyBuilding {
+  id: string;
+  colonyId: string;
+  buildingType: string;
+  displayName?: string | null;
+  level: number;
+  styleOverride?: string | null;
+  x?: number | null;
+  y?: number | null;
+  z?: number | null;
+  notes: string;
+  source: "manual" | "nbt";
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ColonyResearch {
+  id: string;
+  colonyId: string;
+  researchId: string;
+  branch: string;
+  status: "in_progress" | "unlocked";
+  updatedAt: string;
+}
+
+export interface ColonyGoal {
+  id: string;
+  colonyId: string;
+  title: string;
+  description: string;
+  priority: "low" | "medium" | "high";
+  completed: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CitizenSnapshotItem {
+  id: number;
+  name: string;
+  job: string;
+  happiness?: number;
+  homePos?: { x: number; y: number; z: number } | null;
+  workPos?: { x: number; y: number; z: number } | null;
+  skills?: Record<string, number>;
+}
+
+export interface ColonySnapshotSummary {
+  colonyNameFromNbt?: string;
+  colonyIdFromNbt?: number;
+  styleFromNbt?: string;
+  citizenCount: number;
+  averageHappiness?: number | null;
+  guardCount: number;
+  unemployedCount: number;
+  jobBreakdown: Record<string, number>;
+  citizens: CitizenSnapshotItem[];
+}
+
+export interface ColonySnapshot {
+  id: string;
+  colonyId: string;
+  sourceFilename: string;
+  importedAt: string;
+  summary: ColonySnapshotSummary;
+}
+
+export interface ColonyFullState {
+  colony: Colony;
+  buildings: ColonyBuilding[];
+  research: ColonyResearch[];
+  goals: ColonyGoal[];
+  latestSnapshot: ColonySnapshot | null;
+}
+
+export interface ServerMod {
+  id: string;
+  workspaceId: string;
+  slug: string;
+  name: string;
+  version: string;
+  sourcePlatform: "modrinth" | "curseforge" | "jar" | "manual";
+  externalUrl: string;
+  wikiUrl: string;
+  iconUrl: string;
+  description: string;
+  categories: string[];
+  integratesMinecolonies: boolean;
+  integrationSummary: string;
+  customMarkdownNotes: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ChatSession {
+  id: string;
+  workspaceId: string;
+  colonyId?: string | null;
+  title: string;
+  createdByEmail: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ChatMessageRecord {
+  id: string;
+  sessionId: string;
+  role: "user" | "assistant" | "system";
+  content: string;
+  toolCalls?: Array<{ toolName: string; args?: unknown; summary?: string }>;
+  createdAt: string;
+}
