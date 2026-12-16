@@ -100,12 +100,24 @@ export interface ColonySnapshot {
   summary: ColonySnapshotSummary;
 }
 
+export interface ColonyTerrainMapData {
+  minX: number;
+  minZ: number;
+  width: number;
+  height: number;
+  imageDataUrl: string;
+  sourceFiles: string[];
+  chunksParsed: number;
+  renderedAt: string;
+}
+
 export interface ColonyFullState {
   colony: Colony;
   buildings: ColonyBuilding[];
   research: ColonyResearch[];
   goals: ColonyGoal[];
   latestSnapshot: ColonySnapshot | null;
+  terrainMap?: ColonyTerrainMapData | null;
 }
 
 export interface ServerMod {
