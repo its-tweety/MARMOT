@@ -5,7 +5,11 @@ import Link from "next/link";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
-import type { ColonyBuilding, ColonyTerrainMapData } from "@/core/types";
+import type {
+  ColonyBuilding,
+  ColonyTerrainMapData,
+  ColonyWorkOrder,
+} from "@/core/types";
 import type { WikiBuilding } from "@/modules/minecolonies/knowledge";
 
 const GROUP_COLORS: Record<string, { fill: string; stroke: string; label: string }> = {
@@ -28,6 +32,7 @@ interface ColonyMap2DProps {
   buildings: ColonyBuilding[];
   wikiBuildings: WikiBuilding[];
   terrainMap?: ColonyTerrainMapData | null;
+  workOrders?: ColonyWorkOrder[];
   onRefresh: () => Promise<void>;
 }
 
@@ -36,6 +41,7 @@ export function ColonyMap2D({
   buildings,
   wikiBuildings,
   terrainMap,
+  workOrders = [],
   onRefresh,
 }: ColonyMap2DProps) {
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -52,6 +58,28 @@ export function ColonyMap2D({
     () => buildings.filter((b) => b.x == null || b.z == null),
     [buildings]
   );
+
+  const workOrderByCoord = useMemo(() => {
+    const map = new Map<string, ColonyWorkOrder>();
+    for (const wo of workOrders) {
+      if (wo.x != null && wo.z != null) {
+        map.set(`${wo.x},${wo.z}`, wo);
+      }
+    }
+    return map;
+  }, [workOrders]);
+
+  const standaloneWorkOrders = useMemo(() => {
+    const buildingCoords = new Set(
+      placed.map((b) => `${b.x},${b.z}`)
+    );
+    return workOrders.filter(
+      (wo) =>
+        wo.x != null &&
+        wo.z != null &&
+        !buildingCoords.has(`${wo.x},${wo.z}`)
+    );
+  }, [workOrders, placed]);
 
   const bounds = useMemo(() => {
     if (placed.length === 0) {
@@ -389,6 +417,7 @@ export function ColonyMap2D({
                   ? GROUP_COLORS["Postbox / Stash"]
                   : GROUP_COLORS[meta?.group || "Other"] || GROUP_COLORS.Other;
                 const isSelected = b.id === selectedId;
+                const activeWo = workOrderByCoord.get(`${b.x},${b.z}`);
                 const x = (b.x as number) + 0.5;
                 const z = (b.z as number) + 0.5;
                 const baseSize = isLogisticsNode ? markerSize * 0.8 : markerSize;
@@ -397,7 +426,17 @@ export function ColonyMap2D({
                   b.displayName || meta?.name || b.buildingType;
                 const markerLabel = isLogisticsNode
                   ? labelBase.slice(0, 14)
-                  : `${labelBase.slice(0, 14)} L${b.level}`;
+                  : activeWo
+                    ? `${labelBase.slice(0, 12)} ${
+                        activeWo.action === "upgrade"
+                          ? `L${b.level}→${activeWo.targetLevel}`
+                          : activeWo.action === "repair"
+                            ? "REP"
+                            : activeWo.action === "remove"
+                              ? "DEL"
+                              : `→L${activeWo.targetLevel}`
+                      }`
+                    : `${labelBase.slice(0, 14)} L${b.level}`;
 
                 return (
                   <g
@@ -409,6 +448,20 @@ export function ColonyMap2D({
                     }}
                     style={{ cursor: "pointer" }}
                   >
+                    {activeWo && (
+                      <rect
+                        x={x - s * 0.85}
+                        y={z - s * 0.85}
+                        width={s * 1.7}
+                        height={s * 1.7}
+                        fill="none"
+                        stroke={
+                          activeWo.claimedByBuilder ? "#f7d665" : "#fb923c"
+                        }
+                        strokeWidth={viewSpan * 0.0055}
+                        strokeDasharray={`${viewSpan * 0.012} ${viewSpan * 0.008}`}
+                      />
+                    )}
                     {isLogisticsNode ? (
                       <polygon
                         points={`${x},${z - s * 0.65} ${x + s * 0.65},${z} ${x},${z + s * 0.65} ${x - s * 0.65},${z}`}
@@ -440,6 +493,41 @@ export function ColonyMap2D({
                       fontWeight="bold"
                     >
                       {markerLabel}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Standalone Work Orders (Decorations / New Sites without a Building marker yet) */}
+              {standaloneWorkOrders.map((wo) => {
+                const x = (wo.x as number) + 0.5;
+                const z = (wo.z as number) + 0.5;
+                const s = markerSize * 0.9;
+                return (
+                  <g key={`wo-${wo.id}`}>
+                    <rect
+                      x={x - s / 2}
+                      y={z - s / 2}
+                      width={s}
+                      height={s}
+                      fill="rgba(247, 214, 101, 0.25)"
+                      stroke="#f7d665"
+                      strokeWidth={viewSpan * 0.005}
+                      strokeDasharray={`${viewSpan * 0.01} ${viewSpan * 0.006}`}
+                    />
+                    <text
+                      x={x}
+                      y={z - s * 0.78}
+                      textAnchor="middle"
+                      fill="#f7d665"
+                      stroke="#090b0f"
+                      strokeWidth={Math.max(0.35, viewSpan * 0.0055)}
+                      paintOrder="stroke"
+                      fontSize={Math.max(1.5, viewSpan * 0.02)}
+                      fontFamily="monospace"
+                      fontWeight="bold"
+                    >
+                      {wo.displayName.slice(0, 14)} ({wo.action.toUpperCase()})
                     </text>
                   </g>
                 );
@@ -486,6 +574,29 @@ export function ColonyMap2D({
                   X: {selectedBuilding.x ?? "—"} · Y: {selectedBuilding.y ?? "—"} ·
                   Z: {selectedBuilding.z ?? "—"}
                 </p>
+                {selectedBuilding.x != null &&
+                  selectedBuilding.z != null &&
+                  workOrderByCoord.get(
+                    `${selectedBuilding.x},${selectedBuilding.z}`
+                  ) && (() => {
+                    const wo = workOrderByCoord.get(
+                      `${selectedBuilding.x},${selectedBuilding.z}`
+                    )!;
+                    return (
+                      <div className="border-2 border-[#e6b83c] bg-[#2e2612] px-2.5 py-1.5 text-xs text-[#fae087]">
+                        <strong>
+                          {wo.action === "upgrade"
+                            ? `Upgrading Lv ${wo.currentLevel} → ${wo.targetLevel}`
+                            : wo.action === "build"
+                              ? `Building Lv ${wo.targetLevel}`
+                              : wo.action === "repair"
+                                ? "Repairing"
+                                : "Removing"}
+                        </strong>{" "}
+                        · {wo.claimedByBuilder ? "Builder assigned" : "Queued"}
+                      </div>
+                    );
+                  })()}
                 {selectedBuilding.notes && (
                   <p className="text-xs text-[#b7c2d9]">
                     {selectedBuilding.notes}

@@ -12,6 +12,7 @@ import type {
   ColonyFullState,
   ColonyGoal,
   ColonyResearch,
+  ColonyWorkOrder,
 } from "@/core/types";
 import type {
   WikiBuilding,
@@ -55,6 +56,7 @@ export function ColonyDetailClient({
   // Search & Filter state for Buildings and Citizens
   const [buildingSearch, setBuildingSearch] = useState("");
   const [buildingGroupFilter, setBuildingGroupFilter] = useState("All");
+  const [onlyActiveConstruction, setOnlyActiveConstruction] = useState(false);
   const [citizenSearch, setCitizenSearch] = useState("");
   const [citizenJobFilter, setCitizenJobFilter] = useState("All");
   const [citizenSort, setCitizenSort] = useState<"name" | "job" | "happiness-desc" | "happiness-asc">("name");
@@ -93,6 +95,21 @@ export function ColonyDetailClient({
   const unlockedCount = state.research.filter((r) => r.status === "unlocked").length;
   const openGoalsCount = state.goals.filter((g) => !g.completed).length;
 
+  const activeWorkOrders = useMemo<ColonyWorkOrder[]>(
+    () => state.latestSnapshot?.summary.workOrders || [],
+    [state.latestSnapshot]
+  );
+
+  const workOrderByCoord = useMemo(() => {
+    const map = new Map<string, ColonyWorkOrder>();
+    for (const wo of activeWorkOrders) {
+      if (wo.x != null && wo.z != null) {
+        map.set(`${wo.x},${wo.z}`, wo);
+      }
+    }
+    return map;
+  }, [activeWorkOrders]);
+
   const buildingGroupsInColony = useMemo(() => {
     const groups = new Set<string>();
     for (const b of state.buildings) {
@@ -107,6 +124,13 @@ export function ColonyDetailClient({
       const meta = buildingMetaMap.get(b.buildingType);
       const group = meta?.group || "Other";
       if (buildingGroupFilter !== "All" && group !== buildingGroupFilter) {
+        return false;
+      }
+      const wo =
+        b.x != null && b.z != null
+          ? workOrderByCoord.get(`${b.x},${b.z}`)
+          : undefined;
+      if (onlyActiveConstruction && !wo) {
         return false;
       }
       if (!q) return true;
@@ -124,7 +148,14 @@ export function ColonyDetailClient({
         coords.includes(q)
       );
     });
-  }, [state.buildings, buildingMetaMap, buildingSearch, buildingGroupFilter]);
+  }, [
+    state.buildings,
+    buildingMetaMap,
+    buildingSearch,
+    buildingGroupFilter,
+    onlyActiveConstruction,
+    workOrderByCoord,
+  ]);
 
   const citizenJobsInSnapshot = useMemo(() => {
     const list = state.latestSnapshot?.summary.citizens || [];
@@ -355,6 +386,9 @@ export function ColonyDetailClient({
               Mayor: <strong>{state.colony.ownerName}</strong> ·{" "}
               {state.buildings.length} buildings · {unlockedCount} researches unlocked ·{" "}
               {openGoalsCount} open goals
+              {activeWorkOrders.length > 0
+                ? ` · ${activeWorkOrders.length} active work orders`
+                : ""}
               {state.latestSnapshot
                 ? ` · ${state.latestSnapshot.summary.citizenCount} citizens (NBT)`
                 : ""}
@@ -509,6 +543,71 @@ export function ColonyDetailClient({
             </form>
           </PixelPanel>
 
+          {/* Active Work Orders Queue (from NBT) */}
+          {activeWorkOrders.length > 0 && (
+            <PixelPanel
+              variant="oak"
+              title={`Active Work Orders (${activeWorkOrders.length})`}
+              subtitle="Live constructions, upgrades, repairs, and removals synced from your colony .dat file."
+            >
+              <div className="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-3">
+                {activeWorkOrders.map((wo) => {
+                  const meta = wo.buildingType
+                    ? buildingMetaMap.get(wo.buildingType)
+                    : undefined;
+                  const title = meta?.name || wo.displayName;
+                  const actionTone =
+                    wo.action === "build"
+                      ? "emerald"
+                      : wo.action === "upgrade"
+                        ? "gold"
+                        : wo.action === "repair"
+                          ? "copper"
+                          : "redstone";
+                  const actionText =
+                    wo.action === "build"
+                      ? `Building Lv ${wo.targetLevel}`
+                      : wo.action === "upgrade"
+                        ? `Upgrading Lv ${wo.currentLevel} → ${wo.targetLevel}`
+                        : wo.action === "repair"
+                          ? `Repairing Lv ${wo.targetLevel || wo.currentLevel}`
+                          : "Removing";
+
+                  return (
+                    <div key={wo.id} className="pixel-slot p-3">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="font-pixel text-xs text-[#f7d665]">
+                          {title}
+                        </span>
+                        <PixelBadge
+                          tone={wo.claimedByBuilder ? "emerald" : "stone"}
+                        >
+                          {wo.claimedByBuilder ? "In Progress" : "Queued"}
+                        </PixelBadge>
+                      </div>
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        <PixelBadge tone={actionTone}>{actionText}</PixelBadge>
+                        {wo.orderKind !== "building" && (
+                          <PixelBadge tone="oak">{wo.orderKind}</PixelBadge>
+                        )}
+                        {wo.priority > 0 && (
+                          <PixelBadge tone="stone">Prio {wo.priority}</PixelBadge>
+                        )}
+                      </div>
+                      <p className="mt-1.5 font-mono-code text-[10px] text-[#98a3bc]">
+                        {wo.x != null && wo.z != null
+                          ? `Coords: X ${wo.x} / Y ${wo.y ?? "?"} / Z ${wo.z}`
+                          : "Coords: —"}
+                        {wo.cleared ? " · Cleared" : ""}
+                        {wo.requested ? " · Resources Requested" : ""}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </PixelPanel>
+          )}
+
           {/* Buildings Search & Filter Bar */}
           {state.buildings.length > 0 && (
             <PixelPanel className="p-3.5">
@@ -521,6 +620,21 @@ export function ColonyDetailClient({
                   className="pixel-input w-full px-3 py-2 text-xs sm:max-w-md"
                 />
                 <div className="flex flex-wrap items-center gap-2">
+                  {activeWorkOrders.length > 0 && (
+                    <label className="flex cursor-pointer items-center gap-1.5 border-2 border-[#2a3145] bg-[#141824] px-2.5 py-1.5 text-xs text-[#f7d665]">
+                      <input
+                        type="checkbox"
+                        checked={onlyActiveConstruction}
+                        onChange={(e) =>
+                          setOnlyActiveConstruction(e.target.checked)
+                        }
+                        className="accent-[#e6b83c]"
+                      />
+                      <span className="font-pixel text-[10px]">
+                        Work Orders ({activeWorkOrders.length})
+                      </span>
+                    </label>
+                  )}
                   <select
                     value={buildingGroupFilter}
                     onChange={(e) => setBuildingGroupFilter(e.target.value)}
@@ -574,10 +688,16 @@ export function ColonyDetailClient({
               {filteredBuildings.map((b) => {
                 const meta = buildingMetaMap.get(b.buildingType);
                 const label = b.displayName || meta?.name || b.buildingType;
+                const activeWo =
+                  b.x != null && b.z != null
+                    ? workOrderByCoord.get(`${b.x},${b.z}`)
+                    : undefined;
                 return (
                   <PixelPanel
                     key={b.id}
-                    className="flex flex-col justify-between p-4"
+                    className={`flex flex-col justify-between p-4 ${
+                      activeWo ? "border-[#e6b83c]" : ""
+                    }`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-2">
@@ -601,6 +721,26 @@ export function ColonyDetailClient({
                             >
                               {b.source}
                             </PixelBadge>
+                            {activeWo && (
+                              <PixelBadge
+                                tone={
+                                  activeWo.action === "remove"
+                                    ? "redstone"
+                                    : activeWo.action === "repair"
+                                      ? "copper"
+                                      : "gold"
+                                }
+                              >
+                                {activeWo.action === "build"
+                                  ? `Building Lv ${activeWo.targetLevel}`
+                                  : activeWo.action === "upgrade"
+                                    ? `Upgrading → Lv ${activeWo.targetLevel}`
+                                    : activeWo.action === "repair"
+                                      ? "Repairing"
+                                      : "Removing"}
+                                {activeWo.claimedByBuilder ? " · Active" : " · Queued"}
+                              </PixelBadge>
+                            )}
                           </div>
                         </div>
 
@@ -681,6 +821,7 @@ export function ColonyDetailClient({
             buildings={state.buildings}
             wikiBuildings={wikiBuildings}
             terrainMap={state.terrainMap}
+            workOrders={activeWorkOrders}
             onRefresh={refreshState}
           />
         </div>
