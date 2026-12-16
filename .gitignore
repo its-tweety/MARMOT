@@ -8,6 +8,7 @@ node_modules/
 out/
 build/
 *.tsbuildinfo
+next-env.d.ts
 
 # local dev data & env
 .env
