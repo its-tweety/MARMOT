@@ -1,0 +1,43 @@
+name: Sync MineColonies Wiki
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly sync every Monday at 04:00 UTC
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - name: Run Wiki Ingestion Pipeline
+        run: npm run wiki:sync
+      - name: Verify Wiki Integrity Tests
+        run: npm test
+      - name: Check for Knowledge Base Changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain knowledge/minecolonies)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit Updated Wiki Knowledge
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "marmot-wiki-bot"
+          git config user.email "marmot-bot@users.noreply.github.com"
+          git checkout -b chore/wiki-sync-$(date +%Y%m%d)
+          git add knowledge/minecolonies
+          git commit -m "chore(wiki): sync latest ldtteam/MinecoloniesWiki content"
+          git push origin HEAD
