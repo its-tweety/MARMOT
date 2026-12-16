@@ -5,7 +5,7 @@ import Link from "next/link";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
-import type { ColonyBuilding } from "@/core/types";
+import type { ColonyBuilding, ColonyTerrainMapData } from "@/core/types";
 import type { WikiBuilding } from "@/modules/minecolonies/knowledge";
 
 const GROUP_COLORS: Record<string, { fill: string; stroke: string; label: string }> = {
@@ -27,6 +27,7 @@ interface ColonyMap2DProps {
   colonyId: string;
   buildings: ColonyBuilding[];
   wikiBuildings: WikiBuilding[];
+  terrainMap?: ColonyTerrainMapData | null;
   onRefresh: () => Promise<void>;
 }
 
@@ -34,6 +35,7 @@ export function ColonyMap2D({
   colonyId,
   buildings,
   wikiBuildings,
+  terrainMap,
   onRefresh,
 }: ColonyMap2DProps) {
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -53,6 +55,13 @@ export function ColonyMap2D({
 
   const bounds = useMemo(() => {
     if (placed.length === 0) {
+      if (terrainMap) {
+        return {
+          cx: Math.round(terrainMap.minX + terrainMap.width / 2),
+          cz: Math.round(terrainMap.minZ + terrainMap.height / 2),
+          span: Math.max(terrainMap.width, terrainMap.height),
+        };
+      }
       return { cx: 0, cz: 0, span: 160 };
     }
     const xs = placed.map((b) => b.x as number);
@@ -65,10 +74,16 @@ export function ColonyMap2D({
     const cz = Math.round((minZ + maxZ) / 2);
     const span = Math.max(96, Math.max(maxX - minX, maxZ - minZ) + 64);
     return { cx, cz, span };
-  }, [placed]);
+  }, [placed, terrainMap]);
 
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ dx: 0, dz: 0 });
+  const [showTerrain, setShowTerrain] = useState(true);
+  const [showGrid, setShowGrid] = useState(true);
+  const [terrainOpacity, setTerrainOpacity] = useState(0.9);
+  const [hoverCoords, setHoverCoords] = useState<{ x: number; z: number } | null>(
+    null
+  );
   const [selectedId, setSelectedId] = useState<string | null>(
     placed[0]?.id ?? null
   );
@@ -90,9 +105,9 @@ export function ColonyMap2D({
     ? metaMap.get(selectedBuilding.buildingType)
     : null;
 
-  // Compute 16-block Minecraft chunk grid lines
+  // Compute chunk grid lines (plus 1-block grid when zoomed closely!)
   const gridLines = useMemo(() => {
-    const step = viewSpan > 320 ? 32 : 16;
+    const step = viewSpan <= 44 ? 1 : viewSpan > 320 ? 32 : 16;
     const startX = Math.floor(viewMinX / step) * step;
     const endX = Math.ceil((viewMinX + viewSpan) / step) * step;
     const startZ = Math.floor(viewMinZ / step) * step;
@@ -111,8 +126,8 @@ export function ColonyMap2D({
     const rx = (clientX - rect.left) / rect.width;
     const rz = (clientY - rect.top) / rect.height;
     return {
-      x: Math.round(viewMinX + rx * viewSpan),
-      z: Math.round(viewMinZ + rz * viewSpan),
+      x: Math.floor(viewMinX + rx * viewSpan),
+      z: Math.floor(viewMinZ + rz * viewSpan),
     };
   }
 
@@ -157,6 +172,9 @@ export function ColonyMap2D({
   }
 
   function handlePointerMove(e: React.PointerEvent<SVGSVGElement>) {
+    const world = clientToWorld(e.clientX, e.clientY);
+    setHoverCoords(world);
+
     if (!dragging || !svgRef.current) return;
     const rect = svgRef.current.getBoundingClientRect();
     const scale = viewSpan / rect.width;
@@ -166,25 +184,41 @@ export function ColonyMap2D({
     });
   }
 
-  const markerSize = Math.max(4, viewSpan * 0.032);
+  const markerSize = Math.max(2.2, Math.min(viewSpan * 0.032, 9));
 
   return (
     <PixelPanel
       title="2D Interactive Colony Map (X / Z)"
-      subtitle="Chunk-aligned map plotted from NBT coordinates or manual placement. Drag to pan, zoom to inspect."
+      subtitle="Chunk & block-aligned map with optional real Minecraft terrain blocks (.mca) underneath your colony buildings."
       headerRight={
         <div className="flex flex-wrap items-center gap-1.5">
+          {terrainMap && (
+            <PixelButton
+              size="sm"
+              variant={showTerrain ? "emerald" : "stone"}
+              onClick={() => setShowTerrain((v) => !v)}
+            >
+              {showTerrain ? "Blocks: ON" : "Blocks: OFF"}
+            </PixelButton>
+          )}
+          <PixelButton
+            size="sm"
+            variant={showGrid ? "stone" : "oak"}
+            onClick={() => setShowGrid((v) => !v)}
+          >
+            {showGrid ? "Grid: ON" : "Grid: OFF"}
+          </PixelButton>
           <PixelButton
             size="sm"
             variant="stone"
-            onClick={() => setZoom((z) => Math.min(5, +(z * 1.35).toFixed(2)))}
+            onClick={() => setZoom((z) => Math.min(14, +(z * 1.4).toFixed(2)))}
           >
             Zoom +
           </PixelButton>
           <PixelButton
             size="sm"
             variant="stone"
-            onClick={() => setZoom((z) => Math.max(0.35, +(z / 1.35).toFixed(2)))}
+            onClick={() => setZoom((z) => Math.max(0.35, +(z / 1.4).toFixed(2)))}
           >
             Zoom -
           </PixelButton>
@@ -204,6 +238,27 @@ export function ColonyMap2D({
       <div className="grid gap-4 p-4 lg:grid-cols-3">
         {/* Map Canvas */}
         <div className="lg:col-span-2">
+          {terrainMap && showTerrain && (
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#98a3bc]">
+              <span>
+                Terrain Blocks active ({terrainMap.width}×{terrainMap.height} blocks,
+                1px = 1 block — zoom in to inspect individual blocks)
+              </span>
+              <label className="flex items-center gap-2">
+                <span className="font-pixel text-[10px]">Opacity</span>
+                <input
+                  type="range"
+                  min={0.3}
+                  max={1}
+                  step={0.05}
+                  value={terrainOpacity}
+                  onChange={(e) => setTerrainOpacity(Number(e.target.value))}
+                  className="w-24 accent-[#2ec26b]"
+                />
+              </label>
+            </div>
+          )}
+
           {placingId && (
             <div className="mb-2 flex items-center justify-between border-2 border-[#e6b83c] bg-[#332912] px-3 py-2 text-xs text-[#fae087]">
               <span>
@@ -228,13 +283,20 @@ export function ColonyMap2D({
           <div className="pixel-slot relative overflow-hidden bg-[#0c1118]">
             {/* Compass Badge */}
             <div className="pointer-events-none absolute top-2 left-2 z-10 border border-[#2d364c] bg-[#0e1118]/90 px-2 py-1 font-pixel text-[10px] text-[#f7d665]">
-              N (-Z) ↑ · Grid: {gridLines.step} blocks
+              N (-Z) ↑ · Grid: {gridLines.step} block{gridLines.step === 1 ? "" : "s"}
             </div>
+
+            {/* Live World Coordinates Badge */}
+            {hoverCoords && (
+              <div className="pointer-events-none absolute top-2 right-2 z-10 border border-[#2d364c] bg-[#0e1118]/90 px-2 py-1 font-mono-code text-[11px] text-[#70e6d8]">
+                X: {hoverCoords.x} · Z: {hoverCoords.z}
+              </div>
+            )}
 
             <svg
               ref={svgRef}
               viewBox={`${viewMinX} ${viewMinZ} ${viewSpan} ${viewSpan}`}
-              className={`aspect-square max-h-[460px] w-full select-none ${
+              className={`aspect-square max-h-[500px] w-full select-none ${
                 placingId
                   ? "cursor-crosshair"
                   : dragging
@@ -245,31 +307,78 @@ export function ColonyMap2D({
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={() => setDragging(null)}
-              onPointerLeave={() => setDragging(null)}
+              onPointerLeave={() => {
+                setDragging(null);
+                setHoverCoords(null);
+              }}
             >
-              {/* Chunk Grid */}
-              {gridLines.xs.map((x) => (
-                <line
-                  key={`gx-${x}`}
-                  x1={x}
-                  y1={viewMinZ}
-                  x2={x}
-                  y2={viewMinZ + viewSpan}
-                  stroke={x === 0 ? "#3c4a6b" : "#1c2436"}
-                  strokeWidth={viewSpan * 0.002}
+              {/* Rendered Real Minecraft Terrain Blocks (1px = 1 block) */}
+              {terrainMap && showTerrain && (
+                <image
+                  href={terrainMap.imageDataUrl}
+                  x={terrainMap.minX}
+                  y={terrainMap.minZ}
+                  width={terrainMap.width}
+                  height={terrainMap.height}
+                  preserveAspectRatio="none"
+                  opacity={terrainOpacity}
+                  style={{ imageRendering: "pixelated" }}
                 />
-              ))}
-              {gridLines.zs.map((z) => (
-                <line
-                  key={`gz-${z}`}
-                  x1={viewMinX}
-                  y1={z}
-                  x2={viewMinX + viewSpan}
-                  y2={z}
-                  stroke={z === 0 ? "#3c4a6b" : "#1c2436"}
-                  strokeWidth={viewSpan * 0.002}
-                />
-              ))}
+              )}
+
+              {/* Chunk / Block Grid */}
+              {showGrid && (
+                <g>
+                  {gridLines.xs.map((x) => {
+                    const isChunkEdge = x % 16 === 0;
+                    return (
+                      <line
+                        key={`gx-${x}`}
+                        x1={x}
+                        y1={viewMinZ}
+                        x2={x}
+                        y2={viewMinZ + viewSpan}
+                        stroke={
+                          x === 0
+                            ? "rgba(230,184,60,0.45)"
+                            : isChunkEdge
+                              ? terrainMap && showTerrain
+                                ? "rgba(255,255,255,0.2)"
+                                : "#222c42"
+                              : "rgba(255,255,255,0.1)"
+                        }
+                        strokeWidth={
+                          isChunkEdge ? viewSpan * 0.0022 : viewSpan * 0.001
+                        }
+                      />
+                    );
+                  })}
+                  {gridLines.zs.map((z) => {
+                    const isChunkEdge = z % 16 === 0;
+                    return (
+                      <line
+                        key={`gz-${z}`}
+                        x1={viewMinX}
+                        y1={z}
+                        x2={viewMinX + viewSpan}
+                        y2={z}
+                        stroke={
+                          z === 0
+                            ? "rgba(230,184,60,0.45)"
+                            : isChunkEdge
+                              ? terrainMap && showTerrain
+                                ? "rgba(255,255,255,0.2)"
+                                : "#222c42"
+                              : "rgba(255,255,255,0.1)"
+                        }
+                        strokeWidth={
+                          isChunkEdge ? viewSpan * 0.0022 : viewSpan * 0.001
+                        }
+                      />
+                    );
+                  })}
+                </g>
+              )}
 
               {/* Building Markers */}
               {placed.map((b) => {
@@ -280,8 +389,8 @@ export function ColonyMap2D({
                   ? GROUP_COLORS["Postbox / Stash"]
                   : GROUP_COLORS[meta?.group || "Other"] || GROUP_COLORS.Other;
                 const isSelected = b.id === selectedId;
-                const x = b.x as number;
-                const z = b.z as number;
+                const x = (b.x as number) + 0.5;
+                const z = (b.z as number) + 0.5;
                 const baseSize = isLogisticsNode ? markerSize * 0.8 : markerSize;
                 const s = isSelected ? baseSize * 1.25 : baseSize;
                 const labelBase =
@@ -322,8 +431,11 @@ export function ColonyMap2D({
                       x={x}
                       y={z - s * 0.78}
                       textAnchor="middle"
-                      fill="#eef2fa"
-                      fontSize={Math.max(2.6, viewSpan * 0.022)}
+                      fill="#ffffff"
+                      stroke="#090b0f"
+                      strokeWidth={Math.max(0.35, viewSpan * 0.0055)}
+                      paintOrder="stroke"
+                      fontSize={Math.max(1.6, viewSpan * 0.022)}
                       fontFamily="monospace"
                       fontWeight="bold"
                     >
