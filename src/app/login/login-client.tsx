@@ -22,43 +22,24 @@ export function LoginClient({
 }) {
   const sbConfig = { url: supabaseUrl, publicKey: supabasePublicKey };
   const configured = isSupabaseConfigured(sbConfig);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [status, setStatus] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  async function handleOAuth(provider: "google" | "github") {
+  async function handleGoogleLogin() {
     setLoading(true);
     setStatus(null);
     try {
       const supabase = createSupabaseBrowserClient(sbConfig);
       const { error } = await supabase.auth.signInWithOAuth({
-        provider,
+        provider: "google",
         options: {
           redirectTo: `${window.location.origin}/auth/callback`,
+          queryParams: {
+            prompt: "select_account",
+          },
         },
       });
       if (error) setStatus(error.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleEmailLogin(e: React.FormEvent) {
-    e.preventDefault();
-    setLoading(true);
-    setStatus(null);
-    try {
-      const supabase = createSupabaseBrowserClient(sbConfig);
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-      if (error) {
-        setStatus(error.message);
-      } else {
-        window.location.href = "/";
-      }
     } finally {
       setLoading(false);
     }
@@ -71,14 +52,26 @@ export function LoginClient({
           <MarmotMascot size={72} />
           <h1 className="mt-4 font-pixel text-xl text-[#f7d665]">MARMOT GATE</h1>
           <p className="mt-1 text-xs text-[#98a3bc]">
-            Whitelisted Player Sign-In for your shared Minecraft Server Workspace
+            Whitelisted Google Sign-In for your shared Minecraft Server Workspace
           </p>
         </div>
 
         {reason === "not_whitelisted" && (
-          <div className="mt-4 border-2 border-[#d94c4c] bg-[#3b1515] p-3 text-xs text-[#ffb0b0]">
-            Your account is authenticated, but your email is not in{" "}
-            <code className="font-mono-code">MARMOT_ALLOWED_EMAILS</code>.
+          <div className="mt-4 space-y-2.5 border-2 border-[#d94c4c] bg-[#3b1515] p-3 text-xs text-[#ffb0b0]">
+            <p>
+              Your Google account is authenticated, but your email is not in{" "}
+              <code className="font-mono-code">MARMOT_ALLOWED_EMAILS</code>.
+            </p>
+            <form action="/auth/logout" method="POST">
+              <PixelButton
+                type="submit"
+                variant="stone"
+                size="sm"
+                className="w-full"
+              >
+                Sign Out &amp; Switch Account
+              </PixelButton>
+            </form>
           </div>
         )}
 
@@ -94,72 +87,27 @@ export function LoginClient({
             </Link>
           </div>
         ) : (
-          <div className="mt-6 space-y-5">
-            <div className="grid grid-cols-2 gap-3">
-              <PixelButton
-                type="button"
-                variant="stone"
-                disabled={loading}
-                onClick={() => handleOAuth("google")}
-              >
-                Google
-              </PixelButton>
-              <PixelButton
-                type="button"
-                variant="stone"
-                disabled={loading}
-                onClick={() => handleOAuth("github")}
-              >
-                GitHub
-              </PixelButton>
-            </div>
+          <div className="mt-6 space-y-4">
+            <PixelButton
+              type="button"
+              variant="emerald"
+              className="w-full"
+              disabled={loading}
+              onClick={() => void handleGoogleLogin()}
+            >
+              {loading ? "Redirecting to Google..." : "Sign in with Google"}
+            </PixelButton>
 
-            <div className="flex items-center gap-3 text-[11px] text-[#7f8ba6]">
-              <div className="h-[2px] flex-1 bg-[#242a3a]" />
-              <span className="font-pixel">OR EMAIL</span>
-              <div className="h-[2px] flex-1 bg-[#242a3a]" />
-            </div>
+            {status && (
+              <div className="border-2 border-[#d94c4c] bg-[#3b1515] p-2.5 text-xs text-[#ffb0b0]">
+                {status}
+              </div>
+            )}
 
-            <form onSubmit={handleEmailLogin} className="space-y-3">
-              <div>
-                <label className="mb-1 block font-pixel text-[11px] text-[#b7c2d9]">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="pixel-input w-full px-3 py-2 text-sm"
-                  placeholder="player@example.com"
-                />
-              </div>
-              <div>
-                <label className="mb-1 block font-pixel text-[11px] text-[#b7c2d9]">
-                  Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="pixel-input w-full px-3 py-2 text-sm"
-                />
-              </div>
-              {status && (
-                <div className="border-2 border-[#d94c4c] bg-[#3b1515] p-2.5 text-xs text-[#ffb0b0]">
-                  {status}
-                </div>
-              )}
-              <PixelButton
-                type="submit"
-                variant="emerald"
-                className="w-full"
-                disabled={loading}
-              >
-                {loading ? "Signing In..." : "Sign In"}
-              </PixelButton>
-            </form>
+            <p className="text-center text-[11px] text-[#7f8ba6]">
+              Access is restricted to server players listed in{" "}
+              <code className="font-mono-code">MARMOT_ALLOWED_EMAILS</code>.
+            </p>
           </div>
         )}
       </PixelPanel>

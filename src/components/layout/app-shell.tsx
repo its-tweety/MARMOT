@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { MarmotMascot } from "@/components/pixel-ui/marmot-mascot";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
+import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { SidebarNav } from "./sidebar-nav";
 import type { Workspace, WorkspaceUser } from "@/core/types";
 
@@ -16,7 +17,7 @@ export function AppShell({ workspace, user, systemError, children }: AppShellPro
   return (
     <div className="mc-world-bg flex min-h-screen flex-col lg:flex-row">
       {/* Left Pixel Sidebar */}
-      <aside className="w-full shrink-0 border-b-2 border-[#090b0f] bg-[#12151e] lg:w-64 lg:border-r-2 lg:border-b-0">
+      <aside className="flex w-full shrink-0 flex-col border-b-2 border-[#090b0f] bg-[#12151e] lg:w-64 lg:border-r-2 lg:border-b-0">
         <div className="flex items-center gap-3 border-b-2 border-[#090b0f] bg-[#191d29] px-4 py-4">
           <Link href="/" className="shrink-0">
             <MarmotMascot size={46} />
@@ -66,6 +67,18 @@ export function AppShell({ workspace, user, systemError, children }: AppShellPro
               <span className="truncate font-mono-code text-[10px] text-[#7f8ba6]">
                 {user.email}
               </span>
+              {!user.isLocalDev && (
+                <form action="/auth/logout" method="POST" className="mt-2">
+                  <PixelButton
+                    type="submit"
+                    variant="stone"
+                    size="sm"
+                    className="w-full"
+                  >
+                    Sign Out
+                  </PixelButton>
+                </form>
+              )}
             </div>
           ) : (
             <Link
