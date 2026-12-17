@@ -28,7 +28,7 @@ export function TerrainUploaderPanel({
   sftpConfigured = false,
   onUpdated,
 }: TerrainUploaderPanelProps) {
-  const [margin, setMargin] = useState<number>(128);
+  const [margin, setMargin] = useState<number>(64);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -137,7 +137,9 @@ export function TerrainUploaderPanel({
   async function handleSftpTerrainSync() {
     setBusy(true);
     setError(null);
-    setStatus("Downloading required .mca region file(s) via Read-Only SFTP...");
+    setStatus(
+      "Reading 4 KB region headers & streaming only overlapping colony chunks via Read-Only SFTP..."
+    );
     try {
       const res = await fetch(`/api/colonies/${colonyId}/sftp-sync`, {
         method: "POST",
@@ -149,8 +151,29 @@ export function TerrainUploaderPanel({
         throw new Error(data.error || "SFTP terrain sync failed.");
       }
       const tm = data.terrainMap as ColonyTerrainMapData;
+      const dlMb =
+        typeof data.bytesDownloaded === "number"
+          ? (data.bytesDownloaded / (1024 * 1024)).toFixed(2)
+          : null;
+      const totalMb =
+        typeof data.totalRegionFileBytes === "number" && data.totalRegionFileBytes > 0
+          ? (data.totalRegionFileBytes / (1024 * 1024)).toFixed(1)
+          : null;
+      const savedPct =
+        typeof data.bytesDownloaded === "number" &&
+        typeof data.totalRegionFileBytes === "number" &&
+        data.totalRegionFileBytes > 0
+          ? Math.max(
+              0,
+              Math.round((1 - data.bytesDownloaded / data.totalRegionFileBytes) * 100)
+            )
+          : null;
+      const transferInfo =
+        dlMb && totalMb
+          ? ` — downloaded ${dlMb} MB of ${totalMb} MB${savedPct != null ? ` (${savedPct}% skipped)` : ""}`
+          : "";
       setStatus(
-        `Synced ${tm.chunksParsed} chunks (${tm.width}×${tm.height} blocks) directly from Campfire SFTP (${tm.sourceFiles.join(", ")})!`
+        `Synced ${tm.chunksParsed} chunks (${tm.width}×${tm.height} blocks) from ${tm.sourceFiles.join(", ")}${transferInfo}!`
       );
       await onUpdated();
     } catch (err) {

@@ -2,6 +2,13 @@ import {
   withReadOnlySftp,
   type ReadOnlySftpHandle,
 } from "./readonly-client";
+import {
+  coalesceChunkByteRanges,
+  parseAnvilLocationHeader,
+  type RegionCoord,
+  type SparseAnvilChunk,
+  type TerrainBounds,
+} from "@/modules/minecolonies/mca-parser";
 
 export interface DiscoveredRemoteColony {
   remotePath: string;
@@ -122,16 +129,31 @@ export function getRegionDirForDimension(
   return `${worldRoot}/region`;
 }
 
-export async function fetchRemoteTerrainRegions(
+export interface SparseTerrainFetchResult {
+  chunks: SparseAnvilChunk[];
+  sourceFiles: string[];
+  bytesDownloaded: number;
+  totalRegionFileBytes: number;
+}
+
+/**
+ * Sparse, pipelined read-only terrain sync:
+ * 1. Reads only the 4 KB Anvil location header from each overlapping `r.X.Z.mca` file.
+ * 2. Computes the exact byte offsets of ONLY the chunks inside `bounds`.
+ * 3. Coalesces nearby chunks and downloads them via pipelined concurrent SFTP_READ packets.
+ * This typically skips 80-95% of each `.mca` file and avoids serverless timeouts on Vercel.
+ */
+export async function fetchRemoteSparseTerrainChunks(
   dimension: string,
-  filenames: string[]
-): Promise<Array<{ filename: string; bytes: Uint8Array }>> {
-  const unique = Array.from(new Set(filenames))
-    .filter((name) => /^r\.-?\d+\.-?\d+\.mca$/i.test(name))
+  regions: RegionCoord[],
+  bounds: TerrainBounds
+): Promise<SparseTerrainFetchResult> {
+  const validRegions = regions
+    .filter((r) => /^r\.-?\d+\.-?\d+\.mca$/i.test(r.filename))
     .slice(0, MAX_MCA_FILES_PER_SYNC);
 
-  if (unique.length === 0) {
-    throw new Error("No valid Anvil region filenames (r.X.Z.mca) requested.");
+  if (validRegions.length === 0) {
+    throw new Error("No valid Anvil region files (r.X.Z.mca) requested.");
   }
 
   return withReadOnlySftp(async (sftp) => {
@@ -142,17 +164,101 @@ export async function fetchRemoteTerrainRegions(
       );
     }
 
-    const results: Array<{ filename: string; bytes: Uint8Array }> = [];
-    for (const filename of unique) {
-      const fullPath = `${regionDir}/${filename}`;
-      if (!(await sftp.exists(fullPath))) continue;
-      const buf = await sftp.readFileBuffer(fullPath, MAX_MCA_FILE_BYTES);
-      results.push({
-        filename,
-        bytes: new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength),
-      });
+    const chunks: SparseAnvilChunk[] = [];
+    const sourceFiles: string[] = [];
+    let bytesDownloaded = 0;
+    let totalRegionFileBytes = 0;
+
+    // Fetch each region's 4 KB header in parallel, then pull only the overlapping chunks
+    const regionTasks = validRegions.map(async (region) => {
+      const fullPath = `${regionDir}/${region.filename}`;
+      if (!(await sftp.exists(fullPath))) return null;
+
+      const headerRes = await sftp.readFileRanges(
+        fullPath,
+        [{ start: 0, length: 4096 }],
+        4096
+      );
+      const headerBuf = headerRes.buffers[0];
+      if (!headerBuf || headerBuf.length < 4096 || headerRes.fileSize < 8192) {
+        return null;
+      }
+
+      const locations = parseAnvilLocationHeader(
+        new Uint8Array(
+          headerBuf.buffer,
+          headerBuf.byteOffset,
+          headerBuf.byteLength
+        ),
+        region.rx,
+        region.rz,
+        bounds,
+        headerRes.fileSize
+      );
+
+      if (locations.length === 0) {
+        return {
+          filename: region.filename,
+          fileSize: headerRes.fileSize,
+          bytesRead: headerRes.bytesRead,
+          chunks: [] as SparseAnvilChunk[],
+        };
+      }
+
+      const mergedRanges = coalesceChunkByteRanges(locations);
+      const chunkRes = await sftp.readFileRanges(
+        fullPath,
+        mergedRanges.map((r) => ({ start: r.start, length: r.length })),
+        MAX_MCA_FILE_BYTES
+      );
+
+      const regionChunks: SparseAnvilChunk[] = [];
+      for (let i = 0; i < mergedRanges.length; i++) {
+        const range = mergedRanges[i];
+        const buf = chunkRes.buffers[i];
+        if (!buf) continue;
+        const rangeBytes = new Uint8Array(
+          buf.buffer,
+          buf.byteOffset,
+          buf.byteLength
+        );
+        for (const item of range.chunks) {
+          const end = Math.min(
+            rangeBytes.byteLength,
+            item.relativeOffset + item.byteLength
+          );
+          if (end - item.relativeOffset < 5) continue;
+          regionChunks.push({
+            worldMinX: item.worldMinX,
+            worldMinZ: item.worldMinZ,
+            sectorBytes: rangeBytes.subarray(item.relativeOffset, end),
+          });
+        }
+      }
+
+      return {
+        filename: region.filename,
+        fileSize: headerRes.fileSize,
+        bytesRead: headerRes.bytesRead + chunkRes.bytesRead,
+        chunks: regionChunks,
+      };
+    });
+
+    const completed = await Promise.all(regionTasks);
+    for (const res of completed) {
+      if (!res) continue;
+      sourceFiles.push(res.filename);
+      totalRegionFileBytes += res.fileSize;
+      bytesDownloaded += res.bytesRead;
+      chunks.push(...res.chunks);
     }
-    return results;
+
+    return {
+      chunks,
+      sourceFiles,
+      bytesDownloaded,
+      totalRegionFileBytes,
+    };
   });
 }
 
