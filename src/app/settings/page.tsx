@@ -4,9 +4,11 @@ import { isSupabaseServerConfigured } from "@/core/auth/supabase-server";
 import { getDataStore } from "@/core/storage";
 import { getDefaultAiModel } from "@/core/ai/model-config";
 import { getConfiguredAiProviders } from "@/core/ai/provider";
+import { getSftpStatusSummary } from "@/core/sftp/readonly-client";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
 import { SettingsForm } from "./settings-form";
+import { SftpStatusCard } from "./sftp-status-card";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,7 @@ export default async function SettingsPage() {
   const aiProviders = getConfiguredAiProviders();
   const aiReady = aiProviders.google || aiProviders.openrouter;
   const defaultModel = getDefaultAiModel(aiProviders);
+  const sftpStatus = getSftpStatusSummary();
   const allowedEmails = getAllowedEmails();
 
   return (
@@ -35,7 +38,7 @@ export default async function SettingsPage() {
         title="Environment & Cloud Status"
         subtitle="Managed via .env.local or Vercel Project Environment Variables."
       >
-        <div className="grid gap-4 p-5 sm:grid-cols-3">
+        <div className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="pixel-slot p-3.5">
             <div className="flex items-center justify-between">
               <span className="font-pixel text-xs text-[#dce3f2]">Database & Auth</span>
@@ -85,6 +88,8 @@ export default async function SettingsPage() {
                 : "Set MARMOT_ALLOWED_EMAILS to restrict production sign-in to your 2 accounts."}
             </p>
           </div>
+
+          <SftpStatusCard status={sftpStatus} />
         </div>
       </PixelPanel>
     </div>

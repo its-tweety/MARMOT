@@ -11,9 +11,11 @@ import type { ServerMod, Workspace } from "@/core/types";
 export function ModsClient({
   initialMods,
   workspace,
+  sftpConfigured = false,
 }: {
   initialMods: ServerMod[];
   workspace: Workspace;
+  sftpConfigured?: boolean;
 }) {
   const [mods, setMods] = useState<ServerMod[]>(initialMods);
   const [query, setQuery] = useState("");
@@ -102,6 +104,29 @@ export function ModsClient({
         await refreshMods();
         setImportStatus(
           `Imported ${data.importedCount} mods (${data.integrationCount} detected MineColonies integrations).`
+        );
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleSftpModsSync() {
+    setBusy(true);
+    setImportStatus("Listing mods/*.jar from Campfire SFTP (Read-Only)...");
+    try {
+      const res = await fetch("/api/mods/sftp-sync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enrich: true }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setImportStatus(`Error: ${data.error}`);
+      } else {
+        await refreshMods();
+        setImportStatus(
+          `Synced ${data.importedCount} mods from ${data.jarCount} remote .jar files via Read-Only SFTP (${data.integrationCount} MineColonies integrations detected).`
         );
       }
     } finally {
@@ -268,6 +293,16 @@ export function ModsClient({
         </div>
 
         <div className="flex flex-wrap gap-2">
+          {sftpConfigured && (
+            <PixelButton
+              size="sm"
+              variant="emerald"
+              disabled={busy}
+              onClick={() => void handleSftpModsSync()}
+            >
+              {busy ? "Syncing SFTP..." : "Sync mods/ via SFTP"}
+            </PixelButton>
+          )}
           <PixelButton
             size="sm"
             variant={panelMode === "add" ? "emerald" : "stone"}

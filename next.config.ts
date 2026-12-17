@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  serverExternalPackages: ["prismarine-nbt"],
+  serverExternalPackages: ["prismarine-nbt", "ssh2", "ssh2-sftp-client"],
   outputFileTracingIncludes: {
     "/**": ["./knowledge/**/*"],
   },

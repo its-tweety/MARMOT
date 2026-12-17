@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { getDataStore } from "@/core/storage";
+import { getSftpStatusSummary } from "@/core/sftp/readonly-client";
 import {
   getWikiBuildings,
   getWikiResearch,
@@ -28,6 +29,7 @@ export default async function ColonyDetailPage({
       wikiBuildings={getWikiBuildings()}
       wikiResearch={getWikiResearch()}
       wikiStyles={getWikiStyles()}
+      sftpConfigured={getSftpStatusSummary().configured}
     />
   );
 }
