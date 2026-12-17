@@ -4,6 +4,8 @@ import { describe, it, expect } from "vitest";
 import { assertAllowedReadOnlyPath, sanitizeWorldPath } from "./readonly-client";
 import { encodeRgbaToPngBuffer, encodeRgbaToPngDataUrl } from "./png-encoder";
 import { getRegionDirForDimension } from "./campfire-sync";
+import { shouldRunAutoSync } from "./auto-sync-runner";
+import { DEFAULT_COLONY_AUTOSYNC_CONFIG } from "@/core/types";
 
 describe("Read-only SFTP guardrails", () => {
   it("allows only whitelisted MineColonies, Anvil region, and mods paths", () => {
@@ -96,5 +98,62 @@ describe("Pure-Node PNG encoder for SFTP terrain sync", () => {
 
     const url = encodeRgbaToPngDataUrl(rgba, width, height);
     expect(url.startsWith("data:image/png;base64,")).toBe(true);
+  });
+});
+
+describe("Auto-Sync cadence scheduler", () => {
+  it("respects enabled flag, cadenceDays, grace window, and manual force override", () => {
+    const now = new Date("2026-12-18T02:00:00Z");
+
+    expect(
+      shouldRunAutoSync({ ...DEFAULT_COLONY_AUTOSYNC_CONFIG, enabled: false }, now, false).run
+    ).toBe(false);
+
+    expect(
+      shouldRunAutoSync({ ...DEFAULT_COLONY_AUTOSYNC_CONFIG, enabled: false }, now, true).run
+    ).toBe(true);
+
+    expect(
+      shouldRunAutoSync(
+        {
+          ...DEFAULT_COLONY_AUTOSYNC_CONFIG,
+          enabled: true,
+          syncColonyData: false,
+          syncTerrainMap: false,
+        },
+        now,
+        true
+      ).run
+    ).toBe(false);
+
+    // Every 2 days: 24h elapsed -> skip
+    expect(
+      shouldRunAutoSync(
+        {
+          ...DEFAULT_COLONY_AUTOSYNC_CONFIG,
+          enabled: true,
+          cadenceDays: 2,
+          lastRunAt: "2026-12-17T02:00:00Z",
+          lastRunStatus: "ok",
+        },
+        now,
+        false
+      ).run
+    ).toBe(false);
+
+    // Every 2 days: 47h elapsed (within 2h grace window of 48h) -> run!
+    expect(
+      shouldRunAutoSync(
+        {
+          ...DEFAULT_COLONY_AUTOSYNC_CONFIG,
+          enabled: true,
+          cadenceDays: 2,
+          lastRunAt: "2026-12-16T03:00:00Z",
+          lastRunStatus: "ok",
+        },
+        now,
+        false
+      ).run
+    ).toBe(true);
   });
 });
