@@ -211,6 +211,34 @@ export interface ColonyTerrainMapData {
   renderedAt: string;
 }
 
+export interface ColonyAutoSyncConfig {
+  enabled: boolean;
+  /** Remote SFTP path e.g. "world/minecolonies/minecraft/overworld/colony1.dat" (empty = auto-pick first discovered colony) */
+  remotePath: string;
+  syncColonyData: boolean;
+  syncTerrainMap: boolean;
+  terrainMargin: number;
+  /** 1 = daily, 2 = every 2 days, 3 = every 3 days, 7 = weekly */
+  cadenceDays: number;
+  lastRunAt?: string | null;
+  lastRunStatus?: "ok" | "skipped" | "error" | null;
+  lastRunMessage?: string | null;
+  lastRunSource?: "cron" | "manual" | null;
+}
+
+export const DEFAULT_COLONY_AUTOSYNC_CONFIG: ColonyAutoSyncConfig = {
+  enabled: false,
+  remotePath: "",
+  syncColonyData: true,
+  syncTerrainMap: true,
+  terrainMargin: 64,
+  cadenceDays: 1,
+  lastRunAt: null,
+  lastRunStatus: null,
+  lastRunMessage: null,
+  lastRunSource: null,
+};
+
 export interface ColonyFullState {
   colony: Colony;
   buildings: ColonyBuilding[];

@@ -2,6 +2,7 @@ import type {
   ChatMessageRecord,
   ChatSession,
   Colony,
+  ColonyAutoSyncConfig,
   ColonyBuilding,
   ColonyFullState,
   ColonyGoal,
@@ -120,6 +121,12 @@ export interface DataStore {
     terrain: ColonyTerrainMapData
   ): Promise<ColonyTerrainMapData>;
   deleteTerrainMap(colonyId: string): Promise<void>;
+
+  getColonyAutoSyncConfig(colonyId: string): Promise<ColonyAutoSyncConfig>;
+  saveColonyAutoSyncConfig(
+    colonyId: string,
+    config: ColonyAutoSyncConfig
+  ): Promise<ColonyAutoSyncConfig>;
 
   listMods(workspaceId: string): Promise<ServerMod[]>;
   upsertMods(mods: UpsertModInput[]): Promise<ServerMod[]>;

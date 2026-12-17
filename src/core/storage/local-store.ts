@@ -2,19 +2,21 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
-import type {
-  ChatMessageRecord,
-  ChatSession,
-  Colony,
-  ColonyBuilding,
-  ColonyFullState,
-  ColonyGoal,
-  ColonyResearch,
-  ColonySnapshot,
-  ColonySnapshotSummary,
-  ColonyTerrainMapData,
-  ServerMod,
-  Workspace,
+import {
+  DEFAULT_COLONY_AUTOSYNC_CONFIG,
+  type ChatMessageRecord,
+  type ChatSession,
+  type Colony,
+  type ColonyAutoSyncConfig,
+  type ColonyBuilding,
+  type ColonyFullState,
+  type ColonyGoal,
+  type ColonyResearch,
+  type ColonySnapshot,
+  type ColonySnapshotSummary,
+  type ColonyTerrainMapData,
+  type ServerMod,
+  type Workspace,
 } from "@/core/types";
 import type {
   CreateColonyInput,
@@ -33,6 +35,7 @@ interface LocalDbFile {
   goals: ColonyGoal[];
   snapshots: ColonySnapshot[];
   terrainMaps?: Record<string, ColonyTerrainMapData>;
+  autoSyncConfigs?: Record<string, ColonyAutoSyncConfig>;
   mods: ServerMod[];
   chatSessions: ChatSession[];
   chatMessages: ChatMessageRecord[];
@@ -419,6 +422,30 @@ export class LocalJsonDataStore implements DataStore {
       delete db.terrainMaps[colonyId];
       writeDb(db);
     }
+  }
+
+  async getColonyAutoSyncConfig(colonyId: string): Promise<ColonyAutoSyncConfig> {
+    const db = readDb();
+    const saved = db.autoSyncConfigs?.[colonyId];
+    return {
+      ...DEFAULT_COLONY_AUTOSYNC_CONFIG,
+      ...(saved || {}),
+    };
+  }
+
+  async saveColonyAutoSyncConfig(
+    colonyId: string,
+    config: ColonyAutoSyncConfig
+  ): Promise<ColonyAutoSyncConfig> {
+    const db = readDb();
+    if (!db.autoSyncConfigs) db.autoSyncConfigs = {};
+    const merged: ColonyAutoSyncConfig = {
+      ...DEFAULT_COLONY_AUTOSYNC_CONFIG,
+      ...config,
+    };
+    db.autoSyncConfigs[colonyId] = merged;
+    writeDb(db);
+    return merged;
   }
 
   async listMods(workspaceId: string): Promise<ServerMod[]> {
