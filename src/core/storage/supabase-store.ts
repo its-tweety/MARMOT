@@ -1,20 +1,22 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseSecretKey, getSupabaseUrl } from "@/core/auth/supabase-env";
-import type {
-  ChatMessageRecord,
-  ChatSession,
-  Colony,
-  ColonyBuilding,
-  ColonyFullState,
-  ColonyGoal,
-  ColonyResearch,
-  ColonySnapshot,
-  ColonySnapshotSummary,
-  ColonyTerrainMapData,
-  Modloader,
-  ServerMod,
-  Workspace,
-  WorkspaceUser,
+import {
+  DEFAULT_COLONY_AUTOSYNC_CONFIG,
+  type ChatMessageRecord,
+  type ChatSession,
+  type Colony,
+  type ColonyAutoSyncConfig,
+  type ColonyBuilding,
+  type ColonyFullState,
+  type ColonyGoal,
+  type ColonyResearch,
+  type ColonySnapshot,
+  type ColonySnapshotSummary,
+  type ColonyTerrainMapData,
+  type Modloader,
+  type ServerMod,
+  type Workspace,
+  type WorkspaceUser,
 } from "@/core/types";
 import type {
   CreateColonyInput,
@@ -280,7 +282,7 @@ export class SupabaseDataStore implements DataStore {
           .from("colony_snapshots")
           .select("*")
           .eq("colony_id", colonyId)
-          .neq("source_filename", "__marmot_terrain_map__")
+          .not("source_filename", "like", "__marmot_%")
           .order("imported_at", { ascending: false })
           .limit(1),
         this.db
@@ -557,6 +559,48 @@ export class SupabaseDataStore implements DataStore {
       .eq("colony_id", colonyId)
       .eq("source_filename", "__marmot_terrain_map__");
     if (error) throw new Error(error.message);
+  }
+
+  async getColonyAutoSyncConfig(colonyId: string): Promise<ColonyAutoSyncConfig> {
+    const { data, error } = await this.db
+      .from("colony_snapshots")
+      .select("raw_summary_json")
+      .eq("colony_id", colonyId)
+      .eq("source_filename", "__marmot_autosync_config__")
+      .order("imported_at", { ascending: false })
+      .limit(1);
+    if (error) throw new Error(error.message);
+    const saved = data?.[0]?.raw_summary_json as
+      | Partial<ColonyAutoSyncConfig>
+      | undefined;
+    return {
+      ...DEFAULT_COLONY_AUTOSYNC_CONFIG,
+      ...(saved || {}),
+    };
+  }
+
+  async saveColonyAutoSyncConfig(
+    colonyId: string,
+    config: ColonyAutoSyncConfig
+  ): Promise<ColonyAutoSyncConfig> {
+    const merged: ColonyAutoSyncConfig = {
+      ...DEFAULT_COLONY_AUTOSYNC_CONFIG,
+      ...config,
+    };
+    await this.db
+      .from("colony_snapshots")
+      .delete()
+      .eq("colony_id", colonyId)
+      .eq("source_filename", "__marmot_autosync_config__");
+
+    const { error } = await this.db.from("colony_snapshots").insert({
+      colony_id: colonyId,
+      source_filename: "__marmot_autosync_config__",
+      imported_at: new Date().toISOString(),
+      raw_summary_json: merged,
+    });
+    if (error) throw new Error(error.message);
+    return merged;
   }
 
   async listMods(workspaceId: string): Promise<ServerMod[]> {

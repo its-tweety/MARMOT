@@ -9,6 +9,7 @@ import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
 import { SettingsForm } from "./settings-form";
 import { SftpStatusCard } from "./sftp-status-card";
+import { AutoSyncPanel } from "./auto-sync-panel";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,18 @@ export default async function SettingsPage() {
   const aiReady = aiProviders.google || aiProviders.openrouter;
   const defaultModel = getDefaultAiModel(aiProviders);
   const sftpStatus = getSftpStatusSummary();
+  const cronSecretConfigured = Boolean(process.env.CRON_SECRET?.trim());
   const allowedEmails = getAllowedEmails();
+  const colonies = await store.listColonies(workspace.id);
+  const autoSyncItems = await Promise.all(
+    colonies.map(async (c) => ({
+      colonyId: c.id,
+      colonyName: c.name,
+      ownerName: c.ownerName,
+      dimension: c.dimension,
+      config: await store.getColonyAutoSyncConfig(c.id),
+    }))
+  );
 
   return (
     <div className="space-y-6">
@@ -33,6 +45,12 @@ export default async function SettingsPage() {
       </div>
 
       <SettingsForm workspace={workspace} />
+
+      <AutoSyncPanel
+        initialItems={autoSyncItems}
+        sftpConfigured={sftpStatus.configured}
+        cronSecretConfigured={cronSecretConfigured}
+      />
 
       <PixelPanel
         title="Environment & Cloud Status"
