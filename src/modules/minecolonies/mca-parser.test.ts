@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import * as nbt from "prismarine-nbt";
 import { deflateSync } from "node:zlib";
 import {
+  coalesceChunkByteRanges,
   computeRequiredRegionFiles,
+  parseAnvilLocationHeader,
   parseRegionCoordsFromFilename,
   renderRegionsToRgba,
+  renderSparseChunksToRgba,
 } from "./mca-parser";
 
 function buildSingleChunkMca(
@@ -151,5 +154,60 @@ describe("Minecraft Anvil .mca Terrain Parser", () => {
     // Water at (4, 4): blue-dominant
     const waterIdx = (4 * 16 + 4) * 4;
     expect(res.rgba[waterIdx + 2]).toBeGreaterThan(res.rgba[waterIdx]);
+  });
+
+  it("parses sparse 4 KB headers, coalesces nearby byte ranges, and renders identically to full .mca", () => {
+    const mca = buildSingleChunkMca(1, 2, [
+      { lx: 3, ly: 5, lz: 3, name: "minecraft:oak_planks" },
+      { lx: 3, ly: 5, lz: 4, name: "minecraft:grass_block" },
+    ]);
+    const bounds = { minX: 16, maxX: 31, minZ: 32, maxZ: 47 };
+
+    const locs = parseAnvilLocationHeader(
+      mca.subarray(0, 4096),
+      0,
+      0,
+      bounds,
+      mca.byteLength
+    );
+    expect(locs).toHaveLength(1);
+    expect(locs[0]).toMatchObject({
+      localCx: 1,
+      localCz: 2,
+      worldMinX: 16,
+      worldMinZ: 32,
+      byteOffset: 8192,
+      byteLength: 4096,
+    });
+
+    // Coalescing test: nearby ranges merge, distant ranges stay separate
+    const coalesced = coalesceChunkByteRanges(
+      [
+        { localCx: 0, localCz: 0, worldMinX: 0, worldMinZ: 0, byteOffset: 8192, byteLength: 4096 },
+        { localCx: 1, localCz: 0, worldMinX: 16, worldMinZ: 0, byteOffset: 16384, byteLength: 4096 },
+        { localCx: 2, localCz: 0, worldMinX: 32, worldMinZ: 0, byteOffset: 200000, byteLength: 4096 },
+      ],
+      8192,
+      100000
+    );
+    expect(coalesced).toHaveLength(2);
+    expect(coalesced[0].start).toBe(8192);
+    expect(coalesced[0].length).toBe(12288);
+    expect(coalesced[0].chunks).toHaveLength(2);
+    expect(coalesced[1].start).toBe(200000);
+
+    // Sparse render must be bit-for-bit identical to full renderRegionsToRgba
+    const full = renderRegionsToRgba([{ filename: "r.0.0.mca", bytes: mca }], bounds);
+    const sparse = renderSparseChunksToRgba(
+      locs.map((l) => ({
+        worldMinX: l.worldMinX,
+        worldMinZ: l.worldMinZ,
+        sectorBytes: mca.subarray(l.byteOffset, l.byteOffset + l.byteLength),
+      })),
+      bounds,
+      ["r.0.0.mca"]
+    );
+    expect(Array.from(sparse.rgba)).toEqual(Array.from(full.rgba));
+    expect(sparse.blocksRendered).toBe(2);
   });
 });

@@ -314,13 +314,167 @@ function getSectionBlockName(
   return sec.palette[paletteIdx] || "minecraft:air";
 }
 
+export interface AnvilChunkLocation {
+  localCx: number;
+  localCz: number;
+  worldMinX: number;
+  worldMinZ: number;
+  byteOffset: number;
+  byteLength: number;
+}
+
+export interface CoalescedByteRange {
+  start: number;
+  length: number;
+  chunks: Array<{
+    worldMinX: number;
+    worldMinZ: number;
+    relativeOffset: number;
+    byteLength: number;
+  }>;
+}
+
+export interface SparseAnvilChunk {
+  worldMinX: number;
+  worldMinZ: number;
+  sectorBytes: Uint8Array;
+}
+
 /**
- * Parses one or more Minecraft Anvil `.mca` region files and renders a top-down
- * height-shaded RGBA pixel buffer (1 pixel = 1 Minecraft block) for `bounds`.
+ * Parses the 4,096-byte Anvil region header (location table) and returns ONLY the
+ * byte ranges of chunks that overlap `bounds`. This allows SFTP to skip 80-95% of
+ * each `.mca` file instead of downloading the entire region.
  */
-export function renderRegionsToRgba(
-  regionFiles: Array<{ filename: string; bytes: Uint8Array }>,
-  bounds: TerrainBounds
+export function parseAnvilLocationHeader(
+  headerBytes: Uint8Array,
+  rx: number,
+  rz: number,
+  bounds: TerrainBounds,
+  fileSizeBytes?: number
+): AnvilChunkLocation[] {
+  if (headerBytes.byteLength < 4096) return [];
+
+  const headerView = new DataView(
+    headerBytes.buffer,
+    headerBytes.byteOffset,
+    headerBytes.byteLength
+  );
+  const regionBaseChunkX = rx * 32;
+  const regionBaseChunkZ = rz * 32;
+  const locations: AnvilChunkLocation[] = [];
+
+  for (let localCz = 0; localCz < 32; localCz++) {
+    const worldMinZ = (regionBaseChunkZ + localCz) * 16;
+    const worldMaxZ = worldMinZ + 15;
+    if (worldMaxZ < bounds.minZ || worldMinZ > bounds.maxZ) continue;
+
+    for (let localCx = 0; localCx < 32; localCx++) {
+      const worldMinX = (regionBaseChunkX + localCx) * 16;
+      const worldMaxX = worldMinX + 15;
+      if (worldMaxX < bounds.minX || worldMinX > bounds.maxX) continue;
+
+      const headerIdx = (localCx + localCz * 32) * 4;
+      const loc = headerView.getUint32(headerIdx, false);
+      const sectorOffset = (loc >>> 8) * 4096;
+      const sectorCount = loc & 0xff;
+      if (sectorOffset < 8192 || sectorCount === 0) continue;
+
+      const rawLength = sectorCount * 4096;
+      if (fileSizeBytes != null && sectorOffset + 5 > fileSizeBytes) continue;
+      const byteLength =
+        fileSizeBytes != null
+          ? Math.min(rawLength, fileSizeBytes - sectorOffset)
+          : rawLength;
+      if (byteLength < 5) continue;
+
+      locations.push({
+        localCx,
+        localCz,
+        worldMinX,
+        worldMinZ,
+        byteOffset: sectorOffset,
+        byteLength,
+      });
+    }
+  }
+
+  return locations;
+}
+
+/**
+ * Merges nearby chunk byte ranges into larger contiguous reads to minimize SFTP
+ * round-trips while still skipping large unused regions of the `.mca` file.
+ */
+export function coalesceChunkByteRanges(
+  locations: AnvilChunkLocation[],
+  maxGapBytes = 32 * 1024,
+  maxMergedBytes = 512 * 1024
+): CoalescedByteRange[] {
+  if (locations.length === 0) return [];
+  const sorted = [...locations].sort((a, b) => a.byteOffset - b.byteOffset);
+
+  const merged: CoalescedByteRange[] = [];
+  let currentStart = sorted[0].byteOffset;
+  let currentEnd = sorted[0].byteOffset + sorted[0].byteLength;
+  let currentItems: CoalescedByteRange["chunks"] = [
+    {
+      worldMinX: sorted[0].worldMinX,
+      worldMinZ: sorted[0].worldMinZ,
+      relativeOffset: 0,
+      byteLength: sorted[0].byteLength,
+    },
+  ];
+
+  for (let i = 1; i < sorted.length; i++) {
+    const item = sorted[i];
+    const itemEnd = item.byteOffset + item.byteLength;
+    const gap = item.byteOffset - currentEnd;
+    const proposedLen = Math.max(currentEnd, itemEnd) - currentStart;
+
+    if (gap <= maxGapBytes && proposedLen <= maxMergedBytes) {
+      currentItems.push({
+        worldMinX: item.worldMinX,
+        worldMinZ: item.worldMinZ,
+        relativeOffset: item.byteOffset - currentStart,
+        byteLength: item.byteLength,
+      });
+      currentEnd = Math.max(currentEnd, itemEnd);
+    } else {
+      merged.push({
+        start: currentStart,
+        length: currentEnd - currentStart,
+        chunks: currentItems,
+      });
+      currentStart = item.byteOffset;
+      currentEnd = itemEnd;
+      currentItems = [
+        {
+          worldMinX: item.worldMinX,
+          worldMinZ: item.worldMinZ,
+          relativeOffset: 0,
+          byteLength: item.byteLength,
+        },
+      ];
+    }
+  }
+
+  merged.push({
+    start: currentStart,
+    length: currentEnd - currentStart,
+    chunks: currentItems,
+  });
+
+  return merged;
+}
+
+/**
+ * Renders pre-extracted sparse Anvil chunk sector buffers into a height-shaded
+ * top-down RGBA terrain image (1 pixel = 1 block).
+ */
+export function renderSparseChunksToRgba(
+  chunks: SparseAnvilChunk[],
+  bounds: TerrainBounds,
+  sourceFiles: string[]
 ): RenderedTerrainResult {
   const width = bounds.maxX - bounds.minX + 1;
   const height = bounds.maxZ - bounds.minZ + 1;
@@ -337,135 +491,109 @@ export function renderRegionsToRgba(
 
   let chunksParsed = 0;
   let blocksRendered = 0;
-  const sourceFiles: string[] = [];
 
-  for (const file of regionFiles) {
-    const regionCoords = parseRegionCoordsFromFilename(file.filename);
-    if (!regionCoords) continue;
-    if (file.bytes.byteLength < 8192) continue;
+  for (const chunk of chunks) {
+    const { worldMinX, worldMinZ, sectorBytes } = chunk;
+    if (sectorBytes.byteLength < 5) continue;
 
-    sourceFiles.push(file.filename);
-    const headerView = new DataView(
-      file.bytes.buffer,
-      file.bytes.byteOffset,
-      file.bytes.byteLength
+    const view = new DataView(
+      sectorBytes.buffer,
+      sectorBytes.byteOffset,
+      sectorBytes.byteLength
     );
+    const chunkLen = view.getUint32(0, false);
+    const compression = sectorBytes[4];
+    const payloadStart = 5;
+    const payloadEnd = Math.min(
+      sectorBytes.byteLength,
+      payloadStart + Math.max(0, chunkLen - 1)
+    );
+    if (payloadEnd <= payloadStart) continue;
 
-    const regionBaseChunkX = regionCoords.rx * 32;
-    const regionBaseChunkZ = regionCoords.rz * 32;
+    const compressed = sectorBytes.subarray(payloadStart, payloadEnd);
+    let rawNbt: Uint8Array;
+    try {
+      if (compression === 1) {
+        rawNbt = gunzipSync(compressed);
+      } else if (compression === 2) {
+        rawNbt = unzlibSync(compressed);
+      } else if (compression === 3) {
+        rawNbt = compressed;
+      } else {
+        continue;
+      }
+    } catch {
+      continue;
+    }
 
-    for (let localCz = 0; localCz < 32; localCz++) {
-      const worldMinZ = (regionBaseChunkZ + localCz) * 16;
-      const worldMaxZ = worldMinZ + 15;
-      if (worldMaxZ < bounds.minZ || worldMinZ > bounds.maxZ) continue;
+    let root: Record<string, unknown>;
+    try {
+      root = new NbtReader(rawNbt).parseRoot();
+    } catch {
+      continue;
+    }
 
-      for (let localCx = 0; localCx < 32; localCx++) {
-        const worldMinX = (regionBaseChunkX + localCx) * 16;
-        const worldMaxX = worldMinX + 15;
-        if (worldMaxX < bounds.minX || worldMinX > bounds.maxX) continue;
+    const sections = extractChunkSections(root);
+    if (sections.length === 0) continue;
+    chunksParsed++;
 
-        const headerIdx = (localCx + localCz * 32) * 4;
-        const loc = headerView.getUint32(headerIdx, false);
-        const sectorOffset = (loc >>> 8) * 4096;
-        const sectorCount = loc & 0xff;
-        if (sectorOffset === 0 || sectorCount === 0) continue;
-        if (sectorOffset + 5 > file.bytes.byteLength) continue;
+    for (let lz = 0; lz < 16; lz++) {
+      const wz = worldMinZ + lz;
+      if (wz < bounds.minZ || wz > bounds.maxZ) continue;
+      const py = wz - bounds.minZ;
 
-        const chunkLen = headerView.getUint32(sectorOffset, false);
-        const compression = file.bytes[sectorOffset + 4];
-        const payloadStart = sectorOffset + 5;
-        const payloadEnd = Math.min(
-          file.bytes.byteLength,
-          payloadStart + Math.max(0, chunkLen - 1)
-        );
-        if (payloadEnd <= payloadStart) continue;
+      for (let lx = 0; lx < 16; lx++) {
+        const wx = worldMinX + lx;
+        if (wx < bounds.minX || wx > bounds.maxX) continue;
+        const px = wx - bounds.minX;
+        const pixelIdx = py * width + px;
 
-        const compressed = file.bytes.subarray(payloadStart, payloadEnd);
-        let rawNbt: Uint8Array;
-        try {
-          if (compression === 1) {
-            rawNbt = gunzipSync(compressed);
-          } else if (compression === 2) {
-            rawNbt = unzlibSync(compressed);
-          } else if (compression === 3) {
-            rawNbt = compressed;
-          } else {
+        let foundWaterTop: number | null = null;
+        let depth = 0;
+
+        outer: for (const sec of sections) {
+          // Fast-skip all-air single-palette sections
+          if (
+            sec.palette.length === 1 &&
+            isIgnoredSurfaceBlock(sec.palette[0])
+          ) {
             continue;
           }
-        } catch {
-          continue;
-        }
+          const baseY = sec.y * 16;
+          for (let ly = 15; ly >= 0; ly--) {
+            const blockName = getSectionBlockName(sec, lx, ly, lz);
+            if (isIgnoredSurfaceBlock(blockName)) continue;
 
-        let root: Record<string, unknown>;
-        try {
-          root = new NbtReader(rawNbt).parseRoot();
-        } catch {
-          continue;
-        }
-
-        const sections = extractChunkSections(root);
-        if (sections.length === 0) continue;
-        chunksParsed++;
-
-        for (let lz = 0; lz < 16; lz++) {
-          const wz = worldMinZ + lz;
-          if (wz < bounds.minZ || wz > bounds.maxZ) continue;
-          const py = wz - bounds.minZ;
-
-          for (let lx = 0; lx < 16; lx++) {
-            const wx = worldMinX + lx;
-            if (wx < bounds.minX || wx > bounds.maxX) continue;
-            const px = wx - bounds.minX;
-            const pixelIdx = py * width + px;
-
-            let foundWaterTop: number | null = null;
-            let depth = 0;
-
-            outer: for (const sec of sections) {
-              // Fast-skip all-air single-palette sections
-              if (
-                sec.palette.length === 1 &&
-                isIgnoredSurfaceBlock(sec.palette[0])
-              ) {
-                continue;
-              }
-              const baseY = sec.y * 16;
-              for (let ly = 15; ly >= 0; ly--) {
-                const blockName = getSectionBlockName(sec, lx, ly, lz);
-                if (isIgnoredSurfaceBlock(blockName)) continue;
-
-                const wy = baseY + ly;
-                if (isWaterBlock(blockName)) {
-                  if (foundWaterTop === null) foundWaterTop = wy;
-                  depth++;
-                  if (depth >= 12) {
-                    const c = getBlockColor("minecraft:water");
-                    baseColors[pixelIdx * 3] = c[0];
-                    baseColors[pixelIdx * 3 + 1] = c[1];
-                    baseColors[pixelIdx * 3 + 2] = c[2];
-                    surfaceHeights[pixelIdx] = foundWaterTop;
-                    waterDepth[pixelIdx] = depth;
-                    hasBlock[pixelIdx] = 1;
-                    blocksRendered++;
-                    break outer;
-                  }
-                  continue;
-                }
-
-                const c =
-                  foundWaterTop !== null
-                    ? getBlockColor("minecraft:water")
-                    : getBlockColor(blockName);
+            const wy = baseY + ly;
+            if (isWaterBlock(blockName)) {
+              if (foundWaterTop === null) foundWaterTop = wy;
+              depth++;
+              if (depth >= 12) {
+                const c = getBlockColor("minecraft:water");
                 baseColors[pixelIdx * 3] = c[0];
                 baseColors[pixelIdx * 3 + 1] = c[1];
                 baseColors[pixelIdx * 3 + 2] = c[2];
-                surfaceHeights[pixelIdx] = foundWaterTop ?? wy;
+                surfaceHeights[pixelIdx] = foundWaterTop;
                 waterDepth[pixelIdx] = depth;
                 hasBlock[pixelIdx] = 1;
                 blocksRendered++;
                 break outer;
               }
+              continue;
             }
+
+            const c =
+              foundWaterTop !== null
+                ? getBlockColor("minecraft:water")
+                : getBlockColor(blockName);
+            baseColors[pixelIdx * 3] = c[0];
+            baseColors[pixelIdx * 3 + 1] = c[1];
+            baseColors[pixelIdx * 3 + 2] = c[2];
+            surfaceHeights[pixelIdx] = foundWaterTop ?? wy;
+            waterDepth[pixelIdx] = depth;
+            hasBlock[pixelIdx] = 1;
+            blocksRendered++;
+            break outer;
           }
         }
       }
@@ -517,4 +645,44 @@ export function renderRegionsToRgba(
     blocksRendered,
     sourceFiles,
   };
+}
+
+/**
+ * Parses one or more Minecraft Anvil `.mca` region files and renders a top-down
+ * height-shaded RGBA pixel buffer (1 pixel = 1 Minecraft block) for `bounds`.
+ */
+export function renderRegionsToRgba(
+  regionFiles: Array<{ filename: string; bytes: Uint8Array }>,
+  bounds: TerrainBounds
+): RenderedTerrainResult {
+  const sourceFiles: string[] = [];
+  const sparseChunks: SparseAnvilChunk[] = [];
+
+  for (const file of regionFiles) {
+    const regionCoords = parseRegionCoordsFromFilename(file.filename);
+    if (!regionCoords) continue;
+    if (file.bytes.byteLength < 8192) continue;
+
+    sourceFiles.push(file.filename);
+    const locations = parseAnvilLocationHeader(
+      file.bytes.subarray(0, 4096),
+      regionCoords.rx,
+      regionCoords.rz,
+      bounds,
+      file.bytes.byteLength
+    );
+
+    for (const loc of locations) {
+      sparseChunks.push({
+        worldMinX: loc.worldMinX,
+        worldMinZ: loc.worldMinZ,
+        sectorBytes: file.bytes.subarray(
+          loc.byteOffset,
+          loc.byteOffset + loc.byteLength
+        ),
+      });
+    }
+  }
+
+  return renderSparseChunksToRgba(sparseChunks, bounds, sourceFiles);
 }

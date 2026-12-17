@@ -7,13 +7,13 @@ import {
 } from "@/modules/minecolonies/nbt-parser";
 import {
   computeRequiredRegionFiles,
-  renderRegionsToRgba,
+  renderSparseChunksToRgba,
 } from "@/modules/minecolonies/mca-parser";
 import { encodeRgbaToPngDataUrl } from "@/core/sftp/png-encoder";
 import {
   discoverRemoteColonies,
   fetchRemoteColonyDat,
-  fetchRemoteTerrainRegions,
+  fetchRemoteSparseTerrainChunks,
 } from "@/core/sftp/campfire-sync";
 import { getSftpStatusSummary } from "@/core/sftp/readonly-client";
 import type { ColonyTerrainMapData } from "@/core/types";
@@ -68,10 +68,10 @@ export async function POST(
         coords.push({ x: c.cx * 16 + 8, z: c.cz * 16 + 8 });
       }
 
-      const rawMargin = Number(body.marginBlocks ?? 96);
+      const rawMargin = Number(body.marginBlocks ?? 64);
       const margin = Number.isFinite(rawMargin)
         ? Math.max(32, Math.min(256, Math.round(rawMargin)))
-        : 96;
+        : 64;
 
       const { regions, bounds } = computeRequiredRegionFiles(coords, margin);
       if (!bounds || regions.length === 0) {
@@ -84,12 +84,13 @@ export async function POST(
         );
       }
 
-      const downloaded = await fetchRemoteTerrainRegions(
+      const sparse = await fetchRemoteSparseTerrainChunks(
         state.colony.dimension,
-        regions.map((r) => r.filename)
+        regions,
+        bounds
       );
 
-      if (downloaded.length === 0) {
+      if (sparse.sourceFiles.length === 0) {
         return NextResponse.json(
           {
             error: `None of the expected region files (${regions.map((r) => r.filename).join(", ")}) were found on the server.`,
@@ -98,12 +99,16 @@ export async function POST(
         );
       }
 
-      const rendered = renderRegionsToRgba(downloaded, bounds);
+      const rendered = renderSparseChunksToRgba(
+        sparse.chunks,
+        bounds,
+        sparse.sourceFiles
+      );
       if (rendered.chunksParsed === 0) {
         return NextResponse.json(
           {
             error:
-              "Region files were downloaded, but no overlapping chunks were found at your colony coordinates.",
+              "Region headers were read, but no overlapping chunks were found at your colony coordinates.",
           },
           { status: 400 }
         );
@@ -131,6 +136,8 @@ export async function POST(
         ok: true,
         terrainMap,
         blocksRendered: rendered.blocksRendered,
+        bytesDownloaded: sparse.bytesDownloaded,
+        totalRegionFileBytes: sparse.totalRegionFileBytes,
       });
     }
 
