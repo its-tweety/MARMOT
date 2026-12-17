@@ -38,6 +38,7 @@ interface ColonyDetailClientProps {
   wikiBuildings: WikiBuilding[];
   wikiResearch: WikiResearchNode[];
   wikiStyles: WikiStyle[];
+  sftpConfigured?: boolean;
   mapSlot?: React.ReactNode;
   nbtImportSlot?: React.ReactNode;
 }
@@ -47,6 +48,7 @@ export function ColonyDetailClient({
   wikiBuildings,
   wikiResearch,
   wikiStyles,
+  sftpConfigured = false,
 }: ColonyDetailClientProps) {
   const router = useRouter();
   const [state, setState] = useState<ColonyFullState>(initialState);
@@ -794,11 +796,16 @@ export function ColonyDetailClient({
       {tab === "map" && (
         <div className="space-y-5">
           <div className="grid gap-5 xl:grid-cols-2">
-            <NbtImporterPanel colonyId={state.colony.id} onApplied={refreshState} />
+            <NbtImporterPanel
+              colonyId={state.colony.id}
+              sftpConfigured={sftpConfigured}
+              onApplied={refreshState}
+            />
             <TerrainUploaderPanel
               colonyId={state.colony.id}
               buildings={state.buildings}
               existingTerrain={state.terrainMap}
+              sftpConfigured={sftpConfigured}
               onUpdated={refreshState}
             />
           </div>

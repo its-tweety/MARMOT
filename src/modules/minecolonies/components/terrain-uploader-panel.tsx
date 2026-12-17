@@ -17,6 +17,7 @@ interface TerrainUploaderPanelProps {
   colonyId: string;
   buildings: ColonyBuilding[];
   existingTerrain?: ColonyTerrainMapData | null;
+  sftpConfigured?: boolean;
   onUpdated: () => Promise<void>;
 }
 
@@ -24,6 +25,7 @@ export function TerrainUploaderPanel({
   colonyId,
   buildings,
   existingTerrain,
+  sftpConfigured = false,
   onUpdated,
 }: TerrainUploaderPanelProps) {
   const [margin, setMargin] = useState<number>(128);
@@ -132,6 +134,35 @@ export function TerrainUploaderPanel({
     }
   }
 
+  async function handleSftpTerrainSync() {
+    setBusy(true);
+    setError(null);
+    setStatus("Downloading required .mca region file(s) via Read-Only SFTP...");
+    try {
+      const res = await fetch(`/api/colonies/${colonyId}/sftp-sync`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "sync-terrain", marginBlocks: margin }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "SFTP terrain sync failed.");
+      }
+      const tm = data.terrainMap as ColonyTerrainMapData;
+      setStatus(
+        `Synced ${tm.chunksParsed} chunks (${tm.width}×${tm.height} blocks) directly from Campfire SFTP (${tm.sourceFiles.join(", ")})!`
+      );
+      await onUpdated();
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to sync terrain via SFTP."
+      );
+      setStatus(null);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function handleClearTerrain() {
     if (!confirm("Remove the rendered terrain block layer from this colony map?")) {
       return;
@@ -228,6 +259,17 @@ export function TerrainUploaderPanel({
                 <option value={224}>±224 blocks</option>
               </select>
             </div>
+
+            {sftpConfigured && (
+              <PixelButton
+                size="sm"
+                variant="emerald"
+                disabled={busy || regions.length === 0}
+                onClick={() => void handleSftpTerrainSync()}
+              >
+                {busy ? "Syncing SFTP..." : "Sync Terrain via SFTP"}
+              </PixelButton>
+            )}
 
             <label className="pixel-btn bg-[#2ec26b] px-4 py-2 text-xs text-[#081b10]">
               <span>{busy ? "Rendering..." : "Choose .mca File(s)"}</span>
