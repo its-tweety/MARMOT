@@ -1,0 +1,6952 @@
+{
+  "meta": {
+    "source": "minecolonies-release-1.21",
+    "generatedAt": "2026-12-18T11:40:28.565Z",
+    "branchCount": 4,
+    "researchCount": 217,
+    "effectCount": 106
+  },
+  "branches": [
+    {
+      "id": "minecolonies:civilian",
+      "shortId": "civilian",
+      "name": "Civilian",
+      "baseTime": 1,
+      "sortOrder": 50
+    },
+    {
+      "id": "minecolonies:combat",
+      "shortId": "combat",
+      "name": "Combat",
+      "baseTime": 1,
+      "sortOrder": 100
+    },
+    {
+      "id": "minecolonies:technology",
+      "shortId": "technology",
+      "name": "Technology",
+      "baseTime": 1,
+      "sortOrder": 150
+    },
+    {
+      "id": "minecolonies:unlockable",
+      "shortId": "unlockable",
+      "name": "Unlockables",
+      "baseTime": 0,
+      "sortOrder": 200,
+      "branchType": "unlockables",
+      "hidden": true
+    }
+  ],
+  "researches": [
+    {
+      "id": "minecolonies:civilian/stamina",
+      "shortId": "stamina",
+      "branch": "civilian",
+      "name": "Stamina",
+      "subtitle": null,
+      "researchLevel": 1,
+      "sortOrder": 1,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:carrot",
+          "name": "Carrot",
+          "count": 1
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhuthospital",
+          "level": 1,
+          "description": "Unlocks Hospital"
+        }
+      ],
+      "exclusiveChildResearch": true
+    },
+    {
+      "id": "minecolonies:civilian/keen",
+      "shortId": "keen",
+      "branch": "civilian",
+      "name": "Keen",
+      "subtitle": null,
+      "researchLevel": 1,
+      "sortOrder": 2,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:book",
+          "name": "Book",
+          "count": 3
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "residence",
+          "level": 3,
+          "label": "House Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutlibrary",
+          "level": 1,
+          "description": "Unlocks Library"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/firstaid",
+      "shortId": "firstaid",
+      "branch": "civilian",
+      "name": "First Aid",
+      "subtitle": "First aid, second hand.",
+      "researchLevel": 1,
+      "sortOrder": 3,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:hay_block",
+          "name": "Hay Bale",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 1,
+          "label": "Town Hall Lv 1 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healthaddition",
+          "level": 1,
+          "description": "Citizen HP +2"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/higherlearning",
+      "shortId": "higherlearning",
+      "branch": "civilian",
+      "name": "Higher Learning",
+      "subtitle": "Well, we had to find something to occupy them.",
+      "researchLevel": 1,
+      "sortOrder": 4,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:book",
+          "name": "Book",
+          "count": 3
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "residence",
+          "level": 3,
+          "label": "House Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutschool",
+          "level": 1,
+          "description": "Unlocks School"
+        }
+      ],
+      "exclusiveChildResearch": true
+    },
+    {
+      "id": "minecolonies:civilian/ambition",
+      "shortId": "ambition",
+      "branch": "civilian",
+      "name": "Ambition",
+      "subtitle": null,
+      "researchLevel": 1,
+      "sortOrder": 5,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 1
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutmysticalsite",
+          "level": 1,
+          "description": "Unlocks Mystical Site"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/remembrance",
+      "shortId": "remembrance",
+      "branch": "civilian",
+      "name": "Remembrance",
+      "subtitle": "Our fallen shall not be forgotten!",
+      "researchLevel": 1,
+      "sortOrder": 6,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:bone",
+          "name": "Bone",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 2,
+          "label": "Town Hall Lv 2 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutgraveyard",
+          "level": 1,
+          "description": "Unlocks Graveyard"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/air",
+      "shortId": "air",
+      "branch": "civilian",
+      "name": "Scuba",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/ambition",
+      "costs": [
+        {
+          "itemId": "minecraft:heart_of_the_sea",
+          "name": "Heart of the Sea",
+          "count": 1
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/air",
+          "level": 1,
+          "description": "Citizens can stay longer underwater"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/bandaid",
+      "shortId": "bandaid",
+      "branch": "civilian",
+      "name": "Band Aid",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/stamina",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_carrot",
+          "name": "Golden Carrot",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 2,
+          "label": "Library Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/regenerationmultiplier",
+          "level": 1,
+          "description": "Citizen Regeneration +10%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/firstaid2",
+      "shortId": "firstaid2",
+      "branch": "civilian",
+      "name": "First Aid II",
+      "subtitle": "Second Aid?",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/firstaid",
+      "costs": [
+        {
+          "itemId": "minecraft:hay_block",
+          "name": "Hay Bale",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 2,
+          "label": "Town Hall Lv 2 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healthaddition",
+          "level": 2,
+          "description": "Citizen HP +2"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/morebooks",
+      "shortId": "morebooks",
+      "branch": "civilian",
+      "name": "More Books",
+      "subtitle": "Of course I'm right, I read it in a book!",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/higherlearning",
+      "costs": [
+        {
+          "itemId": "minecraft:book",
+          "name": "Book",
+          "count": 6
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "school",
+          "level": 1,
+          "label": "School Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/teachingmultiplier",
+          "level": 1,
+          "description": "XP Gain When Studying +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/outpost",
+      "shortId": "outpost",
+      "branch": "civilian",
+      "name": "Outpost",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/keen",
+      "costs": [
+        {
+          "itemId": "minecraft:cooked_beef",
+          "name": "Steak",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "residence",
+          "level": 4,
+          "label": "House Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/citizencapaddition",
+          "level": 2,
+          "description": "Max Citizens to 50"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/resurrectchance1",
+      "shortId": "resurrectchance1",
+      "branch": "civilian",
+      "name": "Resurrection Chance I",
+      "subtitle": "Use the right words",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/remembrance",
+      "costs": [
+        {
+          "itemId": "minecraft:ghast_tear",
+          "name": "Ghast Tear",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "graveyard",
+          "level": 3,
+          "label": "Graveyard Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/resurrectchanceaddition",
+          "level": 1,
+          "description": "Improve Resurrection Chance by +1%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/circus",
+      "shortId": "circus",
+      "branch": "civilian",
+      "name": "Circus",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:civilian/firstaid",
+      "costs": [
+        {
+          "itemId": "minecraft:cake",
+          "name": "Cake",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 2,
+          "label": "Restaurant Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/happinessmultiplier",
+          "level": 1,
+          "description": "Citizen Happiness +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/diligent",
+      "shortId": "diligent",
+      "branch": "civilian",
+      "name": "Diligent",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:civilian/keen",
+      "costs": [
+        {
+          "itemId": "minecraft:book",
+          "name": "Book",
+          "count": 6
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 2,
+          "label": "Library Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/levelingmultiplier",
+          "level": 1,
+          "description": "Citizen XP Growth +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/gravedecaybonus1",
+      "shortId": "gravedecaybonus1",
+      "branch": "civilian",
+      "name": "Grave Decay I",
+      "subtitle": "Dig deeper before death",
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:civilian/remembrance",
+      "costs": [
+        {
+          "itemId": "minecraft:rotten_flesh",
+          "name": "Rotten Flesh",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "graveyard",
+          "level": 3,
+          "label": "Graveyard Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/gravedecaybonus",
+          "level": 1,
+          "description": "Citizen Graves Take 5 More Minutes to Decay"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/nurture",
+      "shortId": "nurture",
+      "branch": "civilian",
+      "name": "Nurture",
+      "subtitle": "It's just part of our nature now.",
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:civilian/higherlearning",
+      "costs": [
+        {
+          "itemId": "minecraft:cooked_chicken",
+          "name": "Cooked Chicken",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "school",
+          "level": 1,
+          "label": "School Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/growthmultiplier",
+          "level": 1,
+          "description": "Child Growth Rate +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/resistance",
+      "shortId": "resistance",
+      "branch": "civilian",
+      "name": "Resistance",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:civilian/stamina",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_apple",
+          "name": "Golden Apple",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 2,
+          "label": "Restaurant Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healingsaturationlimitaddition",
+          "level": 1,
+          "description": "Healing Saturation Min -0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/gourmand",
+      "shortId": "gourmand",
+      "branch": "civilian",
+      "name": "Gourmand",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 3,
+      "parentResearch": "minecolonies:civilian/firstaid",
+      "costs": [
+        {
+          "itemId": "minecraft:cookie",
+          "name": "Cookie",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 2,
+          "label": "Restaurant Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/saturationmultiplier",
+          "level": 1,
+          "description": "Citizen Saturation Per Meal +10%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/haste",
+      "shortId": "haste",
+      "branch": "civilian",
+      "name": "Haste",
+      "subtitle": "We have got to hurry up!",
+      "researchLevel": 2,
+      "sortOrder": 3,
+      "parentResearch": "minecolonies:civilian/keen",
+      "costs": [
+        {
+          "itemId": "minecraft:rabbit_foot",
+          "name": "Rabbit Foot",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 3,
+          "label": "Town Hall Lv 3 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/walkingmultiplier",
+          "level": 1,
+          "description": "Citizen Walk Speed +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/undertakeremergency",
+      "shortId": "undertakeremergency",
+      "branch": "civilian",
+      "name": "Undertaker Emergency",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 3,
+      "parentResearch": "minecolonies:civilian/remembrance",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_boots",
+          "name": "Iron Boots",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "graveyard",
+          "level": 2,
+          "label": "Graveyard Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/undertakerrun",
+          "level": 1,
+          "description": "Undertaker unlocks run ability",
+          "subtitle": "Teach Undertaker the ability to run towards graves"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/rails",
+      "shortId": "rails",
+      "branch": "civilian",
+      "name": "Rails",
+      "subtitle": "Research is progressing right on track.",
+      "researchLevel": 2,
+      "sortOrder": 4,
+      "parentResearch": "minecolonies:civilian/keen",
+      "costs": [
+        {
+          "itemId": "minecraft:rail",
+          "name": "Rail",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "deliveryman",
+          "level": 3,
+          "label": "Courier's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/railsunlock",
+          "level": 1,
+          "description": "Citizens use Rails"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/vines",
+      "shortId": "vines",
+      "branch": "civilian",
+      "name": "Aaaiooooiooo",
+      "subtitle": "Me Tarzan, you Jane.",
+      "researchLevel": 2,
+      "sortOrder": 5,
+      "parentResearch": "minecolonies:civilian/keen",
+      "costs": [
+        {
+          "itemId": "minecraft:vine",
+          "name": "Vine",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "residence",
+          "level": 3,
+          "label": "House Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/vinesunlock",
+          "level": 1,
+          "description": "Citizens can climb Vines"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/bookworm",
+      "shortId": "bookworm",
+      "branch": "civilian",
+      "name": "Bookworm",
+      "subtitle": "We all know the early bird gets the book!",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/morebooks",
+      "costs": [
+        {
+          "itemId": "minecraft:bookshelf",
+          "name": "Bookshelf",
+          "count": 6
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "school",
+          "level": 3,
+          "label": "School Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/teachingmultiplier",
+          "level": 2,
+          "description": "XP Gain When Studying +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/festival",
+      "shortId": "festival",
+      "branch": "civilian",
+      "name": "Festival",
+      "subtitle": "We Researchers may not be there, so don't look for us.",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/circus",
+      "costs": [
+        {
+          "itemId": "minecraft:cake",
+          "name": "Cake",
+          "count": 9
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 3,
+          "label": "Restaurant Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/happinessmultiplier",
+          "level": 2,
+          "description": "Citizen Happiness +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/gorger",
+      "shortId": "gorger",
+      "branch": "civilian",
+      "name": "Gorger",
+      "subtitle": "MORE!???",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/gourmand",
+      "costs": [
+        {
+          "itemId": "minecraft:cookie",
+          "name": "Cookie",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 3,
+          "label": "Restaurant Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/saturationmultiplier",
+          "level": 2,
+          "description": "Citizen Saturation Per Meal +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/hamlet",
+      "shortId": "hamlet",
+      "branch": "civilian",
+      "name": "Hamlet",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/outpost",
+      "costs": [
+        {
+          "itemId": "minecraft:cooked_beef",
+          "name": "Steak",
+          "count": 128
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "residence",
+          "level": 5,
+          "label": "House Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/citizencapaddition",
+          "level": 3,
+          "description": "Max Citizens to 100"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/healingcream",
+      "shortId": "healingcream",
+      "branch": "civilian",
+      "name": "Healing Cream",
+      "subtitle": "You missed a spot...",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/bandaid",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_carrot",
+          "name": "Golden Carrot",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 3,
+          "label": "Library Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/regenerationmultiplier",
+          "level": 2,
+          "description": "Citizen Regeneration +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/hormones",
+      "shortId": "hormones",
+      "branch": "civilian",
+      "name": "Hormones",
+      "subtitle": "These are safe, right?",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/nurture",
+      "costs": [
+        {
+          "itemId": "minecraft:cooked_chicken",
+          "name": "Cooked Chicken",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "school",
+          "level": 3,
+          "label": "School Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/growthmultiplier",
+          "level": 2,
+          "description": "Child Growth Rate +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/lifesaver",
+      "shortId": "lifesaver",
+      "branch": "civilian",
+      "name": "Lifesaver",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/firstaid2",
+      "costs": [
+        {
+          "itemId": "minecraft:hay_block",
+          "name": "Hay Bale",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 3,
+          "label": "Town Hall Lv 3 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healthaddition",
+          "level": 3,
+          "description": "Citizen HP +2"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/masks",
+      "shortId": "masks",
+      "branch": "civilian",
+      "name": "Masks",
+      "subtitle": "Solidarity",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/firstaid2",
+      "costs": [
+        {
+          "itemId": "minecraft:white_wool",
+          "name": "White Wool",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 3,
+          "label": "Library Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/masks",
+          "level": 1,
+          "description": "Reduce disease transmission"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/resilience",
+      "shortId": "resilience",
+      "branch": "civilian",
+      "name": "Resilience",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/resistance",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_apple",
+          "name": "Golden Apple",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 3,
+          "label": "Restaurant Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healingsaturationlimitaddition",
+          "level": 2,
+          "description": "Healing Saturation Min -0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/resurrectchance2",
+      "shortId": "resurrectchance2",
+      "branch": "civilian",
+      "name": "Resurrection Chance II",
+      "subtitle": "Dance around and wave your hands",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/resurrectchance1",
+      "costs": [
+        {
+          "itemId": "minecraft:chorus_fruit",
+          "name": "Chorus Fruit",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "graveyard",
+          "level": 5,
+          "label": "Graveyard Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/resurrectchanceaddition",
+          "level": 2,
+          "description": "Improve Resurrection Chance by +2%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/studious",
+      "shortId": "studious",
+      "branch": "civilian",
+      "name": "Studious",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/diligent",
+      "costs": [
+        {
+          "itemId": "minecraft:book",
+          "name": "Book",
+          "count": 12
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 3,
+          "label": "Library Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/levelingmultiplier",
+          "level": 2,
+          "description": "Citizen XP Growth +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/gravedecaybonus2",
+      "shortId": "gravedecaybonus2",
+      "branch": "civilian",
+      "name": "Grave Decay II",
+      "subtitle": "I don't want to leave yet!",
+      "researchLevel": 3,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:civilian/gravedecaybonus1",
+      "costs": [
+        {
+          "itemId": "minecraft:nether_wart_block",
+          "name": "Nether Wart Block",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "graveyard",
+          "level": 5,
+          "label": "Graveyard Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/gravedecaybonus",
+          "level": 2,
+          "description": "Citizen Graves Take 5 More Minutes to Decay"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/nightowl",
+      "shortId": "nightowl",
+      "branch": "civilian",
+      "name": "Night Owl",
+      "subtitle": "Overtime penalty rates need not apply.",
+      "researchLevel": 3,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:civilian/circus",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_carrot",
+          "name": "Golden Carrot",
+          "count": 25
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 2,
+          "label": "Library Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/workingdayhaddition",
+          "level": 1,
+          "description": "Citizen Work Day +1H"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/nimble",
+      "shortId": "nimble",
+      "branch": "civilian",
+      "name": "Nimble",
+      "subtitle": "Not that we get time to exercise. It must be the morning commute.",
+      "researchLevel": 3,
+      "sortOrder": 3,
+      "parentResearch": "minecolonies:civilian/haste",
+      "costs": [
+        {
+          "itemId": "minecraft:rabbit_foot",
+          "name": "Rabbit Foot",
+          "count": 4
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 3,
+          "label": "Town Hall Lv 3 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/walkingmultiplier",
+          "level": 2,
+          "description": "Citizen Walk Speed +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/agile",
+      "shortId": "agile",
+      "branch": "civilian",
+      "name": "Agile",
+      "subtitle": "So this is how it feels to be young again...",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/nimble",
+      "costs": [
+        {
+          "itemId": "minecraft:rabbit_foot",
+          "name": "Rabbit Foot",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 4,
+          "label": "Town Hall Lv 4 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/walkingmultiplier",
+          "level": 3,
+          "description": "Citizen Walk Speed +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/bachelor",
+      "shortId": "bachelor",
+      "branch": "civilian",
+      "name": "Bachelor",
+      "subtitle": "They now look like they know a lot, whether they do or not.",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/bookworm",
+      "costs": [
+        {
+          "itemId": "minecraft:bookshelf",
+          "name": "Bookshelf",
+          "count": 12
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 3,
+          "label": "Library Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/teachingmultiplier",
+          "level": 3,
+          "description": "XP Gain When Studying +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/bandages",
+      "shortId": "bandages",
+      "branch": "civilian",
+      "name": "Bandages",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/healingcream",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_carrot",
+          "name": "Golden Carrot",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 4,
+          "label": "Library Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/regenerationmultiplier",
+          "level": 3,
+          "description": "Citizen Regeneration +25%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/lifesaver2",
+      "shortId": "lifesaver2",
+      "branch": "civilian",
+      "name": "Lifesaver II",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/lifesaver",
+      "costs": [
+        {
+          "itemId": "minecraft:hay_block",
+          "name": "Hay Bale",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 4,
+          "label": "Town Hall Lv 4 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healthaddition",
+          "level": 4,
+          "description": "Citizen HP +2"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/puberty",
+      "shortId": "puberty",
+      "branch": "civilian",
+      "name": "Puberty",
+      "subtitle": "My voice sounds weird...",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/hormones",
+      "costs": [
+        {
+          "itemId": "minecraft:cooked_chicken",
+          "name": "Cooked Chicken",
+          "count": 128
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 3,
+          "label": "Library Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/growthmultiplier",
+          "level": 3,
+          "description": "Child Growth Rate +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/raisingthedead",
+      "shortId": "raisingthedead",
+      "branch": "civilian",
+      "name": "Raising The Dead",
+      "subtitle": "Magic totems are for more than just looks",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/resurrectchance2",
+      "costs": [
+        {
+          "itemId": "minecraft:totem_of_undying",
+          "name": "Totem of Undying",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "graveyard",
+          "level": 5,
+          "label": "Graveyard Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/usetotemunlock",
+          "level": 1,
+          "description": "Undertaker gains the ability to use Totems of Undying to assist in Resurrection"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/scholarly",
+      "shortId": "scholarly",
+      "branch": "civilian",
+      "name": "Scholarly",
+      "subtitle": "Homework for the next decade... check!",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/studious",
+      "costs": [
+        {
+          "itemId": "minecraft:book",
+          "name": "Book",
+          "count": 24
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 4,
+          "label": "Library Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/levelingmultiplier",
+          "level": 3,
+          "description": "Citizen XP Growth +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/spectacle",
+      "shortId": "spectacle",
+      "branch": "civilian",
+      "name": "Spectacle",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/festival",
+      "costs": [
+        {
+          "itemId": "minecraft:cake",
+          "name": "Cake",
+          "count": 18
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 4,
+          "label": "Restaurant Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/happinessmultiplier",
+          "level": 3,
+          "description": "Citizen Happiness +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/stuffer",
+      "shortId": "stuffer",
+      "branch": "civilian",
+      "name": "Stuffer",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/gorger",
+      "costs": [
+        {
+          "itemId": "minecraft:cookie",
+          "name": "Cookie",
+          "count": 128
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 4,
+          "label": "Restaurant Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/saturationmultiplier",
+          "level": 3,
+          "description": "Citizen Saturation Per Meal +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/vaccines",
+      "shortId": "vaccines",
+      "branch": "civilian",
+      "name": "Vaccines",
+      "subtitle": "Obvious Measures",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/masks",
+      "costs": [
+        {
+          "itemId": "minecraft:egg",
+          "name": "Egg",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "hospital",
+          "level": 3,
+          "label": "Hospital Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/vaccines",
+          "level": 1,
+          "description": "Citizens are immune for longer after treatment"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/village",
+      "shortId": "village",
+      "branch": "civilian",
+      "name": "Village",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/hamlet",
+      "costs": [
+        {
+          "itemId": "minecraft:cooked_beef",
+          "name": "Steak",
+          "count": 256
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 4,
+          "label": "Town Hall Lv 4 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/citizencapaddition",
+          "level": 4,
+          "description": "Max Citizens to 150"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/vitality",
+      "shortId": "vitality",
+      "branch": "civilian",
+      "name": "Vitality",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/resilience",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_apple",
+          "name": "Golden Apple",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 4,
+          "label": "Restaurant Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healingsaturationlimitaddition",
+          "level": 3,
+          "description": "Healing Saturation Min -0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/nightowl2",
+      "shortId": "nightowl2",
+      "branch": "civilian",
+      "name": "Night Owl II",
+      "subtitle": "Got any coffee?",
+      "researchLevel": 4,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:civilian/nightowl",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_carrot",
+          "name": "Golden Carrot",
+          "count": 75
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 3,
+          "label": "Town Hall Lv 3 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/workingdayhaddition",
+          "level": 2,
+          "description": "Citizen Work Day +1H"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/city",
+      "shortId": "city",
+      "branch": "civilian",
+      "name": "City",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/village",
+      "costs": [
+        {
+          "itemId": "minecraft:cooked_beef",
+          "name": "Steak",
+          "count": 512
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 5,
+          "label": "Town Hall Lv 5 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/citizencapaddition",
+          "level": 5,
+          "description": "Max Citizens to 500"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/compress",
+      "shortId": "compress",
+      "branch": "civilian",
+      "name": "Compress",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/bandages",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_carrot",
+          "name": "Golden Carrot",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 5,
+          "label": "Library Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/regenerationmultiplier",
+          "level": 4,
+          "description": "Citizen Regeneration +50%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/epicure",
+      "shortId": "epicure",
+      "branch": "civilian",
+      "name": "Epicure",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/stuffer",
+      "costs": [
+        {
+          "itemId": "minecraft:cookie",
+          "name": "Cookie",
+          "count": 256
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 5,
+          "label": "Restaurant Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/saturationmultiplier",
+          "level": 4,
+          "description": "Citizen Saturation Per Meal +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/fortitude",
+      "shortId": "fortitude",
+      "branch": "civilian",
+      "name": "Fortitude",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/vitality",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_apple",
+          "name": "Golden Apple",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 5,
+          "label": "Restaurant Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healingsaturationlimitaddition",
+          "level": 4,
+          "description": "Healing Saturation Min -0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/growth",
+      "shortId": "growth",
+      "branch": "civilian",
+      "name": "Growth",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/puberty",
+      "costs": [
+        {
+          "itemId": "minecraft:cooked_chicken",
+          "name": "Cooked Chicken",
+          "count": 256
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 5,
+          "label": "Library Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/growthmultiplier",
+          "level": 4,
+          "description": "Child Growth Rate +25%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/guardianangel",
+      "shortId": "guardianangel",
+      "branch": "civilian",
+      "name": "Guardian Angel",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/lifesaver2",
+      "costs": [
+        {
+          "itemId": "minecraft:hay_block",
+          "name": "Hay Bale",
+          "count": 128
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 5,
+          "label": "Town Hall Lv 5 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healthaddition",
+          "level": 5,
+          "description": "Citizen HP +2"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/master",
+      "shortId": "master",
+      "branch": "civilian",
+      "name": "Master",
+      "subtitle": "At least they get a fancy title this time.",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/bachelor",
+      "costs": [
+        {
+          "itemId": "minecraft:bookshelf",
+          "name": "Bookshelf",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 5,
+          "label": "Library Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/teachingmultiplier",
+          "level": 4,
+          "description": "XP Gain When Studying +25%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/opera",
+      "shortId": "opera",
+      "branch": "civilian",
+      "name": "Opera",
+      "subtitle": "Ear plugs not included.",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/spectacle",
+      "costs": [
+        {
+          "itemId": "minecraft:cake",
+          "name": "Cake",
+          "count": 27
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "cook",
+          "level": 5,
+          "label": "Restaurant Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/happinessmultiplier",
+          "level": 4,
+          "description": "Citizen Happiness +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/reflective",
+      "shortId": "reflective",
+      "branch": "civilian",
+      "name": "Reflective",
+      "subtitle": "Let me think about that for a moment.",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/scholarly",
+      "costs": [
+        {
+          "itemId": "minecraft:book",
+          "name": "Book",
+          "count": 48
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 5,
+          "label": "Library Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/levelingmultiplier",
+          "level": 4,
+          "description": "Citizen XP Growth +25%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/swift",
+      "shortId": "swift",
+      "branch": "civilian",
+      "name": "Swift",
+      "subtitle": "They'll never see me coming.",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/agile",
+      "costs": [
+        {
+          "itemId": "minecraft:rabbit_foot",
+          "name": "Rabbit Foot",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 5,
+          "label": "Town Hall Lv 5 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/walkingmultiplier",
+          "level": 4,
+          "description": "Citizen Walk Speed +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/academic",
+      "shortId": "academic",
+      "branch": "civilian",
+      "name": "Academic",
+      "subtitle": "Think about what you thought when you thought of what you will think now.",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/reflective",
+      "costs": [
+        {
+          "itemId": "minecraft:book",
+          "name": "Book",
+          "count": 128
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/levelingmultiplier",
+          "level": 5,
+          "description": "Citizen XP Growth +50%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/athlete",
+      "shortId": "athlete",
+      "branch": "civilian",
+      "name": "Athlete",
+      "subtitle": "Try thinking as fast as your feet now!",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/swift",
+      "costs": [
+        {
+          "itemId": "minecraft:rabbit_foot",
+          "name": "Rabbit Foot",
+          "count": 64
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/walkingmultiplier",
+          "level": 5,
+          "description": "Citizen Walk Speed +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/beanstalk",
+      "shortId": "beanstalk",
+      "branch": "civilian",
+      "name": "Beanstalk",
+      "subtitle": "That's one heck of a growth spurt!",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/growth",
+      "costs": [
+        {
+          "itemId": "minecraft:cooked_chicken",
+          "name": "Cooked Chicken",
+          "count": 512
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/growthmultiplier",
+          "level": 5,
+          "description": "Child Growth Rate +50%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/cast",
+      "shortId": "cast",
+      "branch": "civilian",
+      "name": "Cast",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/compress",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_carrot",
+          "name": "Golden Carrot",
+          "count": 64
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/regenerationmultiplier",
+          "level": 5,
+          "description": "Citizen Regeneration +100%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/glutton",
+      "shortId": "glutton",
+      "branch": "civilian",
+      "name": "Glutton",
+      "subtitle": "I think I'm finally satisfied... so what's for next course?",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/epicure",
+      "costs": [
+        {
+          "itemId": "minecraft:cookie",
+          "name": "Cookie",
+          "count": 512
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/saturationmultiplier",
+          "level": 5,
+          "description": "Citizen Saturation Per Meal +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/guardianangel2",
+      "shortId": "guardianangel2",
+      "branch": "civilian",
+      "name": "Guardian Angel II",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/guardianangel",
+      "costs": [
+        {
+          "itemId": "minecraft:hay_block",
+          "name": "Hay Bale",
+          "count": 256
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healthaddition",
+          "level": 6,
+          "description": "Citizen HP +10"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/indefatigability",
+      "shortId": "indefatigability",
+      "branch": "civilian",
+      "name": "Indefatigability",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/fortitude",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_apple",
+          "name": "Golden Apple",
+          "count": 64
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/healingsaturationlimitaddition",
+          "level": 5,
+          "description": "Healing Saturation Min -3"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/phd",
+      "shortId": "phd",
+      "branch": "civilian",
+      "name": "PhD",
+      "subtitle": "Not that sort of doctor.",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/master",
+      "costs": [
+        {
+          "itemId": "minecraft:bookshelf",
+          "name": "Bookshelf",
+          "count": 64
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/teachingmultiplier",
+          "level": 5,
+          "description": "XP Gain When Studying +50%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/theater",
+      "shortId": "theater",
+      "branch": "civilian",
+      "name": "Theater",
+      "subtitle": "Oh don't be so dramatic!",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:civilian/opera",
+      "costs": [
+        {
+          "itemId": "minecraft:enchanted_golden_apple",
+          "name": "Enchanted Golden Apple",
+          "count": 16
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/happinessmultiplier",
+          "level": 5,
+          "description": "Citizen Happiness +30%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/accuracy",
+      "shortId": "accuracy",
+      "branch": "combat",
+      "name": "Accuracy",
+      "subtitle": null,
+      "researchLevel": 1,
+      "sortOrder": 1,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 1,
+          "label": "Guard Tower Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/guardcrit",
+          "level": 1,
+          "description": "Guards have a chance to score critical hits"
+        }
+      ],
+      "exclusiveChildResearch": true
+    },
+    {
+      "id": "minecolonies:combat/tactictraining",
+      "shortId": "tactictraining",
+      "branch": "combat",
+      "name": "Tactic Training",
+      "subtitle": null,
+      "researchLevel": 1,
+      "sortOrder": 2,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 3
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 3,
+          "label": "Guard Tower Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutbarracks",
+          "level": 1,
+          "description": "Unlocks Barracks"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/avoidance",
+      "shortId": "avoidance",
+      "branch": "combat",
+      "name": "Avoidance",
+      "subtitle": null,
+      "researchLevel": 1,
+      "sortOrder": 3,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 3
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 3,
+          "label": "Guard Tower Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/shieldusageunlock",
+          "level": 1,
+          "description": "Knights Unlock Shield Use"
+        }
+      ],
+      "exclusiveChildResearch": true
+    },
+    {
+      "id": "minecolonies:combat/improvedleather",
+      "shortId": "improvedleather",
+      "branch": "combat",
+      "name": "Improved Leather",
+      "subtitle": "Becoming more like the real thing every day.",
+      "researchLevel": 1,
+      "sortOrder": 4,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:leather",
+          "name": "Leather",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 1,
+          "label": "Town Hall Lv 1 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/armordurabilitymultiplier",
+          "level": 1,
+          "description": "Guard Armor +10% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/taunt",
+      "shortId": "taunt",
+      "branch": "combat",
+      "name": "Taunt",
+      "subtitle": "Your mother was a hamster and your father smelt of elderberries!",
+      "researchLevel": 1,
+      "sortOrder": 5,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:rotten_flesh",
+          "name": "Rotten Flesh",
+          "count": 8
+        },
+        {
+          "itemId": "minecraft:bone",
+          "name": "Bone",
+          "count": 8
+        },
+        {
+          "itemId": "minecraft:spider_eye",
+          "name": "Spider Eye",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 1,
+          "label": "Guard Tower Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/knighttauntmobsunlock",
+          "level": 1,
+          "description": "Knights Force Mobs to Target Them"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/arrowuse",
+      "shortId": "arrowuse",
+      "branch": "combat",
+      "name": "Consume Arrows",
+      "subtitle": "They work better with ammo.",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/taunt",
+      "costs": [
+        {
+          "itemId": "minecraft:arrow",
+          "name": "Arrow",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 2,
+          "label": "Guard Tower Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/consumearrowsunlock",
+          "level": 1,
+          "description": "Archers Use Arrows For +2 Damage"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/boiledleather",
+      "shortId": "boiledleather",
+      "branch": "combat",
+      "name": "Boiled Leather",
+      "subtitle": "Extra leathery!",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/improvedleather",
+      "costs": [
+        {
+          "itemId": "minecraft:leather",
+          "name": "Leather",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 2,
+          "label": "Town Hall Lv 2 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/armordurabilitymultiplier",
+          "level": 2,
+          "description": "Guard Armor +10% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/coffee",
+      "shortId": "coffee",
+      "branch": "combat",
+      "name": "Coffee",
+      "subtitle": "Keeps guards awake",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/tactictraining",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_carrot",
+          "name": "Golden Carrot",
+          "count": 4
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/sleeplessmultiplier",
+          "level": 1,
+          "description": "Guards Need Less Sleep"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/improvedswords",
+      "shortId": "improvedswords",
+      "branch": "combat",
+      "name": "Improved Swords",
+      "subtitle": "Pointy end goes into the zombie.",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/tactictraining",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 6
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "barracks",
+          "level": 3,
+          "label": "Barracks Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutcombatacademy",
+          "level": 1,
+          "description": "Unlocks Combat Academy"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/mountedcombat",
+      "shortId": "mountedcombat",
+      "branch": "combat",
+      "name": "Mounted Combat",
+      "subtitle": "Not just two empty halves of coconut.",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/tactictraining",
+      "costs": [
+        {
+          "itemId": "minecraft:saddle",
+          "name": "Saddle",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:lead",
+          "name": "Lead",
+          "count": 1
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutstable",
+          "level": 1,
+          "description": "Unlocks Stable"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/parry",
+      "shortId": "parry",
+      "branch": "combat",
+      "name": "Parry",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/avoidance",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "smeltery",
+          "level": 1,
+          "label": "Smeltery Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/meleearmormultiplier",
+          "level": 1,
+          "description": "Knights Armor +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/quickdraw",
+      "shortId": "quickdraw",
+      "branch": "combat",
+      "name": "Quick Draw",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/accuracy",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 2
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "barracks",
+          "level": 3,
+          "label": "Barracks Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/meleedamageaddition",
+          "level": 1,
+          "description": "Knight Damage +0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/dodge",
+      "shortId": "dodge",
+      "branch": "combat",
+      "name": "Dodge",
+      "subtitle": "If you can dodge a hammer...",
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:combat/avoidance",
+      "costs": [
+        {
+          "itemId": "minecraft:leather",
+          "name": "Leather",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "smeltery",
+          "level": 1,
+          "label": "Smeltery Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/archerarmormultiplier",
+          "level": 1,
+          "description": "Archer Armor +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/improvedbows",
+      "shortId": "improvedbows",
+      "branch": "combat",
+      "name": "Improved Bows",
+      "subtitle": "How far back can this bend before snapping?",
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:combat/tactictraining",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 6
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "barracks",
+          "level": 3,
+          "label": "Barracks Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutarchery",
+          "level": 1,
+          "description": "Unlocks Archery"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/preciseshot",
+      "shortId": "preciseshot",
+      "branch": "combat",
+      "name": "Precise Shot",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:combat/accuracy",
+      "costs": [
+        {
+          "itemId": "minecraft:flint",
+          "name": "Flint",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "barracks",
+          "level": 3,
+          "label": "Barracks Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/archerdamageaddition",
+          "level": 1,
+          "description": "Archer Damage +0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/regeneration",
+      "shortId": "regeneration",
+      "branch": "combat",
+      "name": "Regeneration",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:combat/improvedleather",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 2,
+          "label": "Guard Tower Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/retreatunlock",
+          "level": 1,
+          "description": "Guards Flee Under 20% HP"
+        }
+      ],
+      "exclusiveChildResearch": true
+    },
+    {
+      "id": "minecolonies:combat/arrowpierce",
+      "shortId": "arrowpierce",
+      "branch": "combat",
+      "name": "Arrow Piercing",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/arrowuse",
+      "costs": [
+        {
+          "itemId": "minecraft:arrow",
+          "name": "Arrow",
+          "count": 64
+        },
+        {
+          "itemId": "minecraft:redstone",
+          "name": "Redstone Dust",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "archery",
+          "level": 1,
+          "label": "Archery Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/piercingarrowsunlock",
+          "level": 1,
+          "description": "Archers Gain Piercing II"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/barding",
+      "shortId": "barding",
+      "branch": "combat",
+      "name": "Barding",
+      "subtitle": "Like a tank with legs...",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/mountedcombat",
+      "costs": [
+        {
+          "itemId": "minecraft:leather_horse_armor",
+          "name": "Leather Horse Armor",
+          "count": 8
+        },
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 5
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "stable",
+          "level": 3,
+          "label": "Stable Lv 3"
+        },
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 3,
+          "label": "Blacksmith's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/mountarmor",
+          "level": 1,
+          "description": "Mount Armor +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/druidpotion",
+      "shortId": "druidpotion",
+      "branch": "combat",
+      "name": "Panoramix",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/arrowuse",
+      "costs": [
+        {
+          "itemId": "minecolonies:mistletoe",
+          "name": "Mistletoe",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "barracks",
+          "level": 3,
+          "label": "Barracks Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/consumepotions",
+          "level": 1,
+          "description": "Druids request Magic Potions to unlock new Abilities"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/feint",
+      "shortId": "feint",
+      "branch": "combat",
+      "name": "Feint",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/regeneration",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 4,
+          "label": "Guard Tower Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/fleeingdamagemultiplier",
+          "level": 1,
+          "description": "Guards Take -20% Damage When Fleeing"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/improveddodge",
+      "shortId": "improveddodge",
+      "branch": "combat",
+      "name": "Improved Dodge",
+      "subtitle": "Dip",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/dodge",
+      "costs": [
+        {
+          "itemId": "minecraft:leather",
+          "name": "Leather",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "archery",
+          "level": 1,
+          "label": "Archery Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/archerarmormultiplier",
+          "level": 2,
+          "description": "Archer Armor +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/ironskin",
+      "shortId": "ironskin",
+      "branch": "combat",
+      "name": "Iron Skin",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/boiledleather",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 3,
+          "label": "Town Hall Lv 3 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/armordurabilitymultiplier",
+          "level": 3,
+          "description": "Guard Armor +10% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/ivermectin",
+      "shortId": "ivermectin",
+      "branch": "combat",
+      "name": "Ivermectin",
+      "subtitle": "Just worm-free horses, despite what some may say...",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/mountedcombat",
+      "costs": [
+        {
+          "itemId": "minecraft:red_mushroom",
+          "name": "Red Mushroom",
+          "count": 8
+        },
+        {
+          "itemId": "minecraft:warped_fungus",
+          "name": "Warped Fungus",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "stable",
+          "level": 2,
+          "label": "Stable Lv 2"
+        },
+        {
+          "type": "building",
+          "building": "hospital",
+          "level": 2,
+          "label": "Hospital Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/mounthealth",
+          "level": 1,
+          "description": "Mount Health +20%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/penetratingshot",
+      "shortId": "penetratingshot",
+      "branch": "combat",
+      "name": "Penetrating Shot",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/preciseshot",
+      "costs": [
+        {
+          "itemId": "minecraft:flint",
+          "name": "Flint",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "archery",
+          "level": 3,
+          "label": "Archery Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/archerdamageaddition",
+          "level": 2,
+          "description": "Archer Damage +0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/powerattack",
+      "shortId": "powerattack",
+      "branch": "combat",
+      "name": "Power Attack",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/quickdraw",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 4
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "combatacademy",
+          "level": 3,
+          "label": "Combat Academy Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/meleedamageaddition",
+          "level": 2,
+          "description": "Knight Damage +0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/riposte",
+      "shortId": "riposte",
+      "branch": "combat",
+      "name": "Riposte",
+      "subtitle": "Oh yeah? Well, I, uh, um...",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/parry",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "combatacademy",
+          "level": 1,
+          "label": "Combat Academy Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/meleearmormultiplier",
+          "level": 2,
+          "description": "Knights Armor +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/slicedanddecided",
+      "shortId": "slicedanddecided",
+      "branch": "combat",
+      "name": "Sliced and Diced!",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/improvedswords",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond_axe",
+          "name": "Diamond Axe",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "combatacademy",
+          "level": 3,
+          "label": "Combat Academy Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/huscarl",
+          "level": 1,
+          "description": "Unlocks Huscarl as a new Guard Type (Axe)."
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/squiretraining",
+      "shortId": "squiretraining",
+      "branch": "combat",
+      "name": "Squire Training",
+      "subtitle": "First lesson: how to mop the floors.",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/improvedswords",
+      "costs": [
+        {
+          "itemId": "minecraft:shield",
+          "name": "Shield",
+          "count": 4
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "combatacademy",
+          "level": 3,
+          "label": "Combat Academy Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockattacksmultiplier",
+          "level": 1,
+          "description": "Knight Shield Blocking Chance +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/thathitthemark",
+      "shortId": "thathitthemark",
+      "branch": "combat",
+      "name": "That hit the mark!",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/improvedbows",
+      "costs": [
+        {
+          "itemId": "minecraft:crossbow",
+          "name": "Crossbow",
+          "count": 5
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "archery",
+          "level": 3,
+          "label": "Archery Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/marksman",
+          "level": 1,
+          "description": "Unlocks Marksman as a new Guard Type (Crossbow)."
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/trickshot",
+      "shortId": "trickshot",
+      "branch": "combat",
+      "name": "Trick Shot",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/improvedbows",
+      "costs": [
+        {
+          "itemId": "minecraft:bow",
+          "name": "Bow",
+          "count": 5
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "archery",
+          "level": 3,
+          "label": "Archery Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/doublearrowsmultiplier",
+          "level": 1,
+          "description": "Archer Multishot +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/avoid",
+      "shortId": "avoid",
+      "branch": "combat",
+      "name": "Avoid",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:combat/regeneration",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 4,
+          "label": "Guard Tower Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/fleeingspeedaddition",
+          "level": 1,
+          "description": "Fleeing Guards Gain Swiftness 0"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/cleave",
+      "shortId": "cleave",
+      "branch": "combat",
+      "name": "Cleave",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/powerattack",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 10,
+          "label": "Guard Tower Lv 10"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/meleedamageaddition",
+          "level": 3,
+          "description": "Knight Damage +0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/duelist",
+      "shortId": "duelist",
+      "branch": "combat",
+      "name": "Duelist",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/riposte",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "smeltery",
+          "level": 3,
+          "label": "Smeltery Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/meleearmormultiplier",
+          "level": 3,
+          "description": "Knights Armor +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/evade",
+      "shortId": "evade",
+      "branch": "combat",
+      "name": "Evade",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/avoid",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 8,
+          "label": "Guard Tower Lv 8"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/fleeingspeedaddition",
+          "level": 2,
+          "description": "Fleeing Guards Gain Swiftness 1"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/evasion",
+      "shortId": "evasion",
+      "branch": "combat",
+      "name": "Evasion",
+      "subtitle": "\"Duck!\" \"No, that's a goose.\"",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/improveddodge",
+      "costs": [
+        {
+          "itemId": "minecraft:leather",
+          "name": "Leather",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "smeltery",
+          "level": 3,
+          "label": "Smeltery Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/archerarmormultiplier",
+          "level": 3,
+          "description": "Archer Armor +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/fear",
+      "shortId": "fear",
+      "branch": "combat",
+      "name": "Fear",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/feint",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 8,
+          "label": "Guard Tower Lv 8"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/fleeingdamagemultiplier",
+          "level": 2,
+          "description": "Guards Take -10% Damage When Fleeing"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/healthdiet",
+      "shortId": "healthdiet",
+      "branch": "combat",
+      "name": "Healthy Diet",
+      "subtitle": "Sugar cubes are beneath them.",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/ivermectin",
+      "costs": [
+        {
+          "itemId": "minecraft:hay_block",
+          "name": "Hay Bale",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:apple",
+          "name": "Apple",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "stable",
+          "level": 3,
+          "label": "Stable Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/mounthealth",
+          "level": 2,
+          "description": "Mount Health +20%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/improvedbarding",
+      "shortId": "improvedbarding",
+      "branch": "combat",
+      "name": "Improved Barding",
+      "subtitle": "Tougher than it looks...",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/barding",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_horse_armor",
+          "name": "Iron Horse Armor",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:gold_ingot",
+          "name": "Gold Ingot",
+          "count": 5
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "stable",
+          "level": 4,
+          "label": "Stable Lv 4"
+        },
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 4,
+          "label": "Blacksmith's Hut Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/mountarmor",
+          "level": 2,
+          "description": "Mount Armor +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/ironarmor",
+      "shortId": "ironarmor",
+      "branch": "combat",
+      "name": "Iron Armor",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/ironskin",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 4,
+          "label": "Town Hall Lv 4 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/armordurabilitymultiplier",
+          "level": 4,
+          "description": "Guard Armor +10% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/knighttraining",
+      "shortId": "knighttraining",
+      "branch": "combat",
+      "name": "Knight Training",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/squiretraining",
+      "costs": [
+        {
+          "itemId": "minecraft:shield",
+          "name": "Shield",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "combatacademy",
+          "level": 4,
+          "label": "Combat Academy Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockattacksmultiplier",
+          "level": 2,
+          "description": "Knight Shield Blocking Chance +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/multishot",
+      "shortId": "multishot",
+      "branch": "combat",
+      "name": "Multishot",
+      "subtitle": "Known side effects include double vision double vision.",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/trickshot",
+      "costs": [
+        {
+          "itemId": "minecraft:bow",
+          "name": "Bow",
+          "count": 9
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "archery",
+          "level": 4,
+          "label": "Archery Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/doublearrowsmultiplier",
+          "level": 2,
+          "description": "Archer Multishot +5%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/piercingshot",
+      "shortId": "piercingshot",
+      "branch": "combat",
+      "name": "Piercing Shot",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/penetratingshot",
+      "costs": [
+        {
+          "itemId": "minecraft:flint",
+          "name": "Flint",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 10,
+          "label": "Guard Tower Lv 10"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/archerdamageaddition",
+          "level": 3,
+          "description": "Archer Damage +0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/telescope",
+      "shortId": "telescope",
+      "branch": "combat",
+      "name": "Telescope",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/ironskin",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "barracks",
+          "level": 3,
+          "label": "Barracks Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/telescope",
+          "level": 1,
+          "description": "Farther rallying banner range"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/whirlwind",
+      "shortId": "whirlwind",
+      "branch": "combat",
+      "name": "Whirlwind",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/arrowpierce",
+      "costs": [
+        {
+          "itemId": "minecraft:redstone",
+          "name": "Redstone Dust",
+          "count": 64
+        },
+        {
+          "itemId": "minecraft:gold_ingot",
+          "name": "Gold Ingot",
+          "count": 64
+        },
+        {
+          "itemId": "minecraft:lapis_lazuli",
+          "name": "Lapis Lazuli",
+          "count": 128
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "barracks",
+          "level": 4,
+          "label": "Barracks Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/whirlwindabilityunlock",
+          "level": 1,
+          "description": "Knights Learn Special Attack That Damages and Knocks Back Nearby Enemies"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/advancedbarding",
+      "shortId": "advancedbarding",
+      "branch": "combat",
+      "name": "Advanced Barding",
+      "subtitle": "I laugh at your swords...",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/improvedbarding",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_horse_armor",
+          "name": "Golden Horse Armor",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 5
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "stable",
+          "level": 5,
+          "label": "Stable Lv 5"
+        },
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 5,
+          "label": "Blacksmith's Hut Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/mountarmor",
+          "level": 3,
+          "description": "Mount Armor +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/captaintraining",
+      "shortId": "captaintraining",
+      "branch": "combat",
+      "name": "Captain Training",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/knighttraining",
+      "costs": [
+        {
+          "itemId": "minecraft:shield",
+          "name": "Shield",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "combatacademy",
+          "level": 5,
+          "label": "Combat Academy Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockattacksmultiplier",
+          "level": 3,
+          "description": "Knight Shield Blocking Chance +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/exerciseregimen",
+      "shortId": "exerciseregimen",
+      "branch": "combat",
+      "name": "Exercise Regimen",
+      "subtitle": "War horse, warhead...",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/healthdiet",
+      "costs": [
+        {
+          "itemId": "minecraft:golden_apple",
+          "name": "Golden Apple",
+          "count": 4
+        },
+        {
+          "itemId": "minecraft:golden_carrot",
+          "name": "Golden Carrot",
+          "count": 4
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "stable",
+          "level": 4,
+          "label": "Stable Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/mounthealth",
+          "level": 3,
+          "description": "Mount Health +20%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/flee",
+      "shortId": "flee",
+      "branch": "combat",
+      "name": "Flee",
+      "subtitle": "Sometimes it's better just to run.",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/evade",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 12,
+          "label": "Guard Tower Lv 12"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/fleeingspeedaddition",
+          "level": 3,
+          "description": "Fleeing Guards Gain Swiftness 2"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/improvedevasion",
+      "shortId": "improvedevasion",
+      "branch": "combat",
+      "name": "Improved Evasion",
+      "subtitle": "Dive",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/evasion",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "archery",
+          "level": 5,
+          "label": "Archery Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/archerarmormultiplier",
+          "level": 4,
+          "description": "Archer Armor +25%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/mightycleave",
+      "shortId": "mightycleave",
+      "branch": "combat",
+      "name": "Mighty Cleave",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/cleave",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "barracks",
+          "level": 5,
+          "label": "Barracks Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/meleedamageaddition",
+          "level": 4,
+          "description": "Knight Damage +0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/provost",
+      "shortId": "provost",
+      "branch": "combat",
+      "name": "Provost",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/duelist",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "combatacademy",
+          "level": 5,
+          "label": "Combat Academy Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/meleearmormultiplier",
+          "level": 4,
+          "description": "Knights Armor +25%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/rapidshot",
+      "shortId": "rapidshot",
+      "branch": "combat",
+      "name": "Rapid Shot",
+      "subtitle": "Please leave the bow with more than you brought in.",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/multishot",
+      "costs": [
+        {
+          "itemId": "minecraft:bow",
+          "name": "Bow",
+          "count": 18
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "archery",
+          "level": 5,
+          "label": "Archery Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/doublearrowsmultiplier",
+          "level": 3,
+          "description": "Archer Multishot +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/retreat",
+      "shortId": "retreat",
+      "branch": "combat",
+      "name": "Retreat",
+      "subtitle": "For strategic purposes, I assure you.",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/fear",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "guardtower",
+          "level": 12,
+          "label": "Guard Tower Lv 12"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/fleeingdamagemultiplier",
+          "level": 3,
+          "description": "Guards Take -10% Damage When Fleeing"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/standard",
+      "shortId": "standard",
+      "branch": "combat",
+      "name": "Standard",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/telescope",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "barracks",
+          "level": 4,
+          "label": "Barracks Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/standard",
+          "level": 1,
+          "description": "Place Rallying Banner at location"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/steelarmor",
+      "shortId": "steelarmor",
+      "branch": "combat",
+      "name": "Steel Armor",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/ironarmor",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "townhall",
+          "level": 5,
+          "label": "Town Hall Lv 5 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/armordurabilitymultiplier",
+          "level": 5,
+          "description": "Guard Armor +10% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/woundingshot",
+      "shortId": "woundingshot",
+      "branch": "combat",
+      "name": "Wounding Shot",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/piercingshot",
+      "costs": [
+        {
+          "itemId": "minecraft:flint",
+          "name": "Flint",
+          "count": 128
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "barracks",
+          "level": 5,
+          "label": "Barracks Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/archerdamageaddition",
+          "level": 4,
+          "description": "Archer Damage +0.5"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/platearmor",
+      "shortId": "platearmor",
+      "branch": "combat",
+      "name": "Plate Armor",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:combat/ironarmor",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "blacksmith",
+          "level": 4,
+          "label": "Blacksmith's Hut Lv 4 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/platearmorunlock",
+          "level": 1,
+          "description": "Blacksmith Learns Plate Armor Recipes"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/agilearcher",
+      "shortId": "agilearcher",
+      "branch": "combat",
+      "name": "Agile Archer",
+      "subtitle": "Dodge... Again!",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/improvedevasion",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 64
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/archerarmormultiplier",
+          "level": 5,
+          "description": "Archer Armor +50%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/bucephalus",
+      "shortId": "bucephalus",
+      "branch": "combat",
+      "name": "Bucephalus",
+      "subtitle": "They will go down in history.",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/exerciseregimen",
+      "costs": [
+        {
+          "itemId": "minecraft:nether_star",
+          "name": "Nether Star",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:black_banner",
+          "name": "Black Banner",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "stable",
+          "level": 5,
+          "label": "Stable Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/mounthealth",
+          "level": 4,
+          "description": "Mount Health +20%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/captainoftheguard",
+      "shortId": "captainoftheguard",
+      "branch": "combat",
+      "name": "Captain of the Guard",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/captaintraining",
+      "costs": [
+        {
+          "itemId": "minecraft:shield",
+          "name": "Shield",
+          "count": 27
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockattacksmultiplier",
+          "level": 4,
+          "description": "Knight Shield Blocking Chance +25%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/deadlyaim",
+      "shortId": "deadlyaim",
+      "branch": "combat",
+      "name": "Deadly Aim",
+      "subtitle": "Just don't aim at me!",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/woundingshot",
+      "costs": [
+        {
+          "itemId": "minecraft:flint",
+          "name": "Flint",
+          "count": 256
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/archerdamageaddition",
+          "level": 5,
+          "description": "Archer Damage +2"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/diamondskin",
+      "shortId": "diamondskin",
+      "branch": "combat",
+      "name": "Diamond Skin",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/steelarmor",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 64
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/armordurabilitymultiplier",
+          "level": 6,
+          "description": "Guard Armor +50% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/fullretreat",
+      "shortId": "fullretreat",
+      "branch": "combat",
+      "name": "Full Retreat",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/retreat",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 64
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/fleeingdamagemultiplier",
+          "level": 4,
+          "description": "Guards Take -35% Damage When Fleeing"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/hotfoot",
+      "shortId": "hotfoot",
+      "branch": "combat",
+      "name": "Hotfoot",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/flee",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 64
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/fleeingspeedaddition",
+          "level": 4,
+          "description": "Fleeing Guards Gain Swiftness 3"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/masterbarding",
+      "shortId": "masterbarding",
+      "branch": "combat",
+      "name": "Master Barding",
+      "subtitle": "Is this... mithril?",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/advancedbarding",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond_horse_armor",
+          "name": "Diamond Horse Armor",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:netherite_ingot",
+          "name": "Netherite Ingot",
+          "count": 5
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "stable",
+          "level": 5,
+          "label": "Stable Lv 5"
+        },
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 5,
+          "label": "Blacksmith's Hut Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/mountarmor",
+          "level": 4,
+          "description": "Mount Armor +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/masterbowman",
+      "shortId": "masterbowman",
+      "branch": "combat",
+      "name": "Master Bowman",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/rapidshot",
+      "costs": [
+        {
+          "itemId": "minecraft:bow",
+          "name": "Bow",
+          "count": 27
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/doublearrowsmultiplier",
+          "level": 4,
+          "description": "Archer Multishot +25%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/masterswordsman",
+      "shortId": "masterswordsman",
+      "branch": "combat",
+      "name": "Master Swordsman",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/provost",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 64
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/meleearmormultiplier",
+          "level": 5,
+          "description": "Knights Armor +50%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:combat/savagestrike",
+      "shortId": "savagestrike",
+      "branch": "combat",
+      "name": "Savage Strike",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:combat/mightycleave",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 32
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/meleedamageaddition",
+          "level": 5,
+          "description": "Knight Damage +2"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/biodegradable",
+      "shortId": "biodegradable",
+      "branch": "technology",
+      "name": "Biodegradable",
+      "subtitle": "Where science meets dirt.",
+      "researchLevel": 1,
+      "sortOrder": 1,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:bone_meal",
+          "name": "Bone Meal",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "farmer",
+          "level": 3,
+          "label": "Farmer's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutcomposter",
+          "level": 1,
+          "description": "Unlocks Composter's Hut"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/softshoes",
+      "shortId": "softshoes",
+      "branch": "technology",
+      "name": "Soft Shoes",
+      "subtitle": "Tiptoe through the tulips.",
+      "researchLevel": 1,
+      "sortOrder": 2,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:white_wool",
+          "name": "White Wool",
+          "count": 16
+        },
+        {
+          "itemId": "minecraft:feather",
+          "name": "Feather",
+          "count": 16
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/softshoesunlock",
+          "level": 1,
+          "description": "Farmers will no longer trample crops"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/morescrolls",
+      "shortId": "morescrolls",
+      "branch": "technology",
+      "name": "More Scrolls",
+      "subtitle": null,
+      "researchLevel": 1,
+      "sortOrder": 3,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:paper",
+          "name": "Paper",
+          "count": 64
+        },
+        {
+          "itemId": "minecolonies:ancienttome",
+          "name": "Ancient Tome",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:lapis_lazuli",
+          "name": "Lapis Lazuli",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "enchanter",
+          "level": 3,
+          "label": "Enchanter's Tower Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/morescrollsunlock",
+          "level": 1,
+          "description": "Enchanter Learns Scroll Recipes to Locate Workers and Summon Guards"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/stonecake",
+      "shortId": "stonecake",
+      "branch": "technology",
+      "name": "Stone Cake",
+      "subtitle": "Don't break a tooth!",
+      "researchLevel": 1,
+      "sortOrder": 4,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:chiseled_stone_bricks",
+          "name": "Chiseled Stone Bricks",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 3,
+          "label": "Mine Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutstonemason",
+          "level": 1,
+          "description": "Unlocks Stonemason's Hut"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/woodwork",
+      "shortId": "woodwork",
+      "branch": "technology",
+      "name": "Woodwork",
+      "subtitle": "Where oh where would a wood worker work if a wood worker would work wood?",
+      "researchLevel": 1,
+      "sortOrder": 5,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "#minecraft:planks",
+          "name": "Any Planks",
+          "count": 64,
+          "isTag": true
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "lumberjack",
+          "level": 3,
+          "label": "Forester's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutsawmill",
+          "level": 1,
+          "description": "Unlocks Sawmill"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/hot",
+      "shortId": "hot",
+      "branch": "technology",
+      "name": "Hot!",
+      "subtitle": null,
+      "researchLevel": 1,
+      "sortOrder": 6,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:lava_bucket",
+          "name": "Lava Bucket",
+          "count": 4
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 2,
+          "label": "Mine Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutsmeltery",
+          "level": 1,
+          "description": "Unlocks Smeltery"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/hittingiron",
+      "shortId": "hittingiron",
+      "branch": "technology",
+      "name": "Hitting Iron!",
+      "subtitle": "We're still ironing out the details.",
+      "researchLevel": 1,
+      "sortOrder": 7,
+      "parentResearch": null,
+      "costs": [
+        {
+          "itemId": "minecraft:anvil",
+          "name": "Anvil",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 3,
+          "label": "Mine Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutblacksmith",
+          "level": 1,
+          "description": "Unlocks Blacksmith's Hut"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/ability",
+      "shortId": "ability",
+      "branch": "technology",
+      "name": "Ability",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/hittingiron",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 1,
+          "label": "Mine Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockplacespeedmultiplier",
+          "level": 1,
+          "description": "Citizen Block Place Speed +10%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/assistanthammers",
+      "shortId": "assistanthammers",
+      "branch": "technology",
+      "name": "Professional Assistant",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/hittingiron",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 2
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 1,
+          "label": "Blacksmith's Hut Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/assistanthammerunlock",
+          "level": 1,
+          "description": "Blacksmith Learns Advanced Builder's Assistant Hammer Recipes"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/flowerpower",
+      "shortId": "flowerpower",
+      "branch": "technology",
+      "name": "Flower Power",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/biodegradable",
+      "costs": [
+        {
+          "itemId": "minecolonies:compost",
+          "name": "Compost",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "composter",
+          "level": 3,
+          "label": "Composter's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutflorist",
+          "level": 1,
+          "description": "Unlocks Flower Shop"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/isthisredstone",
+      "shortId": "isthisredstone",
+      "branch": "technology",
+      "name": "Is This Redstone?",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/hot",
+      "costs": [
+        {
+          "itemId": "minecraft:redstone",
+          "name": "Redstone Dust",
+          "count": 128
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockbreakspeedmultiplier",
+          "level": 1,
+          "description": "Citizen Block Break Speed +10%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/opennether",
+      "shortId": "opennether",
+      "branch": "technology",
+      "name": "Open the Nether",
+      "subtitle": "It's a dangerous job, but it must be done!",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/morescrolls",
+      "costs": [
+        {
+          "itemId": "minecraft:gilded_blackstone",
+          "name": "Gilded Blackstone",
+          "count": 3
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutnetherworker",
+          "level": 1,
+          "description": "Unlocks Nether Mine"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/podzolchance",
+      "shortId": "podzolchance",
+      "branch": "technology",
+      "name": "Podzol Chance",
+      "subtitle": "Eww, sticky!",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/biodegradable",
+      "costs": [
+        {
+          "itemId": "minecraft:podzol",
+          "name": "Podzol",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "composter",
+          "level": 2,
+          "label": "Composter's Hut Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/podzolchancemultiplier",
+          "level": 1,
+          "description": "Composters Get +100% More Podzol"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/rainbowheaven",
+      "shortId": "rainbowheaven",
+      "branch": "technology",
+      "name": "Rainbow Heaven",
+      "subtitle": "Now in color! And 3D!",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/biodegradable",
+      "costs": [
+        {
+          "itemId": "minecraft:poppy",
+          "name": "Poppy",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "composter",
+          "level": 3,
+          "label": "Composter's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutdyer",
+          "level": 1,
+          "description": "Unlocks Dyer's Hut"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/rockingroll",
+      "shortId": "rockingroll",
+      "branch": "technology",
+      "name": "Rocking Roll",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/stonecake",
+      "costs": [
+        {
+          "itemId": "minecraft:stone",
+          "name": "Stone",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "stonemason",
+          "level": 1,
+          "label": "Stonemason's Hut Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutcrusher",
+          "level": 1,
+          "description": "Unlocks Crusher's Hut"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/skilledbutcher",
+      "shortId": "skilledbutcher",
+      "branch": "technology",
+      "name": "Skilled Butcher",
+      "subtitle": "Measure twice, cut once!",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/biodegradable",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond_axe",
+          "name": "Diamond Axe",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:enchanted_book",
+          "name": "Enchanted Book",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:anvil",
+          "name": "Anvil",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "enchanter",
+          "level": 2,
+          "label": "Enchanter's Tower Lv 2"
+        },
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 2,
+          "label": "Blacksmith's Hut Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/looting",
+          "level": 1,
+          "description": "Herders Gain Looting 1"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/stringwork",
+      "shortId": "stringwork",
+      "branch": "technology",
+      "name": "Stringwork",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/woodwork",
+      "costs": [
+        {
+          "itemId": "minecraft:string",
+          "name": "String",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "sawmill",
+          "level": 1,
+          "label": "Sawmill Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutfletcher",
+          "level": 1,
+          "description": "Unlocks Fletcher's Hut"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/strong",
+      "shortId": "strong",
+      "branch": "technology",
+      "name": "Strong",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/hittingiron",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 8
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 1,
+          "label": "Blacksmith's Hut Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/tooldurabilitymultiplier",
+          "level": 1,
+          "description": "Citizen Tools +5% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/theflintstones",
+      "shortId": "theflintstones",
+      "branch": "technology",
+      "name": "The Flintstones",
+      "subtitle": "Yabba Dabba Doo!",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/stonecake",
+      "costs": [
+        {
+          "itemId": "minecraft:brick",
+          "name": "Brick",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "stonemason",
+          "level": 1,
+          "label": "Stonemason's Hut Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutstonesmeltery",
+          "level": 1,
+          "description": "Unlocks Brick Yard"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/thoselungs",
+      "shortId": "thoselungs",
+      "branch": "technology",
+      "name": "Those Lungs!",
+      "subtitle": "You'll definitely be needing those in some form.",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/hot",
+      "costs": [
+        {
+          "itemId": "minecraft:glass",
+          "name": "Glass",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "smeltery",
+          "level": 3,
+          "label": "Smeltery Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutglassblower",
+          "level": 1,
+          "description": "Unlocks Glassblower's Hut"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/veinminer",
+      "shortId": "veinminer",
+      "branch": "technology",
+      "name": "Veinminer",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/hittingiron",
+      "costs": [
+        {
+          "itemId": "#minecraft:iron_ores",
+          "name": "Any Iron Ore",
+          "count": 32,
+          "isTag": true
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 1,
+          "label": "Mine Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/moreoresmultiplier",
+          "level": 1,
+          "description": "Miners Find +10% More Ores"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/whatyaneed",
+      "shortId": "whatyaneed",
+      "branch": "technology",
+      "name": "What ya Need?",
+      "subtitle": "It's not a rhetorical question...",
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/hittingiron",
+      "costs": [
+        {
+          "itemId": "minecraft:redstone",
+          "name": "Redstone Dust",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 3,
+          "label": "Blacksmith's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutmechanic",
+          "level": 1,
+          "description": "Unlocks Mechanic's Hut"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/letitgrow",
+      "shortId": "letitgrow",
+      "branch": "technology",
+      "name": "Let It Grow",
+      "subtitle": "Just one tiny seed is all we really need.",
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:technology/biodegradable",
+      "costs": [
+        {
+          "itemId": "minecolonies:compost",
+          "name": "Compost",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "farmer",
+          "level": 3,
+          "label": "Farmer's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutplantation",
+          "level": 1,
+          "description": "Unlocks Plantation"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/sieving",
+      "shortId": "sieving",
+      "branch": "technology",
+      "name": "Sieving",
+      "subtitle": "How did that get in there?",
+      "researchLevel": 2,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:technology/woodwork",
+      "costs": [
+        {
+          "itemId": "minecraft:string",
+          "name": "String",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "fisherman",
+          "level": 3,
+          "label": "Fisher's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutsifter",
+          "level": 1,
+          "description": "Unlocks Sifter's Hut"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/bonemeal",
+      "shortId": "bonemeal",
+      "branch": "technology",
+      "name": "Bonemeal",
+      "subtitle": "And to think this stuff feeds our plants...",
+      "researchLevel": 2,
+      "sortOrder": 3,
+      "parentResearch": "minecolonies:technology/biodegradable",
+      "costs": [
+        {
+          "itemId": "minecraft:wheat_seeds",
+          "name": "Wheat Seeds",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "alternate-building",
+          "building": "farmer",
+          "alternateBuildings": [
+            "farmer",
+            "composter"
+          ],
+          "level": 3,
+          "label": "Farmer's Hut or Composter's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/farmingmultiplier",
+          "level": 1,
+          "description": "Farmers Harvest +10% Crops"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/greenrevolution",
+      "shortId": "greenrevolution",
+      "branch": "technology",
+      "name": "Green Revolution",
+      "subtitle": "I can feel it in the soil!",
+      "researchLevel": 2,
+      "sortOrder": 3,
+      "parentResearch": "minecolonies:technology/biodegradable",
+      "costs": [
+        {
+          "itemId": "minecolonies:compost",
+          "name": "Compost",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "farmer",
+          "level": 4,
+          "label": "Farmer's Hut Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/greenrevolution",
+          "level": 1,
+          "description": "Crops grow outward in offshoots"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/memoryaid",
+      "shortId": "memoryaid",
+      "branch": "technology",
+      "name": "Memory Aid",
+      "subtitle": "It's the thought that counts.",
+      "researchLevel": 2,
+      "sortOrder": 3,
+      "parentResearch": "minecolonies:technology/woodwork",
+      "costs": [
+        {
+          "itemId": "minecraft:paper",
+          "name": "Paper",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "sawmill",
+          "level": 1,
+          "label": "Sawmill Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/recipesmultiplier",
+          "level": 1,
+          "description": "Workers Can Learn +25% More Recipes"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/alchemist",
+      "shortId": "alchemist",
+      "branch": "technology",
+      "name": "Magic Potions",
+      "subtitle": "These Romans are crazy",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/opennether",
+      "costs": [
+        {
+          "itemId": "minecraft:nether_wart",
+          "name": "Nether Wart",
+          "count": 16
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutalchemist",
+          "level": 1,
+          "description": "Unlocks Alchemist"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/cheatsheet",
+      "shortId": "cheatsheet",
+      "branch": "technology",
+      "name": "Cheat Sheet",
+      "subtitle": "So THAT's what I should be making!",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/memoryaid",
+      "costs": [
+        {
+          "itemId": "minecraft:paper",
+          "name": "Paper",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "sawmill",
+          "level": 2,
+          "label": "Sawmill Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/recipesmultiplier",
+          "level": 2,
+          "description": "Workers Can Learn +25% More Recipes"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/croprotation",
+      "shortId": "croprotation",
+      "branch": "technology",
+      "name": "Crop Rotation",
+      "subtitle": "Bigger = better",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/letitgrow",
+      "costs": [
+        {
+          "itemId": "minecraft:sugar_cane",
+          "name": "Sugar Cane",
+          "count": 32
+        },
+        {
+          "itemId": "minecraft:cactus",
+          "name": "Cactus",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "plantation",
+          "level": 3,
+          "label": "Plantation Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/plantationlarge",
+          "level": 1,
+          "description": "Plantations Unlock 1 Additional Field"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/depthknowledge",
+      "shortId": "depthknowledge",
+      "branch": "technology",
+      "name": "Knowledge of the Depth",
+      "subtitle": "Gotta go deep for that one.",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/rockingroll",
+      "costs": [
+        {
+          "itemId": "minecraft:deepslate",
+          "name": "Deepslate",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "crusher",
+          "level": 3,
+          "label": "Crusher's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/knowledgeofthedepthsunlock",
+          "level": 1,
+          "description": "Crusher Learns Deepslate and Tuff Recipes"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/dung",
+      "shortId": "dung",
+      "branch": "technology",
+      "name": "Dung",
+      "subtitle": "Fresh or not, here it comes!",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/bonemeal",
+      "costs": [
+        {
+          "itemId": "minecraft:wheat_seeds",
+          "name": "Wheat Seeds",
+          "count": 128
+        }
+      ],
+      "requirements": [
+        {
+          "type": "alternate-building",
+          "building": "farmer",
+          "alternateBuildings": [
+            "farmer",
+            "composter"
+          ],
+          "level": 4,
+          "label": "Farmer's Hut or Composter's Hut Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/farmingmultiplier",
+          "level": 2,
+          "description": "Farmers Harvest +15% Crops"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/enhanced_gates1",
+      "shortId": "enhanced_gates1",
+      "branch": "technology",
+      "name": "Enhanced Gates I",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/whatyaneed",
+      "costs": [
+        {
+          "itemId": "minecolonies:gate_wood",
+          "name": "Wooden Gate",
+          "count": 64
+        },
+        {
+          "itemId": "minecolonies:ancienttome",
+          "name": "Ancient Tome",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:iron_block",
+          "name": "Block of Iron",
+          "count": 5
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/enhancesgatedurabilityaddition",
+          "level": 1,
+          "description": "Gates Gain +100% Raider Swarm Resistance"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/exoticfruits",
+      "shortId": "exoticfruits",
+      "branch": "technology",
+      "name": "Exotic Fruits",
+      "subtitle": "Too Dark Here",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/letitgrow",
+      "costs": [
+        {
+          "itemId": "minecraft:glow_berries",
+          "name": "Glow Berries",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "plantation",
+          "level": 3,
+          "label": "Plantation Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/plantationexotic",
+          "level": 1,
+          "description": "Plantations Unlock Fields For: Glowberries"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/gildedhammer",
+      "shortId": "gildedhammer",
+      "branch": "technology",
+      "name": "Gilded Hammer",
+      "subtitle": "When in doubt, cover in shiny stuff.",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/rockingroll",
+      "costs": [
+        {
+          "itemId": "minecraft:gravel",
+          "name": "Gravel",
+          "count": 64
+        },
+        {
+          "itemId": "minecraft:sand",
+          "name": "Sand",
+          "count": 64
+        },
+        {
+          "itemId": "minecraft:clay",
+          "name": "Clay",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "crusher",
+          "level": 3,
+          "label": "Crusher's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/crushing11unlock",
+          "level": 1,
+          "description": "Crusher Recipes Cost -50%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/goodveins",
+      "shortId": "goodveins",
+      "branch": "technology",
+      "name": "Good Veins",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/veinminer",
+      "costs": [
+        {
+          "itemId": "#minecraft:iron_ores",
+          "name": "Any Iron Ore",
+          "count": 64,
+          "isTag": true
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 2,
+          "label": "Mine Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/moreoresmultiplier",
+          "level": 2,
+          "description": "Miners Find +15% More Ores"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/hardened",
+      "shortId": "hardened",
+      "branch": "technology",
+      "name": "Hardened",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/strong",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 2,
+          "label": "Blacksmith's Hut Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/tooldurabilitymultiplier",
+          "level": 2,
+          "description": "Citizen Tools +5% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/honeypot",
+      "shortId": "honeypot",
+      "branch": "technology",
+      "name": "Honey Pot",
+      "subtitle": "Wasn't going to eat it. Just going to taste it.",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/rainbowheaven",
+      "costs": [
+        {
+          "itemId": "minecraft:beehive",
+          "name": "Beehive",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "beekeeper",
+          "level": 3,
+          "label": "Apiary Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/beekeep2unlock",
+          "level": 1,
+          "description": "Beekeepers Can Harvest Both Honey Bottles and Combs at Once"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/hotboots",
+      "shortId": "hotboots",
+      "branch": "technology",
+      "name": "Hot Boots",
+      "subtitle": "Warmer on the outside.",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/stringwork",
+      "costs": [
+        {
+          "itemId": "minecraft:leather",
+          "name": "Leather",
+          "count": 32
+        },
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "fletcher",
+          "level": 1,
+          "label": "Fletcher's Hut Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/minerfireresunlock",
+          "level": 1,
+          "description": "Miners Have Fire and Lava Immunity"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/junglemaster",
+      "shortId": "junglemaster",
+      "branch": "technology",
+      "name": "Jungle Master",
+      "subtitle": "Wimoweh Wimoweh Wimoweh",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/letitgrow",
+      "costs": [
+        {
+          "itemId": "minecraft:bamboo",
+          "name": "Bamboo",
+          "count": 16
+        },
+        {
+          "itemId": "minecraft:cocoa_beans",
+          "name": "Cocoa Beans",
+          "count": 16
+        },
+        {
+          "itemId": "minecraft:vine",
+          "name": "Vine",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "plantation",
+          "level": 2,
+          "label": "Plantation Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/plantationjungle",
+          "level": 1,
+          "description": "Plantations Unlock Fields For: Bamboo, Cocoa and Vines"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/knowtheend",
+      "shortId": "knowtheend",
+      "branch": "technology",
+      "name": "Know the End",
+      "subtitle": "Unlock the secrets of the most mysterious dimension.",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/theflintstones",
+      "costs": [
+        {
+          "itemId": "minecraft:chorus_fruit",
+          "name": "Chorus Fruit",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "baker",
+          "level": 3,
+          "label": "Bakery Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/knowledgeoftheendunlock",
+          "level": 1,
+          "description": "Stonemasons Learn Endstone Recipe and Bakers Learn Chorus Bread Recipe"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/podzolchance2",
+      "shortId": "podzolchance2",
+      "branch": "technology",
+      "name": "Podzol Chance II",
+      "subtitle": "Much easier than Silk Touch.",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/podzolchance",
+      "costs": [
+        {
+          "itemId": "minecraft:podzol",
+          "name": "Podzol",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "composter",
+          "level": 3,
+          "label": "Composter's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/podzolchancemultiplier",
+          "level": 2,
+          "description": "Composters Get +100% More Podzol"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/redstonepowered",
+      "shortId": "redstonepowered",
+      "branch": "technology",
+      "name": "Redstone Powered",
+      "subtitle": "Like magic, but SCIENCE!",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/isthisredstone",
+      "costs": [
+        {
+          "itemId": "minecraft:redstone",
+          "name": "Redstone Dust",
+          "count": 256
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockbreakspeedmultiplier",
+          "level": 2,
+          "description": "Citizen Block Break Speed +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/skills",
+      "shortId": "skills",
+      "branch": "technology",
+      "name": "Skills",
+      "subtitle": "Everything in its place.",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/ability",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 128
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 2,
+          "label": "Mine Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockplacespeedmultiplier",
+          "level": 2,
+          "description": "Citizen Block Place Speed +15%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/space",
+      "shortId": "space",
+      "branch": "technology",
+      "name": "Space",
+      "subtitle": "Antidisinterdimensionalitarianism!",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/sieving",
+      "costs": [
+        {
+          "itemId": "minecolonies:blockminecoloniesrack",
+          "name": "Rack",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 3,
+          "label": "Mine Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/minimumstockmultiplier",
+          "level": 1,
+          "description": "Buildings Can Minimum Stock 50% More"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/takingdivinglessons",
+      "shortId": "takingdivinglessons",
+      "branch": "technology",
+      "name": "Taking Diving Lessons",
+      "subtitle": "*Drowning Noises*",
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/letitgrow",
+      "costs": [
+        {
+          "itemId": "minecraft:kelp",
+          "name": "Kelp",
+          "count": 16
+        },
+        {
+          "itemId": "minecraft:seagrass",
+          "name": "Seagrass",
+          "count": 16
+        },
+        {
+          "itemId": "minecraft:sea_pickle",
+          "name": "Sea Pickle",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "plantation",
+          "level": 2,
+          "label": "Plantation Lv 2"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/plantationsea",
+          "level": 1,
+          "description": "Plantations Unlock Fields For: Kelp, Seagrass and Sea pickles"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/pavetheroad",
+      "shortId": "pavetheroad",
+      "branch": "technology",
+      "name": "Pave the Road",
+      "subtitle": "Not something you want to get mixed up in.",
+      "researchLevel": 3,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:technology/rockingroll",
+      "costs": [
+        {
+          "itemId": "#minecolonies:concrete",
+          "name": "Any Concrete",
+          "count": 32,
+          "isTag": true
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "crusher",
+          "level": 1,
+          "label": "Crusher's Hut Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockhutconcretemixer",
+          "level": 1,
+          "description": "Unlocks Concrete Mixer's Hut"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/warehousemaster",
+      "shortId": "warehousemaster",
+      "branch": "technology",
+      "name": "Warehouse Master",
+      "subtitle": "So many items to choose from!",
+      "researchLevel": 3,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:technology/memoryaid",
+      "costs": [
+        {
+          "itemId": "minecolonies:blockminecoloniesrack",
+          "name": "Rack",
+          "count": 3
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "warehouse",
+          "level": 3,
+          "label": "Warehouse Lv 3"
+        },
+        {
+          "type": "alternate-building",
+          "building": "sawmill",
+          "alternateBuildings": [
+            "sawmill",
+            "stonemason"
+          ],
+          "level": 3,
+          "label": "Sawmill or Stonemason's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/recipemodeunlock",
+          "level": 1,
+          "description": "Add the option to select recipes based on Warehouse stock"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:civilian/moq",
+      "shortId": "moq",
+      "branch": "technology",
+      "name": "Minimum Order Quantity",
+      "subtitle": "Work smarter, not harder.",
+      "researchLevel": 3,
+      "sortOrder": 3,
+      "parentResearch": "minecolonies:technology/memoryaid",
+      "costs": [
+        {
+          "itemId": "minecolonies:clipboard",
+          "name": "Clipboard",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:book",
+          "name": "Book",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "deliveryman",
+          "level": 9,
+          "label": "Courier's Hut Lv 9"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/min_order",
+          "level": 1,
+          "description": "Buildings wait a bit longer before placing orders"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/buildermodes",
+      "shortId": "buildermodes",
+      "branch": "technology",
+      "name": "Builder Modes",
+      "subtitle": "Possibility Overload!",
+      "researchLevel": 3,
+      "sortOrder": 4,
+      "parentResearch": "minecolonies:technology/memoryaid",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond_axe",
+          "name": "Diamond Axe",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "builder",
+          "level": 3,
+          "label": "Builder's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/buildermodeunlock",
+          "level": 1,
+          "description": "Add the option to select different build-modes for your builders"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/netherlog",
+      "shortId": "netherlog",
+      "branch": "technology",
+      "name": "Gaze into the Pits",
+      "subtitle": "Always use proper lenses to avoid eye damage",
+      "researchLevel": 3,
+      "sortOrder": 4,
+      "parentResearch": "minecolonies:technology/opennether",
+      "costs": [
+        {
+          "itemId": "minecraft:ender_eye",
+          "name": "Eye of Ender",
+          "count": 16
+        },
+        {
+          "itemId": "minecolonies:ancienttome",
+          "name": "Ancient Tome",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "netherworker",
+          "level": 1,
+          "label": "Nether Mine Lv 1"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/netherexpeditionlog",
+          "level": 1,
+          "description": "Adds expedition log to Nether Mine"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/capacity",
+      "shortId": "capacity",
+      "branch": "technology",
+      "name": "Capacity",
+      "subtitle": "Don't ask how we fit it all.",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/space",
+      "costs": [
+        {
+          "itemId": "minecolonies:blockminecoloniesrack",
+          "name": "Rack",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 4,
+          "label": "Mine Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/minimumstockmultiplier",
+          "level": 2,
+          "description": "Buildings Can Minimum Stock 50% More"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/compost",
+      "shortId": "compost",
+      "branch": "technology",
+      "name": "Compost",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/dung",
+      "costs": [
+        {
+          "itemId": "minecraft:wheat_seeds",
+          "name": "Wheat Seeds",
+          "count": 256
+        }
+      ],
+      "requirements": [
+        {
+          "type": "alternate-building",
+          "building": "farmer",
+          "alternateBuildings": [
+            "farmer",
+            "composter"
+          ],
+          "level": 5,
+          "label": "Farmer's Hut or Composter's Hut Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/farmingmultiplier",
+          "level": 3,
+          "description": "Farmers Harvest +25% Crops"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/enhanced_gates2",
+      "shortId": "enhanced_gates2",
+      "branch": "technology",
+      "name": "Enhanced Gates II",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/enhanced_gates1",
+      "costs": [
+        {
+          "itemId": "minecolonies:gate_iron",
+          "name": "Iron Gate",
+          "count": 64
+        },
+        {
+          "itemId": "minecolonies:ancienttome",
+          "name": "Ancient Tome",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:obsidian",
+          "name": "Obsidian",
+          "count": 32
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/enhancesgatedurabilityaddition",
+          "level": 2,
+          "description": "Gates Gain +100% Raider Swarm Resistance"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/gargamel",
+      "shortId": "gargamel",
+      "branch": "technology",
+      "name": "Gargamel",
+      "subtitle": "The Root of all Evil",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/croprotation",
+      "costs": [
+        {
+          "itemId": "minecraft:crimson_fungus",
+          "name": "Crimson Fungus",
+          "count": 16
+        },
+        {
+          "itemId": "minecraft:warped_fungus",
+          "name": "Warped Fungus",
+          "count": 16
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "plantation",
+          "level": 3,
+          "label": "Plantation Lv 3"
+        },
+        {
+          "type": "building",
+          "building": "netherworker",
+          "level": 3,
+          "label": "Nether Mine Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/plantationnether",
+          "level": 1,
+          "description": "Plantations Unlock Fields For: Crimson/Warped fungi, roots and vines"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/heavymachinery",
+      "shortId": "heavymachinery",
+      "branch": "technology",
+      "name": "Heavy Machinery",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/redstonepowered",
+      "costs": [
+        {
+          "itemId": "minecraft:redstone",
+          "name": "Redstone Dust",
+          "count": 512
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockbreakspeedmultiplier",
+          "level": 3,
+          "description": "Citizen Block Break Speed +25%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/recipebook",
+      "shortId": "recipebook",
+      "branch": "technology",
+      "name": "Recipe Book",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/cheatsheet",
+      "costs": [
+        {
+          "itemId": "minecraft:paper",
+          "name": "Paper",
+          "count": 128
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "sawmill",
+          "level": 3,
+          "label": "Sawmill Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/recipesmultiplier",
+          "level": 3,
+          "description": "Workers Can Learn +50% More Recipes"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/reinforced",
+      "shortId": "reinforced",
+      "branch": "technology",
+      "name": "Reinforced",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/hardened",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 32
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 3,
+          "label": "Blacksmith's Hut Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/tooldurabilitymultiplier",
+          "level": 3,
+          "description": "Citizen Tools +15% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/richveins",
+      "shortId": "richveins",
+      "branch": "technology",
+      "name": "Rich Veins",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/goodveins",
+      "costs": [
+        {
+          "itemId": "#minecraft:gold_ores",
+          "name": "Any Gold Ore",
+          "count": 32,
+          "isTag": true
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 4,
+          "label": "Mine Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/moreoresmultiplier",
+          "level": 3,
+          "description": "Miners Find +25% More Ores"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/tools",
+      "shortId": "tools",
+      "branch": "technology",
+      "name": "Tools",
+      "subtitle": "Like breaking stuff, but in reverse!",
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/skills",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 256
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 4,
+          "label": "Blacksmith's Hut Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockplacespeedmultiplier",
+          "level": 3,
+          "description": "Citizen Block Place Speed +25%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/deeppockets",
+      "shortId": "deeppockets",
+      "branch": "technology",
+      "name": "Deep Pockets",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 2,
+      "parentResearch": "minecolonies:technology/cheatsheet",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 4,
+          "label": "Library Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/citizeninvslotsaddition",
+          "level": 1,
+          "description": "Citizen Inventory +9 Slots"
+        }
+      ],
+      "noReset": true
+    },
+    {
+      "id": "minecolonies:technology/oceanheart",
+      "shortId": "oceanheart",
+      "branch": "technology",
+      "name": "Ocean's Heart",
+      "subtitle": "With great mystic power comes great mystic loot!",
+      "researchLevel": 4,
+      "sortOrder": 4,
+      "parentResearch": "minecolonies:technology/alchemist",
+      "costs": [
+        {
+          "itemId": "minecraft:heart_of_the_sea",
+          "name": "Heart of the Sea",
+          "count": 1
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "fisherman",
+          "level": 4,
+          "label": "Fisher's Hut Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/fishingtreasure",
+          "level": 1,
+          "description": "Fishers can find treasure outside the ocean"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/amazingveins",
+      "shortId": "amazingveins",
+      "branch": "technology",
+      "name": "Amazing Veins",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/richveins",
+      "costs": [
+        {
+          "itemId": "#minecraft:gold_ores",
+          "name": "Any Gold Ore",
+          "count": 64,
+          "isTag": true
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 5,
+          "label": "Mine Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/moreoresmultiplier",
+          "level": 4,
+          "description": "Miners Find +50% More Ores"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/fertilizer",
+      "shortId": "fertilizer",
+      "branch": "technology",
+      "name": "Fertilizer",
+      "subtitle": "Ah, that's the stuff!",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/compost",
+      "costs": [
+        {
+          "itemId": "minecraft:wheat_seeds",
+          "name": "Wheat Seeds",
+          "count": 512
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "smeltery",
+          "level": 3,
+          "label": "Smeltery Lv 3"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/farmingmultiplier",
+          "level": 4,
+          "description": "Farmers Harvest +25% Crops"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/fullstock",
+      "shortId": "fullstock",
+      "branch": "technology",
+      "name": "Full Stock!",
+      "subtitle": "We might be able to squeeze in one more.",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/capacity",
+      "costs": [
+        {
+          "itemId": "minecolonies:blockminecoloniesrack",
+          "name": "Rack",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "miner",
+          "level": 5,
+          "label": "Mine Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/minimumstockmultiplier",
+          "level": 3,
+          "description": "Buildings Can Minimum Stock 100% More"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/loaded",
+      "shortId": "loaded",
+      "branch": "technology",
+      "name": "Loaded",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/deeppockets",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 128
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "library",
+          "level": 5,
+          "label": "Library Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/citizeninvslotsaddition",
+          "level": 2,
+          "description": "Citizen Inventory +9 Slots"
+        }
+      ],
+      "noReset": true
+    },
+    {
+      "id": "minecolonies:technology/rtm",
+      "shortId": "rtm",
+      "branch": "technology",
+      "name": "RTM",
+      "subtitle": "I saw some information on this somewhere...",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/recipebook",
+      "costs": [
+        {
+          "itemId": "minecraft:paper",
+          "name": "Paper",
+          "count": 256
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "sawmill",
+          "level": 4,
+          "label": "Sawmill Lv 4"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/recipesmultiplier",
+          "level": 4,
+          "description": "Workers Can Learn +100% More Recipes"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/seemsautomatic",
+      "shortId": "seemsautomatic",
+      "branch": "technology",
+      "name": "Seems Automatic",
+      "subtitle": "It all happened so fast...",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/tools",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 512
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 5,
+          "label": "Blacksmith's Hut Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockplacespeedmultiplier",
+          "level": 4,
+          "description": "Citizen Block Place Speed +50%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/steelbracing",
+      "shortId": "steelbracing",
+      "branch": "technology",
+      "name": "Steel Bracing",
+      "subtitle": null,
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/reinforced",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 64
+        }
+      ],
+      "requirements": [
+        {
+          "type": "building",
+          "building": "blacksmith",
+          "level": 5,
+          "label": "Blacksmith's Hut Lv 5"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/tooldurabilitymultiplier",
+          "level": 4,
+          "description": "Citizen Tools +25% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/whatisthisspeed",
+      "shortId": "whatisthisspeed",
+      "branch": "technology",
+      "name": "What Is This Speed?",
+      "subtitle": "We stopped trying to calculate it after a while.",
+      "researchLevel": 5,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/heavymachinery",
+      "costs": [
+        {
+          "itemId": "minecraft:redstone",
+          "name": "Redstone Dust",
+          "count": 1024
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockbreakspeedmultiplier",
+          "level": 4,
+          "description": "Citizen Block Break Speed +50%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/diamondcoated",
+      "shortId": "diamondcoated",
+      "branch": "technology",
+      "name": "Diamond Coated",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/steelbracing",
+      "costs": [
+        {
+          "itemId": "minecraft:diamond",
+          "name": "Diamond",
+          "count": 128
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/tooldurabilitymultiplier",
+          "level": 5,
+          "description": "Citizen Tools +40% Durability"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/heavilyloaded",
+      "shortId": "heavilyloaded",
+      "branch": "technology",
+      "name": "Heavily Loaded",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/loaded",
+      "costs": [
+        {
+          "itemId": "minecraft:emerald",
+          "name": "Emerald",
+          "count": 256
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/citizeninvslotsaddition",
+          "level": 3,
+          "description": "Citizen Inventory +9 Slots"
+        }
+      ],
+      "noReset": true
+    },
+    {
+      "id": "minecolonies:technology/lightning",
+      "shortId": "lightning",
+      "branch": "technology",
+      "name": "Lightning",
+      "subtitle": "BAM! And the block is gone!",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/whatisthisspeed",
+      "costs": [
+        {
+          "itemId": "minecraft:redstone",
+          "name": "Redstone Dust",
+          "count": 2048
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockbreakspeedmultiplier",
+          "level": 5,
+          "description": "Citizen Block Break Speed +100%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/madness",
+      "shortId": "madness",
+      "branch": "technology",
+      "name": "Madness!",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/seemsautomatic",
+      "costs": [
+        {
+          "itemId": "minecraft:iron_ingot",
+          "name": "Iron Ingot",
+          "count": 1024
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/blockplacespeedmultiplier",
+          "level": 5,
+          "description": "Citizen Block Place Speed +100%"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/magiccompost",
+      "shortId": "magiccompost",
+      "branch": "technology",
+      "name": "Magic Compost",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/fertilizer",
+      "costs": [
+        {
+          "itemId": "minecraft:wheat_seeds",
+          "name": "Wheat Seeds",
+          "count": 2048
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/farmingmultiplier",
+          "level": 5,
+          "description": "Farmers Harvest +125% Crops"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/motherlode",
+      "shortId": "motherlode",
+      "branch": "technology",
+      "name": "Motherlode",
+      "subtitle": null,
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/amazingveins",
+      "costs": [
+        {
+          "itemId": "#minecraft:diamond_ores",
+          "name": "Any Diamond Ore",
+          "count": 64,
+          "isTag": true
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/moreoresmultiplier",
+          "level": 5,
+          "description": "Miners Find +100% More Ores"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:technology/rainman",
+      "shortId": "rainman",
+      "branch": "technology",
+      "name": "Rainman",
+      "subtitle": "Raindrops are falling on my head...",
+      "researchLevel": 6,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:technology/rtm",
+      "costs": [
+        {
+          "itemId": "minecraft:salmon_bucket",
+          "name": "Salmon Bucket",
+          "count": 27
+        }
+      ],
+      "requirements": [],
+      "effects": [
+        {
+          "id": "minecolonies:effects/workinginrainunlock",
+          "level": 1,
+          "description": "Citizens Work in Rain"
+        }
+      ]
+    },
+    {
+      "id": "minecolonies:unlockable/stringmesh",
+      "shortId": "stringmesh",
+      "branch": "unlockable",
+      "name": "String Mesh",
+      "subtitle": null,
+      "researchLevel": 1,
+      "sortOrder": 1,
+      "parentResearch": null,
+      "costs": [],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "sifter",
+          "level": 1,
+          "label": "Sifter's Hut Lv 1 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/sifterstringunlock",
+          "level": 1,
+          "description": "Fletcher Learns How to Make String Meshes for the Sifter"
+        }
+      ],
+      "autostart": true,
+      "hidden": true,
+      "instant": true
+    },
+    {
+      "id": "minecolonies:unlockable/flintmesh",
+      "shortId": "flintmesh",
+      "branch": "unlockable",
+      "name": "Flint Mesh",
+      "subtitle": null,
+      "researchLevel": 2,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:unlockable/stringmesh",
+      "costs": [],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "sifter",
+          "level": 3,
+          "label": "Sifter's Hut Lv 3 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/sifterflintunlock",
+          "level": 1,
+          "description": "Stonemason Learns How to Make Flint Meshes for the Sifter"
+        }
+      ],
+      "autostart": true,
+      "hidden": true,
+      "instant": true
+    },
+    {
+      "id": "minecolonies:unlockable/ironmesh",
+      "shortId": "ironmesh",
+      "branch": "unlockable",
+      "name": "Iron Mesh",
+      "subtitle": null,
+      "researchLevel": 3,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:unlockable/flintmesh",
+      "costs": [],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "sifter",
+          "level": 4,
+          "label": "Sifter's Hut Lv 4 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/sifterironunlock",
+          "level": 1,
+          "description": "Blacksmith Learns How to Make Iron Meshes for the Sifter"
+        }
+      ],
+      "autostart": true,
+      "hidden": true,
+      "instant": true
+    },
+    {
+      "id": "minecolonies:unlockable/diamondmesh",
+      "shortId": "diamondmesh",
+      "branch": "unlockable",
+      "name": "Diamond Mesh",
+      "subtitle": null,
+      "researchLevel": 4,
+      "sortOrder": 1,
+      "parentResearch": "minecolonies:unlockable/ironmesh",
+      "costs": [],
+      "requirements": [
+        {
+          "type": "single-building",
+          "building": "sifter",
+          "level": 5,
+          "label": "Sifter's Hut Lv 5 (single)"
+        }
+      ],
+      "effects": [
+        {
+          "id": "minecolonies:effects/sifterdiamondunlock",
+          "level": 1,
+          "description": "Mechanic Learns How to Make Diamond Meshes for the Sifter"
+        }
+      ],
+      "autostart": true,
+      "hidden": true,
+      "instant": true
+    }
+  ]
+}
