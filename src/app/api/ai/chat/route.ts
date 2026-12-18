@@ -16,6 +16,8 @@ import {
   normalizeResponseStyle,
   normalizeThinkingLevel,
   resolveEffectiveThinkingLevel,
+  resolveMaxOutputTokens,
+  shouldOmitTemperature,
   type AiResponseStyle,
   type AiThinkingLevel,
 } from "@/core/ai/model-config";
@@ -100,12 +102,16 @@ export async function POST(request: Request) {
     activeProvider = inferProviderFromModelId(modelId);
 
     const resolved = resolveAiModel(modelId, effectiveThinking);
+    const maxOutputTokens = resolveMaxOutputTokens(styleKey, effectiveThinking);
+    const temperature = shouldOmitTemperature(resolved.provider, resolved.modelId)
+      ? undefined
+      : preset.temperature;
 
     const systemPrompt = [
       "You are MARMOT (Minecraft Assistant Referred-as Modular Online Tool), an expert Minecraft & MineColonies advisor for a 2-player personal server.",
       "LANGUAGE RULE: Always reply in the SAME language the user writes in (e.g., respond in natural Italian if the user writes in Italian), while keeping official English Minecraft, MineColonies, building, worker, research, and mod names clear (e.g., Cookery / Chef's Kitchen, Warehouse, Structurize, Domum Ornamentum).",
       preset.styleInstruction,
-      "EFFICIENCY & TOOL RULE: You are strictly read-only. CONTEXT.md below ALREADY contains your active colony's buildings, levels, active work orders, open requests (Clipboard), Tavern visitors, unclaimed graves, Colony Food Plan summary, research, goals, citizen stats/skills/happiness breakdown, farm fields, raid history, synced server configs, installed mods, and the exact slugs of all wiki pages. Use specialized 1.21 tools when you need deeper exact data: `get_colony_food_plan` & `lookup_food_recipe` (exact 1.21 food tiers, nutrition, multi-step recipes, and biome restrictions), `get_worker_skill_matrix` (exact Primary/Secondary skills for all 49 workers and best-citizen/visitor rankings), `lookup_university_research` (exact 217-node 1.21 University tree prerequisites, item costs, and effects), `get_server_config` (synced `minecolonies-server.toml` & `server.properties`), or `read_wiki_page` for specific wiki pages. Never make more than 2-3 tool calls before writing a clear, complete final answer.",
+      "EFFICIENCY & TOOL RULE: You are strictly read-only. CONTEXT.md below ALREADY contains your active colony's buildings, levels, active work orders, open requests (Clipboard), Tavern visitors, unclaimed graves, Colony Food Plan summary, research, goals, citizen stats/skills/happiness breakdown, farm fields, raid history, synced server configs, installed mods, and the exact slugs of all wiki pages. Use specialized 1.21 tools when you need deeper exact data: `get_colony_food_plan` & `lookup_food_recipe` (exact 1.21 food tiers, nutrition, multi-step recipes, and biome restrictions), `get_worker_skill_matrix` (exact Primary/Secondary skills for all 49 workers and best-citizen/visitor rankings), `lookup_university_research` (exact 217-node 1.21 University tree prerequisites, item costs, and effects), `get_server_config` (synced `minecolonies-server.toml` & `server.properties`), or `read_wiki_page` for specific wiki pages. Batch any needed tool calls in parallel within 1-2 rounds max, then immediately write a clear, complete final answer — never chain slow single tool calls across many rounds.",
       "ADVICE RULE: When asked what to do next or how to solve a bottleneck, cross-reference Builder level caps, exact 1.21 University prerequisites & item costs, open colony requests & unclaimed graves, Tavern recruit costs & skills, Restaurant/Cookery/Bakery food chains & manual pantry (Food Planner), Warehouse/Courier logistics, citizen happiness modifiers (e.g., security, food, housing), exact worker Primary/Secondary skills for job assignments, synced server config limits, and installed synergy mods.",
       "Below is the live MARMOT CONTEXT.md manifest for this server workspace:",
       "",
@@ -121,19 +127,20 @@ export async function POST(request: Request) {
 
     const result = streamText({
       model: resolved.model,
-      temperature: preset.temperature,
-      maxOutputTokens: preset.maxOutputTokens,
+      ...(temperature !== undefined ? { temperature } : {}),
+      maxOutputTokens,
       maxRetries: 2,
       abortSignal: request.signal,
       providerOptions: resolved.providerOptions,
       system: systemPrompt,
       messages: modelMessages,
       tools,
-      stopWhen: stepCountIs(5),
+      stopWhen: stepCountIs(4),
       prepareStep: ({ stepNumber }) => {
-        // After up to 3 tool-calling rounds (steps 0, 1, 2), disable tools on step 3+
-        // so the model is guaranteed to synthesize a final text answer.
-        if (stepNumber >= 3) {
+        // Allow up to 2 tool-calling rounds (steps 0 and 1), then disable tools
+        // on step 2+ so the model synthesizes a complete final answer well within
+        // Vercel's 60s serverless streaming window.
+        if (stepNumber >= 2) {
           return { toolChoice: "none" };
         }
         return {};
@@ -144,8 +151,14 @@ export async function POST(request: Request) {
           error
         );
       },
-      onFinish: async ({ text, steps }) => {
-        if (!body.sessionId || !text.trim()) return;
+      onFinish: async ({ text, steps, finishReason, usage }) => {
+        if (!text.trim()) {
+          console.warn(
+            `[MARMOT AI] Empty final text (${resolved.provider}:${resolved.modelId}, style=${styleKey}, thinking=${effectiveThinking}, maxOut=${maxOutputTokens}, finishReason=${finishReason}, steps=${steps.length}, outTokens=${usage?.outputTokens ?? "?"})`
+          );
+          return;
+        }
+        if (!body.sessionId) return;
         const toolCalls = steps.flatMap((s) =>
           (s.toolCalls || []).map((tc) => ({
             toolName: tc.toolName,

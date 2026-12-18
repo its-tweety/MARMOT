@@ -499,12 +499,16 @@ export function AssistantClient({
                         )
                       ) : isBusy ? (
                         <p className="font-mono-code text-xs text-[#70e6d8]">
-                          Consulting wiki &amp; colony data...
+                          {m.parts.some((p) => p.type === "reasoning")
+                            ? "Reasoning & synthesizing advice..."
+                            : "Consulting wiki & colony data..."}
                         </p>
                       ) : (
                         <p className="font-mono-code text-xs text-[#f7d665]">
-                          No text response was generated after tool lookup. Please try
-                          sending again or switching model.
+                          No text response was generated before the stream ended (can
+                          happen on very broad prompts with High reasoning if the 60s
+                          server limit is reached). Try Reasoning: Medium, ask in
+                          smaller batches, or retry.
                         </p>
                       )}
                     </div>

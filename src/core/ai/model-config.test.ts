@@ -7,6 +7,8 @@ import {
   normalizeResponseStyle,
   normalizeThinkingLevel,
   resolveEffectiveThinkingLevel,
+  resolveMaxOutputTokens,
+  shouldOmitTemperature,
 } from "./model-config";
 
 describe("AI model-config", () => {
@@ -46,5 +48,15 @@ describe("AI model-config", () => {
     expect(resolveEffectiveThinkingLevel("detailed", "auto")).toBe("high");
     expect(resolveEffectiveThinkingLevel("balanced", "high")).toBe("high");
     expect(resolveEffectiveThinkingLevel("detailed", "low")).toBe("low");
+  });
+
+  it("allocates reasoning token headroom and omits temperature for OpenRouter reasoning models", () => {
+    expect(resolveMaxOutputTokens("concise", "low")).toBe(2600);
+    expect(resolveMaxOutputTokens("balanced", "medium")).toBe(6000);
+    expect(resolveMaxOutputTokens("detailed", "high")).toBe(12000);
+
+    expect(shouldOmitTemperature("openrouter", "anthropic/claude-sonnet-5.5")).toBe(true);
+    expect(shouldOmitTemperature("openrouter", "openai/gpt-6.2-sol")).toBe(true);
+    expect(shouldOmitTemperature("google", "gemini-3.8-flash")).toBe(false);
   });
 });
