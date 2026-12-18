@@ -67,7 +67,35 @@ export function AssistantClient({
   const [prefsLoaded, setPrefsLoaded] = useState(false);
   const [input, setInput] = useState<string>(initialPrompt);
   const [clientError, setClientError] = useState<string | null>(null);
+  const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  async function handleCopyMarkdown(messageId: string, markdown: string) {
+    try {
+      await navigator.clipboard.writeText(markdown);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = markdown;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+    setCopiedMessageId(messageId);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => {
+      setCopiedMessageId((prev) => (prev === messageId ? null : prev));
+    }, 2000);
+  }
 
   // Restore user preferences from localStorage (only if the saved model's provider is configured)
   useEffect(() => {
@@ -487,6 +515,16 @@ export function AssistantClient({
                             Tool: {getToolName(tp)}
                           </PixelBadge>
                         ))}
+                        {!isUser && textContent && (
+                          <button
+                            type="button"
+                            onClick={() => void handleCopyMarkdown(m.id, textContent)}
+                            className="ml-auto border border-[#3a435a] bg-[#1a2030] px-2 py-0.5 font-mono-code text-[10px] text-[#b4bfd6] transition-colors hover:border-[#2ec26b] hover:text-[#7ff2ab]"
+                            title="Copy raw Markdown response"
+                          >
+                            {copiedMessageId === m.id ? "Copied!" : "Copy MD"}
+                          </button>
+                        )}
                       </div>
 
                       {textContent ? (
