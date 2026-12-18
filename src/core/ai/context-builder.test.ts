@@ -115,7 +115,58 @@ describe("MARMOT Live Context Builder", () => {
                 requested: true,
               },
             ],
+            openRequests: [
+              {
+                kind: "item",
+                itemLabel: "Honey Bottle",
+                itemId: "minecraft:honey_bottle",
+                count: 16,
+                state: "in_progress",
+                isBuildingResource: false,
+                requesterLabel: "Bakery Lv 3",
+                requesterPos: { x: 112, y: 64, z: -15 },
+              },
+            ],
+            tavernVisitors: [
+              {
+                id: 101,
+                name: "Alden Fairweather",
+                recruitItemId: "minecraft:baked_potato",
+                recruitItemLabel: "Baked Potato",
+                recruitCostQty: 47,
+                skills: { Intelligence: 12, Knowledge: 9, Athletics: 6 },
+                topSkills: [
+                  { skill: "Intelligence", level: 12 },
+                  { skill: "Knowledge", level: 9 },
+                ],
+              },
+            ],
+            graves: [
+              {
+                x: 104,
+                y: 64,
+                z: -12,
+                reserved: false,
+              },
+            ],
           },
+        },
+      },
+      activeColonyPantry: {
+        manualIngredients: ["minecraft:wheat", "minecraft:egg", "minecraft:milk_bucket"],
+        assumeContainersAndWater: true,
+      },
+      syncedServerConfig: {
+        syncedAt: "2026-12-18T02:00:00Z",
+        minecoloniesConfigPath: "world/serverconfig/minecolonies-server.toml",
+        minecoloniesSettings: {
+          "citizens.maxcitizenpercolony": 50,
+          "gameplay.foodmodifier": 1.0,
+        },
+        serverPropertiesPath: "server.properties",
+        serverProperties: {
+          difficulty: "hard",
+          "view-distance": 12,
         },
       },
       mods: [
@@ -149,6 +200,19 @@ describe("MARMOT Live Context Builder", () => {
     expect(md).toContain("Build Hospital");
     expect(md).toContain("Active Work Orders");
     expect(md).toContain("UPGRADE Lv 1 -> Lv 2");
+    expect(md).toContain("Open Colony Requests");
+    expect(md).toContain("16x **Honey Bottle**");
+    expect(md).toContain("Tavern Visitors");
+    expect(md).toContain("Alden Fairweather");
+    expect(md).toContain("47x Baked Potato");
+    expect(md).toContain("Unclaimed Graves");
+    expect(md).toContain("104, 64, -12");
+    expect(md).toContain("Colony Food Plan");
+    expect(md).toContain("Server Configuration (Synced via SFTP)");
+    expect(md).toContain("maxcitizenpercolony");
+    expect(md).toContain("difficulty");
     expect(md).toContain("Knowledge Base File Index");
+    expect(md).toContain("worker-skills.json");
+    expect(md).toContain("university-research.json");
   });
 });
