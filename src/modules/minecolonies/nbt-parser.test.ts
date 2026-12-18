@@ -406,4 +406,208 @@ describe("MineColonies NBT Parser", () => {
     expect(diff.updated).toHaveLength(1);
     expect(diff.updated[0].previousLevel).toBe(2);
   });
+
+  it("extracts open requests, tavern visitors, and unclaimed graves", async () => {
+    const compound: nbt.NBT = {
+      type: nbt.TagType.Compound,
+      name: "",
+      value: {
+        id: { type: nbt.TagType.Int, value: 1 },
+        name: { type: nbt.TagType.String, value: "Oakhold" },
+        buildingManager: {
+          type: nbt.TagType.Compound,
+          value: {
+            buildings: {
+              type: nbt.TagType.List,
+              value: {
+                type: nbt.TagType.Compound,
+                value: [
+                  {
+                    type: { type: nbt.TagType.String, value: "minecolonies:builder" },
+                    level: { type: nbt.TagType.Int, value: 3 },
+                    location: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        x: { type: nbt.TagType.Int, value: 100 },
+                        y: { type: nbt.TagType.Int, value: 64 },
+                        z: { type: nbt.TagType.Int, value: -200 },
+                      },
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        },
+        visitManager: {
+          type: nbt.TagType.Compound,
+          value: {
+            visitors: {
+              type: nbt.TagType.List,
+              value: {
+                type: nbt.TagType.Compound,
+                value: [
+                  {
+                    id: { type: nbt.TagType.Int, value: -10 },
+                    name: { type: nbt.TagType.String, value: "Karter Gold" },
+                    rcostqty: { type: nbt.TagType.Int, value: 26 },
+                    rcost: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        id: { type: nbt.TagType.String, value: "minecolonies:pasta_plain" },
+                        count: { type: nbt.TagType.Int, value: 1 },
+                      },
+                    },
+                    newSkills: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        levelMap: {
+                          type: nbt.TagType.List,
+                          value: {
+                            type: nbt.TagType.Compound,
+                            value: [
+                              {
+                                skill: { type: nbt.TagType.Int, value: 6 },
+                                level: { type: nbt.TagType.Int, value: 18 },
+                              },
+                              {
+                                skill: { type: nbt.TagType.Int, value: 8 },
+                                level: { type: nbt.TagType.Int, value: 14 },
+                              },
+                            ],
+                          },
+                        },
+                      },
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        },
+        graveManager: {
+          type: nbt.TagType.Compound,
+          value: {
+            graves: {
+              type: nbt.TagType.List,
+              value: {
+                type: nbt.TagType.Compound,
+                value: [
+                  {
+                    pos: {
+                      type: nbt.TagType.Compound,
+                      value: {
+                        x: { type: nbt.TagType.Int, value: 105 },
+                        y: { type: nbt.TagType.Int, value: 64 },
+                        z: { type: nbt.TagType.Int, value: -195 },
+                      },
+                    },
+                    reserved: { type: nbt.TagType.Byte, value: 0 },
+                  },
+                ],
+              },
+            },
+          },
+        },
+        requestManager: {
+          type: nbt.TagType.Compound,
+          value: {
+            DataStores: {
+              type: nbt.TagType.Compound,
+              value: {
+                Data: {
+                  type: nbt.TagType.Compound,
+                  value: {
+                    List: {
+                      type: nbt.TagType.List,
+                      value: {
+                        type: nbt.TagType.Compound,
+                        value: [
+                          {
+                            Value: {
+                              type: nbt.TagType.Compound,
+                              value: {
+                                NType: { type: nbt.TagType.Int, value: 32 },
+                                Data: {
+                                  type: nbt.TagType.Compound,
+                                  value: {
+                                    List: {
+                                      type: nbt.TagType.List,
+                                      value: {
+                                        type: nbt.TagType.Compound,
+                                        value: [
+                                          {
+                                            Request: {
+                                              type: nbt.TagType.Compound,
+                                              value: {
+                                                NType: { type: nbt.TagType.Int, value: 5 },
+                                                Data: {
+                                                  type: nbt.TagType.Compound,
+                                                  value: {
+                                                    State: { type: nbt.TagType.Int, value: 4 },
+                                                    Requested: {
+                                                      type: nbt.TagType.Compound,
+                                                      value: {
+                                                        BuildingRes: { type: nbt.TagType.Byte, value: 1 },
+                                                        Count: { type: nbt.TagType.Int, value: 12 },
+                                                        Stack: {
+                                                          type: nbt.TagType.Compound,
+                                                          value: {
+                                                            id: { type: nbt.TagType.String, value: "minecraft:bookshelf" },
+                                                            count: { type: nbt.TagType.Int, value: 1 },
+                                                          },
+                                                        },
+                                                      },
+                                                    },
+                                                  },
+                                                },
+                                              },
+                                            },
+                                          },
+                                        ],
+                                      },
+                                    },
+                                  },
+                                },
+                              },
+                            },
+                          },
+                        ],
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    };
+
+    const gz = gzipSync(nbt.writeUncompressed(compound));
+    const parsed = await parseMinecoloniesNbtBuffer(gz);
+
+    expect(parsed.citizensSummary.tavernVisitors).toHaveLength(1);
+    expect(parsed.citizensSummary.tavernVisitors?.[0]).toMatchObject({
+      name: "Karter Gold",
+      recruitCostQty: 26,
+      recruitItemLabel: "Pasta Plain",
+    });
+    expect(parsed.citizensSummary.tavernVisitors?.[0].topSkills[0]).toEqual({
+      skill: "Adaptability",
+      level: 18,
+    });
+
+    expect(parsed.citizensSummary.graves).toEqual([
+      { x: 105, y: 64, z: -195, reserved: false },
+    ]);
+
+    expect(parsed.citizensSummary.openRequests).toHaveLength(1);
+    expect(parsed.citizensSummary.openRequests?.[0]).toMatchObject({
+      kind: "item",
+      itemLabel: "Bookshelf",
+      count: 12,
+      isBuildingResource: true,
+    });
+  });
 });
