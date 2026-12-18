@@ -41,11 +41,7 @@ export function BiomesAndMechanicsTab({ catalog }: { catalog: FoodCatalog }) {
   return (
     <div className="space-y-6">
       {/* Any-Biome MineColonies Crops */}
-      <PixelPanel
-        variant="stone"
-        title="Universal MineColonies Crops (Grow in Any Biome)"
-        subtitle="These 5 MineColonies crops drop from Short/Tall Grass and grow on MineColonies Farmland in every biome."
-      >
+      <PixelPanel variant="stone" title="Universal Crops (Any Biome)">
         <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
           {universalCrops.map((crop) => (
             <div key={crop.id} className="pixel-slot p-3">
@@ -138,11 +134,7 @@ export function BiomesAndMechanicsTab({ catalog }: { catalog: FoodCatalog }) {
       </div>
 
       {/* Cooking Biome Rules & Residence Level Table */}
-      <PixelPanel
-        variant="oak"
-        title="MineColonies 1.21 Food & Residence Rules (Exact Source Mechanics)"
-        subtitle="Cookery and Bakery recipes have NO biome lock — biome restrictions apply only to growing crops. Higher Residence levels demand better nutrition, diversity, and MineColonies meals."
-      >
+      <PixelPanel variant="oak" title="Food & Residence Rules">
         <div className="space-y-4 p-4">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse border-2 border-[#3b2919] text-left text-xs">
@@ -299,8 +291,7 @@ export function FoodCodexTab({ catalog }: { catalog: FoodCatalog }) {
 
   return (
     <PixelPanel
-      title={`MineColonies 1.21 Food Codex (${catalog.items.length} Items · ${catalog.recipes.length} Recipes)`}
-      subtitle="Extracted directly from MineColonies 1.21 source. Click any item to inspect recipes and derivative uses."
+      title={`Food Codex (${catalog.items.length} Items · ${catalog.recipes.length} Recipes)`}
     >
       <div className="space-y-4 p-4">
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
@@ -392,7 +383,6 @@ export function FoodCodexTab({ catalog }: { catalog: FoodCatalog }) {
                   </div>
 
                   <div className="mt-1.5 flex flex-wrap gap-1 text-[10px]">
-                    <PixelBadge tone="stone">{item.category}</PixelBadge>
                     {item.nutrition > 0 && (
                       <PixelBadge tone="emerald">
                         Nutr {item.nutrition} · Sat {effSat}
