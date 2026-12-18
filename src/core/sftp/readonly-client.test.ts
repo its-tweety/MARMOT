@@ -19,6 +19,15 @@ describe("Read-only SFTP guardrails", () => {
       assertAllowedReadOnlyPath("world/DIM-1/region/r.0.0.mca", "world")
     ).toBe("world/DIM-1/region/r.0.0.mca");
     expect(assertAllowedReadOnlyPath("mods", "world")).toBe("mods");
+    expect(
+      assertAllowedReadOnlyPath("world/serverconfig/minecolonies-server.toml", "world")
+    ).toBe("world/serverconfig/minecolonies-server.toml");
+    expect(
+      assertAllowedReadOnlyPath("config/minecolonies-server.toml", "world")
+    ).toBe("config/minecolonies-server.toml");
+    expect(assertAllowedReadOnlyPath("server.properties", "world")).toBe(
+      "server.properties"
+    );
   });
 
   it("blocks path traversal and non-whitelisted sensitive server files", () => {
@@ -26,13 +35,16 @@ describe("Read-only SFTP guardrails", () => {
       assertAllowedReadOnlyPath("world/minecolonies/../../server.properties", "world")
     ).toThrow(/traversal/i);
     expect(() =>
-      assertAllowedReadOnlyPath("server.properties", "world")
+      assertAllowedReadOnlyPath("config/other-secret.toml", "world")
     ).toThrow(/allowlist/i);
     expect(() =>
       assertAllowedReadOnlyPath("world/level.dat", "world")
     ).toThrow(/allowlist/i);
     expect(() =>
       assertAllowedReadOnlyPath("ops.json", "world")
+    ).toThrow(/allowlist/i);
+    expect(() =>
+      assertAllowedReadOnlyPath("whitelist.json", "world")
     ).toThrow(/allowlist/i);
     expect(() =>
       assertAllowedReadOnlyPath("world/minecolonies\\colony1.dat", "world")

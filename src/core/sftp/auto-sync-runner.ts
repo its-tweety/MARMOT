@@ -7,6 +7,7 @@ import {
 import {
   discoverRemoteColonies,
   fetchRemoteColonyDat,
+  fetchRemoteServerConfigs,
   fetchRemoteSparseTerrainChunks,
 } from "./campfire-sync";
 import { encodeRgbaToPngDataUrl } from "./png-encoder";
@@ -264,5 +265,18 @@ export async function runAutoSyncForWorkspace(
     });
     results.push(res);
   }
+
+  // Opportunistically refresh server configs when running workspace cron (non-fatal)
+  if (!options.onlyColonyId && getSftpStatusSummary().configured) {
+    try {
+      const cfg = await fetchRemoteServerConfigs();
+      if (cfg.minecoloniesConfigPath || cfg.serverPropertiesPath) {
+        await store.saveSyncedServerConfig(workspaceId, cfg);
+      }
+    } catch (err) {
+      console.error("[MARMOT AutoSync] Server config sync skipped:", err);
+    }
+  }
+
   return results;
 }

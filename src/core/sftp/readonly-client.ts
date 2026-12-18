@@ -149,9 +149,17 @@ export function assertAllowedReadOnlyPath(
     "mods",
   ];
 
-  const isAllowed = allowedPrefixes.some(
-    (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`)
-  );
+  const allowedExactFiles = new Set([
+    `${cleanWorld}/serverconfig/minecolonies-server.toml`,
+    "config/minecolonies-server.toml",
+    "server.properties",
+  ]);
+
+  const isAllowed =
+    allowedExactFiles.has(normalized) ||
+    allowedPrefixes.some(
+      (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`)
+    );
 
   if (!isAllowed) {
     throw new Error(
