@@ -2,6 +2,7 @@ import React from "react";
 import { getCurrentUser } from "@/core/auth/session";
 import { getDataStore } from "@/core/storage";
 import { buildLiveContext } from "@/core/ai/context-builder";
+import { buildExternalColonyContext } from "@/core/ai/external-context-builder";
 import { ContextInspectorClient } from "./context-inspector-client";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function ContextPage({
   searchParams,
 }: {
-  searchParams: Promise<{ colonyId?: string }>;
+  searchParams: Promise<{ colonyId?: string; mode?: string }>;
 }) {
   const params = await searchParams;
   const user = await getCurrentUser();
@@ -18,15 +19,20 @@ export default async function ContextPage({
   const colonies = await store.listColonies(workspace.id);
 
   const selectedColonyId = params.colonyId || colonies[0]?.id || "";
-  const initialContext = await buildLiveContext({
-    colonyId: selectedColonyId || null,
-  });
+  const initialMode = params.mode === "external" ? "external" : "internal";
+
+  const [initialContext, initialExternalContext] = await Promise.all([
+    buildLiveContext({ colonyId: selectedColonyId || null }),
+    buildExternalColonyContext({ colonyId: selectedColonyId || null }),
+  ]);
 
   return (
     <ContextInspectorClient
       initialContext={initialContext}
+      initialExternalContext={initialExternalContext}
       colonies={colonies}
       initialColonyId={selectedColonyId}
+      initialMode={initialMode}
     />
   );
 }
