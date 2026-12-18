@@ -13,6 +13,7 @@ import type {
   ColonyTerrainMapData,
   Modloader,
   ServerMod,
+  SyncedServerConfig,
   Workspace,
   WorkspaceUser,
 } from "@/core/types";
@@ -78,6 +79,11 @@ export interface UpsertModInput {
 export interface DataStore {
   getOrCreateWorkspace(user?: WorkspaceUser | null): Promise<Workspace>;
   updateWorkspace(workspaceId: string, input: UpdateWorkspaceInput): Promise<Workspace>;
+  getSyncedServerConfig(workspaceId: string): Promise<SyncedServerConfig | null>;
+  saveSyncedServerConfig(
+    workspaceId: string,
+    config: SyncedServerConfig
+  ): Promise<SyncedServerConfig>;
 
   listColonies(workspaceId: string): Promise<Colony[]>;
   getColonyFullState(colonyId: string): Promise<ColonyFullState | null>;

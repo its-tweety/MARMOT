@@ -3,6 +3,11 @@ import {
   type ReadOnlySftpHandle,
 } from "./readonly-client";
 import {
+  parseMinecoloniesServerToml,
+  parseServerPropertiesSafe,
+} from "./server-config-parser";
+import type { SyncedServerConfig } from "@/core/types";
+import {
   coalesceChunkByteRanges,
   parseAnvilLocationHeader,
   type RegionCoord,
@@ -272,5 +277,51 @@ export async function listRemoteServerModJars(): Promise<string[]> {
       .filter((e) => e.type === "file" && e.name.toLowerCase().endsWith(".jar"))
       .map((e) => e.name)
       .sort((a, b) => a.localeCompare(b));
+  });
+}
+
+const MAX_CONFIG_FILE_BYTES = 512 * 1024; // 512 KB
+
+/**
+ * Strictly read-only fetch of `minecolonies-server.toml` (checking NeoForge's
+ * `world/serverconfig/` first, then `config/`) and allowlisted gameplay keys from
+ * `server.properties`.
+ */
+export async function fetchRemoteServerConfigs(): Promise<SyncedServerConfig> {
+  return withReadOnlySftp(async (sftp) => {
+    let minecoloniesConfigPath: string | null = null;
+    let minecoloniesSettings: SyncedServerConfig["minecoloniesSettings"] = {};
+
+    const mcCandidates = [
+      `${sftp.worldRoot}/serverconfig/minecolonies-server.toml`,
+      "config/minecolonies-server.toml",
+    ];
+    for (const candidate of mcCandidates) {
+      if (await sftp.exists(candidate)) {
+        const buf = await sftp.readFileBuffer(candidate, MAX_CONFIG_FILE_BYTES);
+        minecoloniesConfigPath = candidate;
+        minecoloniesSettings = parseMinecoloniesServerToml(buf.toString("utf-8"));
+        break;
+      }
+    }
+
+    let serverPropertiesPath: string | null = null;
+    let serverProperties: SyncedServerConfig["serverProperties"] = {};
+    if (await sftp.exists("server.properties")) {
+      const buf = await sftp.readFileBuffer(
+        "server.properties",
+        MAX_CONFIG_FILE_BYTES
+      );
+      serverPropertiesPath = "server.properties";
+      serverProperties = parseServerPropertiesSafe(buf.toString("utf-8"));
+    }
+
+    return {
+      syncedAt: new Date().toISOString(),
+      minecoloniesConfigPath,
+      minecoloniesSettings,
+      serverPropertiesPath,
+      serverProperties,
+    };
   });
 }

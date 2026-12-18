@@ -86,3 +86,20 @@ Also run `npm run build` whenever you:
    - Enable RLS with `public.is_workspace_member(...)`.
    - Explicitly add `GRANT` statements for `service_role` and `authenticated` (required by modern Supabase PostgREST).
    - Remind the user to run the migration SQL in Supabase SQL Editor.
+
+---
+
+## 6. Refreshing MineColonies Knowledge Bases
+
+- **Official Wiki (`ldtteam/MinecoloniesWiki`)**:
+  ```bash
+  npm run wiki:sync
+  ```
+- **MineColonies Source Code (`minecolonies-release-1.21` — gitignored)**:
+  Whenever you update the local MineColonies source repo, regenerate all 3 source-derived catalogs (`food-catalog.json`, `worker-skills.json`, and `university-research.json`) deterministically with:
+  ```bash
+  npm run mc:extract
+  # or specify a custom repo folder:
+  npm run mc:extract -- --source /path/to/minecolonies
+  ```
+  Then run `npm test` to validate the updated JSON catalogs.

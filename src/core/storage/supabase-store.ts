@@ -19,6 +19,7 @@ import {
   type ColonyTerrainMapData,
   type Modloader,
   type ServerMod,
+  type SyncedServerConfig,
   type Workspace,
   type WorkspaceUser,
 } from "@/core/types";
@@ -252,6 +253,42 @@ export class SupabaseDataStore implements DataStore {
       .single();
     if (error || !data) throw new Error(error?.message || "Failed to update workspace");
     return mapWorkspace(data);
+  }
+
+  async getSyncedServerConfig(
+    workspaceId: string
+  ): Promise<SyncedServerConfig | null> {
+    const { data, error } = await this.db
+      .from("server_mods")
+      .select("custom_markdown_notes")
+      .eq("workspace_id", workspaceId)
+      .eq("slug", "__marmot_server_config__")
+      .maybeSingle();
+    if (error || !data?.custom_markdown_notes) return null;
+    try {
+      return JSON.parse(data.custom_markdown_notes) as SyncedServerConfig;
+    } catch {
+      return null;
+    }
+  }
+
+  async saveSyncedServerConfig(
+    workspaceId: string,
+    config: SyncedServerConfig
+  ): Promise<SyncedServerConfig> {
+    const { error } = await this.db.from("server_mods").upsert(
+      {
+        workspace_id: workspaceId,
+        slug: "__marmot_server_config__",
+        name: "__marmot_server_config__",
+        source_platform: "manual",
+        custom_markdown_notes: JSON.stringify(config),
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: "workspace_id,slug" }
+    );
+    if (error) throw new Error(error.message);
+    return config;
   }
 
   async listColonies(workspaceId: string): Promise<Colony[]> {
@@ -655,6 +692,7 @@ export class SupabaseDataStore implements DataStore {
       .from("server_mods")
       .select("*")
       .eq("workspace_id", workspaceId)
+      .not("slug", "like", "__marmot_%")
       .order("integrates_minecolonies", { ascending: false })
       .order("name", { ascending: true });
     if (error) throw new Error(error.message);
@@ -742,7 +780,8 @@ export class SupabaseDataStore implements DataStore {
     let query = this.db
       .from("server_mods")
       .delete({ count: "exact" })
-      .eq("workspace_id", workspaceId);
+      .eq("workspace_id", workspaceId)
+      .not("slug", "like", "__marmot_%");
     if (modIds && modIds.length > 0) {
       query = query.in("id", modIds);
     }

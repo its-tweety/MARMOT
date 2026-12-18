@@ -1,5 +1,13 @@
 export type Modloader = "neoforge" | "forge" | "fabric" | "quilt";
 
+export interface SyncedServerConfig {
+  syncedAt: string;
+  minecoloniesConfigPath: string | null;
+  minecoloniesSettings: Record<string, string | number | boolean | string[]>;
+  serverPropertiesPath: string | null;
+  serverProperties: Record<string, string | number | boolean>;
+}
+
 export interface Workspace {
   id: string;
   slug: string;
