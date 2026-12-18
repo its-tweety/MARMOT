@@ -1,7 +1,7 @@
 export interface ModuleNavItem {
   label: string;
   href: string;
-  icon: "castle" | "book" | "map" | "package" | "sparkles" | "compass" | "wrench" | "scroll";
+  icon: "castle" | "book" | "map" | "package" | "sparkles" | "compass" | "wrench" | "scroll" | "wheat";
   badge?: string;
 }
 

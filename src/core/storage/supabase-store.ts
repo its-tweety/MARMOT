@@ -1,6 +1,10 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { getSupabaseSecretKey, getSupabaseUrl } from "@/core/auth/supabase-env";
 import {
+  DEFAULT_COLONY_FOOD_PANTRY,
+  type ColonyFoodPantry,
+} from "@/modules/minecolonies-food/types";
+import {
   DEFAULT_COLONY_AUTOSYNC_CONFIG,
   type ChatMessageRecord,
   type ChatSession,
@@ -596,6 +600,49 @@ export class SupabaseDataStore implements DataStore {
     const { error } = await this.db.from("colony_snapshots").insert({
       colony_id: colonyId,
       source_filename: "__marmot_autosync_config__",
+      imported_at: new Date().toISOString(),
+      raw_summary_json: merged,
+    });
+    if (error) throw new Error(error.message);
+    return merged;
+  }
+
+  async getColonyFoodPantry(colonyId: string): Promise<ColonyFoodPantry> {
+    const { data, error } = await this.db
+      .from("colony_snapshots")
+      .select("raw_summary_json")
+      .eq("colony_id", colonyId)
+      .eq("source_filename", "__marmot_food_pantry__")
+      .order("imported_at", { ascending: false })
+      .limit(1);
+    if (error) throw new Error(error.message);
+    const saved = data?.[0]?.raw_summary_json as
+      | Partial<ColonyFoodPantry>
+      | undefined;
+    return {
+      ...DEFAULT_COLONY_FOOD_PANTRY,
+      ...(saved || {}),
+    };
+  }
+
+  async saveColonyFoodPantry(
+    colonyId: string,
+    pantry: ColonyFoodPantry
+  ): Promise<ColonyFoodPantry> {
+    const merged: ColonyFoodPantry = {
+      ...DEFAULT_COLONY_FOOD_PANTRY,
+      ...pantry,
+      manualIngredients: Array.from(new Set(pantry.manualIngredients || [])),
+    };
+    await this.db
+      .from("colony_snapshots")
+      .delete()
+      .eq("colony_id", colonyId)
+      .eq("source_filename", "__marmot_food_pantry__");
+
+    const { error } = await this.db.from("colony_snapshots").insert({
+      colony_id: colonyId,
+      source_filename: "__marmot_food_pantry__",
       imported_at: new Date().toISOString(),
       raw_summary_json: merged,
     });

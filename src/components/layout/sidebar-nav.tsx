@@ -67,7 +67,13 @@ export function SidebarNav() {
                 label={item.label}
                 icon={item.icon}
                 active={isActive(item.href)}
-                accent={mod.accentColor === "copper" ? "copper" : "emerald"}
+                accent={
+                  mod.accentColor === "copper"
+                    ? "copper"
+                    : mod.accentColor === "gold"
+                      ? "gold"
+                      : "emerald"
+                }
               />
             ))}
           </div>
