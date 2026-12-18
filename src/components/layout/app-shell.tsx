@@ -29,9 +29,6 @@ export function AppShell({ workspace, user, systemError, children }: AppShellPro
             >
               MARMOT
             </Link>
-            <p className="truncate text-[11px] text-[#98a3bc]">
-              Modular MC Online Tool
-            </p>
           </div>
         </div>
 
@@ -58,11 +55,7 @@ export function AppShell({ workspace, user, systemError, children }: AppShellPro
                 <span className="truncate font-pixel text-[11px] text-[#eef2fa]">
                   {user.displayName}
                 </span>
-                {user.isLocalDev ? (
-                  <PixelBadge tone="gold">LOCAL DEV</PixelBadge>
-                ) : (
-                  <PixelBadge tone="emerald">CLOUD</PixelBadge>
-                )}
+                {user.isLocalDev && <PixelBadge tone="gold">LOCAL DEV</PixelBadge>}
               </div>
               <span className="truncate font-mono-code text-[10px] text-[#7f8ba6]">
                 {user.email}
