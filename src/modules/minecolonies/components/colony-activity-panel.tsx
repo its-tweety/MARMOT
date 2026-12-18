@@ -16,12 +16,23 @@ export function ColonyActivityPanel({
   const events = useMemo(() => summary?.recentEvents || [], [summary]);
   const raids = useMemo(() => summary?.raidHistory || [], [summary]);
   const fields = useMemo(() => summary?.fields || [], [summary]);
+  const openRequests = useMemo(() => summary?.openRequests || [], [summary]);
+  const tavernVisitors = useMemo(() => summary?.tavernVisitors || [], [summary]);
+  const graves = useMemo(() => summary?.graves || [], [summary]);
 
   const [selectedStatId, setSelectedStatId] = useState<string>(
     stats[0]?.id || ""
   );
+  const [showCourierRequests, setShowCourierRequests] = useState(false);
   const [eventFilter, setEventFilter] = useState<string>("all");
   const [eventSearch, setEventSearch] = useState<string>("");
+
+  const visibleRequests = useMemo(() => {
+    if (showCourierRequests) return openRequests;
+    return openRequests.filter(
+      (r) => r.kind !== "pickup" && r.kind !== "delivery"
+    );
+  }, [openRequests, showCourierRequests]);
 
   const activeStat =
     stats.find((s) => s.id === selectedStatId) || stats[0] || null;
@@ -102,6 +113,109 @@ export function ColonyActivityPanel({
           tone="stone"
         />
       </div>
+
+      {/* Unclaimed Graves Alert (only shown when graves exist) */}
+      {graves.length > 0 && (
+        <PixelPanel
+          variant="stone"
+          title={`Unclaimed Graves (${graves.length})`}
+          className="border-[#d94c4c]"
+        >
+          <div className="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-3">
+            {graves.map((g, idx) => (
+              <div key={idx} className="pixel-slot flex items-center justify-between gap-2 p-3">
+                <span className="font-mono-code text-xs text-[#ffb0b0]">
+                  X {g.x} / Y {g.y} / Z {g.z}
+                </span>
+                <PixelBadge tone={g.reserved ? "gold" : "redstone"}>
+                  {g.reserved ? "Undertaker En Route" : "Unclaimed"}
+                </PixelBadge>
+              </div>
+            ))}
+          </div>
+        </PixelPanel>
+      )}
+
+      {/* Open Requests (Clipboard) */}
+      {openRequests.length > 0 && (
+        <PixelPanel
+          title={`Open Requests (${visibleRequests.length})`}
+          headerRight={
+            <label className="flex cursor-pointer items-center gap-1.5 text-xs text-[#98a3bc]">
+              <input
+                type="checkbox"
+                checked={showCourierRequests}
+                onChange={(e) => setShowCourierRequests(e.target.checked)}
+                className="accent-[#e6b83c]"
+              />
+              <span>Include Couriers ({openRequests.length})</span>
+            </label>
+          }
+        >
+          <div className="max-h-80 space-y-1.5 overflow-y-auto p-4">
+            {visibleRequests.length === 0 ? (
+              <p className="text-xs text-[#98a3bc]">
+                No pending material or tool requests.
+              </p>
+            ) : (
+              visibleRequests.map((req, idx) => (
+                <div
+                  key={idx}
+                  className="pixel-slot flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs"
+                >
+                  <div className="min-w-0 flex-1">
+                    <span className="font-mono-code font-bold text-[#f7d665]">
+                      {req.count}×
+                    </span>{" "}
+                    <span className="text-[#eef2fa]">{req.itemLabel}</span>
+                    <span className="ml-2 text-[11px] text-[#98a3bc]">
+                      · {req.requesterLabel}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {req.isBuildingResource && (
+                      <PixelBadge tone="gold">Builder</PixelBadge>
+                    )}
+                    {req.kind !== "item" && (
+                      <PixelBadge tone="stone">{req.kind}</PixelBadge>
+                    )}
+                    {req.state === "failed" && (
+                      <PixelBadge tone="redstone">Stuck</PixelBadge>
+                    )}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </PixelPanel>
+      )}
+
+      {/* Tavern Visitors */}
+      {tavernVisitors.length > 0 && (
+        <PixelPanel title={`Tavern Visitors (${tavernVisitors.length})`}>
+          <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
+            {tavernVisitors.map((v) => (
+              <div key={v.id} className="pixel-slot p-3">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="font-pixel text-xs text-[#f4f7ff]">
+                    {v.name}
+                  </span>
+                  <PixelBadge tone="gold">
+                    {v.recruitCostQty}× {v.recruitItemLabel}
+                  </PixelBadge>
+                </div>
+                {v.topSkills.length > 0 && (
+                  <p className="mt-2 font-mono-code text-[11px] text-[#70e6d8]">
+                    {v.topSkills
+                      .map((s) => `${s.skill} ${s.level}`)
+                      .join(" · ")}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </PixelPanel>
+      )}
 
       {/* Farm Fields */}
       <PixelPanel title={`Farm Fields (${fields.length})`}>
