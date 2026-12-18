@@ -21,6 +21,7 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 
-# tmp wiki clone
+# tmp wiki clone & local MineColonies source reference
 .tmp-wiki/
+minecolonies-release-1.21/
 coverage/

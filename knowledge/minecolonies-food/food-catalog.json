@@ -1,0 +1,6521 @@
+{
+  "meta": {
+    "source": "minecolonies-release-1.21",
+    "minecraftVersion": "1.21",
+    "generatedAt": "2026-12-18T02:08:38.741Z",
+    "buildingIdStandard": "knowledge/minecolonies/index/buildings.json",
+    "counts": {
+      "totalItems": 150,
+      "minecoloniesFoodItems": 64,
+      "citizenEdibleMinecoloniesFoods": 62,
+      "tier1Foods": 23,
+      "tier2Foods": 24,
+      "tier3Foods": 17,
+      "minecoloniesCrops": 15,
+      "totalRecipes": 107,
+      "biomeTags": 4
+    }
+  },
+  "mechanics": {
+    "foodQueueSize": 10,
+    "foodHappinessWeight": 3,
+    "homeLevelRules": [
+      {
+        "homeLevel": 0,
+        "minNutrition": 1,
+        "minDiversity": 0,
+        "minQualityMinecoloniesFoods": 0,
+        "saturationConsumptionFactor": 0.3,
+        "upgradeWarning": null
+      },
+      {
+        "homeLevel": 1,
+        "minNutrition": 1,
+        "minDiversity": 1,
+        "minQualityMinecoloniesFoods": 0,
+        "saturationConsumptionFactor": 0.6,
+        "upgradeWarning": "Requires a Farmer's Hut or Fisher's Hut before upgrading to Level 2"
+      },
+      {
+        "homeLevel": 2,
+        "minNutrition": 1,
+        "minDiversity": 2,
+        "minQualityMinecoloniesFoods": 0,
+        "saturationConsumptionFactor": 0.725,
+        "upgradeWarning": "Requires a Restaurant menu with at least one Tier 1+ MineColonies food before upgrading to Level 3"
+      },
+      {
+        "homeLevel": 3,
+        "minNutrition": 4,
+        "minDiversity": 3,
+        "minQualityMinecoloniesFoods": 1,
+        "saturationConsumptionFactor": 1,
+        "upgradeWarning": "Requires a Restaurant menu with at least one Tier 2+ MineColonies food before upgrading to Level 4"
+      },
+      {
+        "homeLevel": 4,
+        "minNutrition": 5,
+        "minDiversity": 4,
+        "minQualityMinecoloniesFoods": 2,
+        "saturationConsumptionFactor": 1.2,
+        "upgradeWarning": "Requires a Restaurant menu with at least one Tier 2+ MineColonies food before upgrading to Level 5"
+      },
+      {
+        "homeLevel": 5,
+        "minNutrition": 6,
+        "minDiversity": 5,
+        "minQualityMinecoloniesFoods": 3,
+        "saturationConsumptionFactor": 1.5,
+        "upgradeWarning": null
+      }
+    ],
+    "tierRules": {
+      "sourceMethod": "FoodUtils.getFoodTier",
+      "minecoloniesFoods": "IMinecoloniesFoodItem instances return their explicit tier (1, 2, or 3). They grant a 2.0x saturation bonus (FoodUtils.getFoodValue) and count toward the citizen food quality metric.",
+      "nonMinecoloniesFoods": "Non-MineColonies foods return tier 1 only if nutrition >= 12 AND saturation >= 0.8 (no standard vanilla food qualifies); otherwise tier 0. They give 1.0x saturation and do NOT count toward food quality.",
+      "tier3Bonus": "Eating any Tier 3 IMinecoloniesFoodItem grants the temporary HADGREATFOOD happiness modifier (weight 2.0, value 2.0, duration 5 days) in ItemStackUtils.",
+      "edibilityRestrictions": "Citizens cannot eat raw MineColonies crops (ItemCrop), raw cookable foods (ISCOOKABLE), poisonous foods (poisonousfood tag), or excluded foods (excluded_food tag: chorus_bread, golden_bread, enchanted_golden_apple, poisonous_potato, rotten_flesh, spider_eye, tropical_fish, pufferfish, suspicious_stew). At home level >= 3, food nutrition must be >= homeLevel + 1."
+    },
+    "diversityAndQuality": {
+      "trackingField": "lastfoods (EvictingQueue of last 10 eaten food items)",
+      "diversityMetric": "Count of distinct food items in the last 10 eaten foods (minimum 1). Minimum requirement = homeLevel (1..5). Urgent complaint below homeLevel/2; normal complaint below homeLevel.",
+      "qualityMetric": "Count of IMinecoloniesFoodItem meals eaten in the last 10 foods. Minimum requirement = max(0, homeLevel - 2) (0 for L1-2, 1 for L3, 2 for L4, 3 for L5).",
+      "happinessFormula": "diversityFactor = min(5.0, diversity / homeLevel); qualityFactor = min(5.0, quality / max(1.0, homeLevel - 2.0)); foodFactor = (diversityFactor + qualityFactor) / 2.0 (applies once 10 foods are in history; before that returns 1.0).",
+      "maxHappinessNote": "Because diversityFactor caps at 5.0 and qualityFactor caps at 5.0 (out of the 10-slot history), serving 5+ distinct MineColonies meals (ideally 6-10 unique items at L5) strongly boosts both happiness and disease resistance, and Tier 3 foods add the separate HADGREATFOOD bonus.",
+      "diseaseModifierFormula": "Once 10 foods are eaten: baseModifier * 0.5 * min(2.5, 5.0 / diversity). Higher diversity lowers disease chance (5 distinct foods = 0.5x; 10 distinct foods = 0.25x)."
+    },
+    "cropRules": {
+      "biomeLock": "MineColonies crops (ItemCrop / MinecoloniesCropBlock) can only be planted by a Farmer and survive in biomes matching their preferredBiome tag (null = any biome). They also only drop from breaking grass/ferns/seagrass/etc. in matching biomes (plus 0.5% chance in dungeon chests regardless of biome).",
+      "recipeBiomeLock": "In MineColonies 1.21, Cookery and Bakery crafting recipes have NO recipe-level biome restriction; biome gating comes solely from which crops can be grown locally (cross-biome dishes like Congee, Kimchi, Stew Trencher, Stuffed Pepper, and Tacos require trading or multi-biome farming).",
+      "floodedFarmland": "Rice (minecolonies:rice) uniquely requires Flooded Farmland (minecolonies:flooded_farmland); all other 14 MineColonies crops use regular MineColonies Farmland.",
+      "hoeBonus": "Breaking drop-source blocks with a hoe increases crop drop chance (2x wood/stone, 2.5x gold, 3x iron, 3.5x diamond, 4x netherite; shears and silk touch prevent crop drops)."
+    },
+    "crafterBuildingRules": {
+      "kitchen": "Cookery (Chef's Kitchen, id: kitchen, unlocked by civilian/gourmand) crafts all cook_product and edible food recipes from Level 1+, smelts cookable foods, and unlocks 15 built-in Tier 2/3 specialty recipes (crafterrecipes/chef) at Building Level 4+.",
+      "baker": "Bakery (id: baker) uses built-in crafterrecipes/baker from Level 1..5 (e.g. flatbread/manchet/muffin/lembas_scone/water_jug at L1, cookie at L2, bread_dough3/sugary_bread/pumpkin_pie at L3, milky_bread/cake/mintchoco_cheesecake/mushroom_pizza at L4, golden_bread at L5, chorus_bread with Knowledge of the End research). Teachable crafting/smelting recipes (cornmeal, cheese_pizza, plain_cheesecake, apple_pie) unlock at Building Level 3+.",
+      "cook": "Restaurant (id: cook) serves food on its configured menu to citizens and uses its furnaces to cook raw cookable items (meats, fish, potatoes, kelp) whose cooked outputs are on the menu.",
+      "cowboy": "Cowhand's Hut (id: cowboy) produces beef, milk_bucket (with bucket), large_milk_bottle (with large_empty_bottle), and mushroom_stew (from Mooshrooms with bowl)."
+    }
+  },
+  "biomeTags": [
+    {
+      "id": "minecolonies:coldbiomes",
+      "name": "Cold Biomes",
+      "tooltip": "Only suitable for Cold Biomes",
+      "includedTags": [
+        "#minecraft:is_taiga",
+        "#minecraft:spawns_snow_foxes",
+        "#minecraft:polar_bears_spawn_on_alternate_blocks",
+        "#c:is_cold",
+        "#minecraft:is_end",
+        "#c:is_snowy"
+      ],
+      "excludedTags": [],
+      "biomes": [
+        "minecraft:cold_ocean",
+        "minecraft:deep_cold_ocean",
+        "minecraft:deep_frozen_ocean",
+        "minecraft:deep_dark",
+        "minecraft:frozen_ocean",
+        "minecraft:frozen_river",
+        "minecraft:frozen_peaks",
+        "minecraft:grove",
+        "minecraft:ice_spikes",
+        "minecraft:jagged_peaks",
+        "minecraft:old_growth_pine_taiga",
+        "minecraft:old_growth_spruce_taiga",
+        "minecraft:snowy_beach",
+        "minecraft:snowy_plains",
+        "minecraft:snowy_taiga",
+        "minecraft:snowy_slopes",
+        "minecraft:stony_peaks",
+        "minecraft:stony_shore",
+        "minecraft:taiga",
+        "minecraft:windswept_forest",
+        "minecraft:windswept_hills",
+        "minecraft:windswept_gravelly_hills"
+      ],
+      "crops": [
+        "minecolonies:cabbage",
+        "minecolonies:butternut_squash"
+      ]
+    },
+    {
+      "id": "minecolonies:drybiomes",
+      "name": "Hot and Dry Biomes",
+      "tooltip": "Only suitable for Hot and Dry Biomes",
+      "includedTags": [
+        "#minecraft:has_structure/desert_pyramid",
+        "#c:is_desert",
+        "#c:is_dry",
+        "#minecraft:is_savanna",
+        "#minecraft:is_nether"
+      ],
+      "excludedTags": [],
+      "biomes": [
+        "minecraft:badlands",
+        "minecraft:desert",
+        "minecraft:eroded_badlands",
+        "minecraft:savanna",
+        "minecraft:savanna_plateau",
+        "minecraft:windswept_savanna"
+      ],
+      "crops": [
+        "minecolonies:chickpea",
+        "minecolonies:nether_pepper"
+      ]
+    },
+    {
+      "id": "minecolonies:humidbiomes",
+      "name": "Hot and Humid Biomes",
+      "tooltip": "Only suitable for Hot and Humid Biomes",
+      "includedTags": [
+        "#minecraft:is_jungle",
+        "#c:is_wet/overworld"
+      ],
+      "excludedTags": [],
+      "biomes": [
+        "minecraft:bamboo_jungle",
+        "minecraft:beach",
+        "minecraft:river",
+        "minecraft:warm_ocean",
+        "minecraft:dripstone_caves",
+        "minecraft:jungle",
+        "minecraft:lush_caves",
+        "minecraft:mangrove_swamp",
+        "minecraft:sparse_jungle"
+      ],
+      "crops": [
+        "minecolonies:soybean",
+        "minecolonies:rice",
+        "minecolonies:peas"
+      ]
+    },
+    {
+      "id": "minecolonies:temperatebiomes",
+      "name": "Temperate Biomes",
+      "tooltip": "Only suitable for Temperate Biomes",
+      "includedTags": [
+        "#minecraft:has_structure/village_plains",
+        "#c:is_plains",
+        "#c:is_swamp"
+      ],
+      "excludedTags": [
+        "#c:is_cold",
+        "#c:is_dry",
+        "#c:is_desert"
+      ],
+      "biomes": [
+        "minecraft:birch_forest",
+        "minecraft:cherry_grove",
+        "minecraft:dark_forest",
+        "minecraft:deep_lukewarm_ocean",
+        "minecraft:deep_ocean",
+        "minecraft:flower_forest",
+        "minecraft:forest",
+        "minecraft:lukewarm_ocean",
+        "minecraft:meadow",
+        "minecraft:mushroom_fields",
+        "minecraft:old_growth_birch_forest",
+        "minecraft:plains",
+        "minecraft:river",
+        "minecraft:sunflower_plains",
+        "minecraft:swamp"
+      ],
+      "crops": [
+        "minecolonies:bell_pepper",
+        "minecolonies:tomato",
+        "minecolonies:corn"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "minecolonies:apple_pie",
+      "name": "Apple Pie",
+      "category": "baked",
+      "tier": 2,
+      "nutrition": 7,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:baked_salmon",
+      "name": "Baked Salmon",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 9,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:borscht",
+      "name": "Borscht",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 9,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:cabochis",
+      "name": "Cabochis",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 11,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:cheddar_cheese",
+      "name": "Cheddar Cheese",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:cheese_pizza",
+      "name": "Cheese Pizza",
+      "category": "baked",
+      "tier": 2,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:cheese_ravioli",
+      "name": "Cheese Ravioli",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 7,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:chicken_broth",
+      "name": "Chicken Broth",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:chorus_bread",
+      "name": "Chorus Fruit Bread",
+      "category": "baked",
+      "tier": 2,
+      "nutrition": 5,
+      "saturationModifier": 2,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": true,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:congee",
+      "name": "Congee",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 9,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:cooked_rice",
+      "name": "Cooked Rice",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:corn_chowder",
+      "name": "Corn Chowder",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 7,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:eggdrop_soup",
+      "name": "Eggdrop Soup",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:eggplant_dolma",
+      "name": "Eggplant Dolma",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 12,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:feta_cheese",
+      "name": "Feta Cheese",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:fish_dinner",
+      "name": "Fish Dinner",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 12,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:fish_n_chips",
+      "name": "Fish N Chips",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:flatbread",
+      "name": "Flatbread",
+      "category": "baked",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:fried_rice",
+      "name": "Fried Rice",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:golden_bread",
+      "name": "Golden Bread",
+      "category": "baked",
+      "tier": 1,
+      "nutrition": 5,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": true,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:hand_pie",
+      "name": "Hand Pie",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:kebab",
+      "name": "Kebab",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 8,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:kimchi",
+      "name": "Kimchi",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 11,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:lamb_stew",
+      "name": "Lamb Stew",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:lembas_scone",
+      "name": "Lembas Scone",
+      "category": "baked",
+      "tier": 2,
+      "nutrition": 8,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:manchet_bread",
+      "name": "Manchet Bread",
+      "category": "baked",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:meat_ravioli",
+      "name": "Meat Ravioli",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 7,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:milky_bread",
+      "name": "Milk-Infused Bread",
+      "category": "baked",
+      "tier": 1,
+      "nutrition": 5,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:mint_jelly",
+      "name": "Mint Jelly",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 7,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:mint_tea",
+      "name": "Mint Tea",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 7,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:mintchoco_cheesecake",
+      "name": "Mintchoco Cheesecake",
+      "category": "baked",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:muffin",
+      "name": "Muffin",
+      "category": "baked",
+      "tier": 2,
+      "nutrition": 8,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:mushroom_pizza",
+      "name": "Mushroom Pizza",
+      "category": "baked",
+      "tier": 3,
+      "nutrition": 12,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:mutton_dinner",
+      "name": "Mutton Dinner",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 8,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:pasta_plain",
+      "name": "Plain Pasta",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 11,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:pasta_tomato",
+      "name": "Tomato Pasta",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 11,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:pea_soup",
+      "name": "Pea Soup",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 7,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:pepper_hummus",
+      "name": "Pepper Hummus",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 9,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:pierogi",
+      "name": "Pierogi",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 11,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:pita_hummus",
+      "name": "Hummus Pita",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 12,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:plain_cheesecake",
+      "name": "Plain Cheesecake",
+      "category": "baked",
+      "tier": 2,
+      "nutrition": 11,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:polenta",
+      "name": "Polenta",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:potato_soup",
+      "name": "Potato Soup",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:pottage",
+      "name": "Pottage",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 9,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:ramen",
+      "name": "Ramen",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:rice_ball",
+      "name": "Rice Ball",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 9,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:schnitzel",
+      "name": "Schnitzel",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:spicy_eggplant",
+      "name": "Spicy Eggplant",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 12,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:spicy_grilled_chicken",
+      "name": "Spicy Grilled Chicken",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 7,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:squash_soup",
+      "name": "Squash Soup",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:steak_dinner",
+      "name": "Steak Dinner",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 12,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:stew_trencher",
+      "name": "Stew Trencher",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:stuffed_pepper",
+      "name": "Stuffed Pepper",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:stuffed_pita",
+      "name": "Stuffed Pita",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:sugary_bread",
+      "name": "Sweet Bread",
+      "category": "baked",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.7,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:sushi_roll",
+      "name": "Sushi Roll",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:tacos",
+      "name": "Tacos",
+      "category": "meal",
+      "tier": 3,
+      "nutrition": 13,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:tofu",
+      "name": "Tofu",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:tortillas",
+      "name": "Tortillas",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:veggie_quiche",
+      "name": "Veggie Quiche",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 7,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:veggie_ravioli",
+      "name": "Veggie Ravioli",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:veggie_soup",
+      "name": "Veggie Soup",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 11,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:yogurt",
+      "name": "Yogurt",
+      "category": "meal",
+      "tier": 1,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:yogurt_with_berries",
+      "name": "Yogurt With Berries",
+      "category": "meal",
+      "tier": 2,
+      "nutrition": 9,
+      "saturationModifier": 0.25,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": true,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:bell_pepper",
+      "name": "Bell Pepper",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": "minecolonies:temperatebiomes",
+      "cropPreferredBiome": "Temperate Biomes only; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:butternut_squash",
+      "name": "Butternut Squash",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": "minecolonies:coldbiomes",
+      "cropPreferredBiome": "Cold Biomes only; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:cabbage",
+      "name": "Cabbage",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": "minecolonies:coldbiomes",
+      "cropPreferredBiome": "Cold Biomes only; drops from Fern (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:fern"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:chickpea",
+      "name": "Chickpea",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": "minecolonies:drybiomes",
+      "cropPreferredBiome": "Hot and Dry Biomes only; drops from Short Grass, Tall Grass, Dead Bush (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass",
+        "minecraft:dead_bush"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:corn",
+      "name": "Corn",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": "minecolonies:temperatebiomes",
+      "cropPreferredBiome": "Temperate Biomes only; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:durum",
+      "name": "Durum Wheat",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:eggplant",
+      "name": "Eggplant",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:garlic",
+      "name": "Garlic",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:mint",
+      "name": "Mint",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:nether_pepper",
+      "name": "Nether Pepper",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": "minecolonies:drybiomes",
+      "cropPreferredBiome": "Hot and Dry Biomes only; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:onion",
+      "name": "Onion",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:peas",
+      "name": "Peas",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": "minecolonies:humidbiomes",
+      "cropPreferredBiome": "Hot and Humid Biomes only; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:rice",
+      "name": "Rice",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": "minecolonies:humidbiomes",
+      "cropPreferredBiome": "Hot and Humid Biomes only (requires Flooded Farmland); drops from Seagrass, Small Dripleaf (and dungeon chests)",
+      "cropFarmland": "flooded_farmland",
+      "cropDroppedFrom": [
+        "minecraft:seagrass",
+        "minecraft:small_dripleaf"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:soybean",
+      "name": "Soybean",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": "minecolonies:humidbiomes",
+      "cropPreferredBiome": "Hot and Humid Biomes only; drops from Short Grass, Tall Grass, Fern (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass",
+        "minecraft:fern"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:tomato",
+      "name": "Tomato",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": "minecolonies:temperatebiomes",
+      "cropPreferredBiome": "Temperate Biomes only; drops from Short Grass, Tall Grass (and dungeon chests)",
+      "cropFarmland": "farmland",
+      "cropDroppedFrom": [
+        "minecraft:short_grass",
+        "minecraft:tall_grass"
+      ],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecolonies:bread_dough",
+      "name": "Bread Dough",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:cookie_dough",
+      "name": "Cookie Dough",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:cake_batter",
+      "name": "Cake Batter",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:raw_pumpkin_pie",
+      "name": "Raw Pumpkin Pie",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:muffin_dough",
+      "name": "Muffin Dough",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:manchet_dough",
+      "name": "Manchet Dough",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:raw_noodle",
+      "name": "Raw Noodles",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:butter",
+      "name": "Butter",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:cornmeal",
+      "name": "Cornmeal",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:creamcheese",
+      "name": "Creamcheese",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:soysauce",
+      "name": "Soysauce",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:large_empty_bottle",
+      "name": "Large Bottle",
+      "category": "container",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": true,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:large_water_bottle",
+      "name": "Large Water Bottle",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": "minecolonies:large_empty_bottle",
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecolonies:large_milk_bottle",
+      "name": "Large Milk Bottle",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": "minecolonies:large_empty_bottle",
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "cowboy"
+      ]
+    },
+    {
+      "id": "minecolonies:large_soy_milk_bottle",
+      "name": "Large Soy Milk Bottle",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": "minecolonies:large_empty_bottle",
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:wheat",
+      "name": "Wheat",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes (vanilla crop)",
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecraft:carrot",
+      "name": "Carrot",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 3,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes (vanilla crop)",
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecraft:potato",
+      "name": "Potato",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes (vanilla crop; raw cookable — citizens eat Baked Potato)",
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecraft:beetroot",
+      "name": "Beetroot",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes (vanilla crop)",
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecraft:pumpkin",
+      "name": "Pumpkin",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes (vanilla crop)",
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecraft:melon_slice",
+      "name": "Melon Slice",
+      "category": "crop",
+      "tier": 0,
+      "nutrition": 2,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": "All biomes (vanilla crop)",
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "farmer"
+      ]
+    },
+    {
+      "id": "minecraft:sugar_cane",
+      "name": "Sugar Cane",
+      "category": "plantation",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "plantation"
+      ]
+    },
+    {
+      "id": "minecraft:sugar",
+      "name": "Sugar",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:cocoa_beans",
+      "name": "Cocoa Beans",
+      "category": "plantation",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "plantation"
+      ]
+    },
+    {
+      "id": "minecraft:kelp",
+      "name": "Kelp",
+      "category": "plantation",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "plantation"
+      ]
+    },
+    {
+      "id": "minecraft:glow_berries",
+      "name": "Glow Berries",
+      "category": "plantation",
+      "tier": 0,
+      "nutrition": 2,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "plantation"
+      ]
+    },
+    {
+      "id": "minecraft:sweet_berries",
+      "name": "Sweet Berries",
+      "category": "plantation",
+      "tier": 0,
+      "nutrition": 2,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:apple",
+      "name": "Apple",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 4,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "lumberjack"
+      ]
+    },
+    {
+      "id": "minecraft:brown_mushroom",
+      "name": "Brown Mushroom",
+      "category": "plantation",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "lumberjack",
+        "netherworker"
+      ]
+    },
+    {
+      "id": "minecraft:red_mushroom",
+      "name": "Red Mushroom",
+      "category": "plantation",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "lumberjack",
+        "netherworker"
+      ]
+    },
+    {
+      "id": "minecraft:chorus_fruit",
+      "name": "Chorus Fruit",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 4,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:beef",
+      "name": "Raw Beef",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 3,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "cowboy"
+      ]
+    },
+    {
+      "id": "minecraft:porkchop",
+      "name": "Raw Porkchop",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 3,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "swineherder"
+      ]
+    },
+    {
+      "id": "minecraft:mutton",
+      "name": "Raw Mutton",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 2,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "shepherd"
+      ]
+    },
+    {
+      "id": "minecraft:chicken",
+      "name": "Raw Chicken",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 2,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "chickenherder"
+      ]
+    },
+    {
+      "id": "minecraft:rabbit",
+      "name": "Raw Rabbit",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 3,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "rabbithutch"
+      ]
+    },
+    {
+      "id": "minecraft:cod",
+      "name": "Raw Cod",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 2,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "fisherman"
+      ]
+    },
+    {
+      "id": "minecraft:salmon",
+      "name": "Raw Salmon",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 2,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "fisherman"
+      ]
+    },
+    {
+      "id": "minecraft:tropical_fish",
+      "name": "Tropical Fish",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": true,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "fisherman"
+      ]
+    },
+    {
+      "id": "minecraft:pufferfish",
+      "name": "Pufferfish",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": true,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "fisherman"
+      ]
+    },
+    {
+      "id": "minecraft:egg",
+      "name": "Egg",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "chickenherder"
+      ]
+    },
+    {
+      "id": "minecraft:milk_bucket",
+      "name": "Milk Bucket",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": "minecraft:bucket",
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "cowboy"
+      ]
+    },
+    {
+      "id": "minecraft:honey_bottle",
+      "name": "Honey Bottle",
+      "category": "animal_product",
+      "tier": 0,
+      "nutrition": 6,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:glass_bottle",
+      "craftRemainder": "minecraft:glass_bottle",
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "beekeeper"
+      ]
+    },
+    {
+      "id": "minecraft:cooked_beef",
+      "name": "Steak",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 8,
+      "saturationModifier": 0.8,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:cooked_porkchop",
+      "name": "Cooked Porkchop",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 8,
+      "saturationModifier": 0.8,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:cooked_mutton",
+      "name": "Cooked Mutton",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 6,
+      "saturationModifier": 0.8,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:cooked_chicken",
+      "name": "Cooked Chicken",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 6,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:cooked_rabbit",
+      "name": "Cooked Rabbit",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 5,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:cooked_cod",
+      "name": "Cooked Cod",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 5,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:cooked_salmon",
+      "name": "Cooked Salmon",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 6,
+      "saturationModifier": 0.8,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:baked_potato",
+      "name": "Baked Potato",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 5,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:dried_kelp",
+      "name": "Dried Kelp",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 1,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:bread",
+      "name": "Bread",
+      "category": "baked",
+      "tier": 0,
+      "nutrition": 5,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:cookie",
+      "name": "Cookie",
+      "category": "baked",
+      "tier": 0,
+      "nutrition": 2,
+      "saturationModifier": 0.1,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:cake",
+      "name": "Cake",
+      "category": "baked",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:pumpkin_pie",
+      "name": "Pumpkin Pie",
+      "category": "baked",
+      "tier": 0,
+      "nutrition": 8,
+      "saturationModifier": 0.3,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:mushroom_stew",
+      "name": "Mushroom Stew",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 6,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "cowboy"
+      ]
+    },
+    {
+      "id": "minecraft:beetroot_soup",
+      "name": "Beetroot Soup",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 6,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:rabbit_stew",
+      "name": "Rabbit Stew",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 10,
+      "saturationModifier": 0.6,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": "minecraft:bowl",
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:golden_carrot",
+      "name": "Golden Carrot",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 6,
+      "saturationModifier": 1.2,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:golden_apple",
+      "name": "Golden Apple",
+      "category": "vanilla_food",
+      "tier": 0,
+      "nutrition": 4,
+      "saturationModifier": 1.2,
+      "isEdible": true,
+      "citizenEdible": true,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:bowl",
+      "name": "Bowl",
+      "category": "container",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": true,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:glass_bottle",
+      "name": "Glass Bottle",
+      "category": "container",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": true,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:bucket",
+      "name": "Bucket",
+      "category": "container",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": true,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:water_bucket",
+      "name": "Water Bucket",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": "minecraft:bucket",
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:stick",
+      "name": "Stick",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": []
+    },
+    {
+      "id": "minecraft:gold_ingot",
+      "name": "Gold Ingot",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "smeltery",
+        "miner"
+      ]
+    },
+    {
+      "id": "minecraft:glass",
+      "name": "Glass",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "glassblower"
+      ]
+    },
+    {
+      "id": "minecraft:glass_pane",
+      "name": "Glass Pane",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "glassblower"
+      ]
+    },
+    {
+      "id": "minecraft:oak_slab",
+      "name": "Oak Slab",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "sawmill"
+      ]
+    },
+    {
+      "id": "minecraft:oak_planks",
+      "name": "Oak Planks",
+      "category": "ingredient",
+      "tier": 0,
+      "nutrition": 0,
+      "saturationModifier": 0,
+      "isEdible": false,
+      "citizenEdible": false,
+      "isMinecoloniesFood": false,
+      "isExcludedFood": false,
+      "isContainer": false,
+      "usingConvertsTo": null,
+      "craftRemainder": null,
+      "cropBiomeTag": null,
+      "cropPreferredBiome": null,
+      "cropFarmland": null,
+      "cropDroppedFrom": [],
+      "producedBy": [
+        "sawmill"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "kitchen_borscht",
+      "outputId": "minecolonies:borscht",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:chicken_broth",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:potato",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:beetroot",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "kitchen_eggplant_dolma",
+      "outputId": "minecolonies:eggplant_dolma",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:eggplant",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:feta_cheese",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:tomato",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:durum",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_fish_dinner",
+      "outputId": "minecolonies:fish_dinner",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:cabbage",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:cod",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:brown_mushroom",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_hand_pie",
+      "outputId": "minecolonies:hand_pie",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:brown_mushroom",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:mutton",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_lamb_stew",
+      "outputId": "minecolonies:lamb_stew",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:carrot",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:potato",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:brown_mushroom",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:cabbage",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:mutton",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "kitchen_pita_hummus",
+      "outputId": "minecolonies:pita_hummus",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:flatbread",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:chickpea",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:eggplant",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_ramen",
+      "outputId": "minecolonies:ramen",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:kelp",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:raw_noodle",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:soysauce",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "kitchen_schnitzel",
+      "outputId": "minecolonies:schnitzel",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:manchet_bread",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:porkchop",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:egg",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:potato",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_spicy_eggplant",
+      "outputId": "minecolonies:spicy_eggplant",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:nether_pepper",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:eggplant",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "kitchen_steak_dinner",
+      "outputId": "minecolonies:steak_dinner",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:manchet_bread",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:beef",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:potato",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "kitchen_stew_trencher",
+      "outputId": "minecolonies:stew_trencher",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:manchet_bread",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:tomato",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:cabbage",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "kitchen_stuffed_pepper",
+      "outputId": "minecolonies:stuffed_pepper",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:cooked_rice",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:bell_pepper",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:tomato",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:carrot",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:eggplant",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_stuffed_pita",
+      "outputId": "minecolonies:stuffed_pita",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:flatbread",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:tomato",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:eggplant",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_sushi_roll",
+      "outputId": "minecolonies:sushi_roll",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:cooked_rice",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:salmon",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:dried_kelp",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_tacos",
+      "outputId": "minecolonies:tacos",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:nether_pepper",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:tortillas",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:beef",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:tomato",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_bread",
+      "outputId": "minecraft:bread",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecolonies:bread_dough",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_bread_dough",
+      "outputId": "minecolonies:bread_dough",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": 2,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:wheat",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "baker_bread_dough3",
+      "outputId": "minecolonies:bread_dough",
+      "outputCount": 2,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 3,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:wheat",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:large_water_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "baker_cake",
+      "outputId": "minecraft:cake",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecolonies:cake_batter",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_cake_batter",
+      "outputId": "minecolonies:cake_batter",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:wheat",
+          "count": 3
+        },
+        {
+          "itemId": "minecolonies:large_milk_bottle",
+          "count": 3
+        },
+        {
+          "itemId": "minecraft:sugar",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:egg",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "baker_chorus_bread",
+      "outputId": "minecolonies:chorus_bread",
+      "outputCount": 4,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": "minecolonies:effects/knowledgeoftheendunlock",
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 8
+        },
+        {
+          "itemId": "minecraft:chorus_fruit",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_cookie",
+      "outputId": "minecraft:cookie",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 2,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecolonies:cookie_dough",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_cookie_dough",
+      "outputId": "minecolonies:cookie_dough",
+      "outputCount": 8,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 2,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:wheat",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:cocoa_beans",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "baker_flatbread",
+      "outputId": "minecolonies:flatbread",
+      "outputCount": 2,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:large_water_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "baker_golden_bread",
+      "outputId": "minecolonies:golden_bread",
+      "outputCount": 4,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 5,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 8
+        },
+        {
+          "itemId": "minecraft:gold_ingot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_lembas_scone",
+      "outputId": "minecolonies:lembas_scone",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:butter",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:honey_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecraft:glass_bottle",
+          "count": 1,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "baker_manchet",
+      "outputId": "minecolonies:manchet_bread",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecolonies:manchet_dough",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_manchet_dough",
+      "outputId": "minecolonies:manchet_dough",
+      "outputCount": 2,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:butter",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_milky_bread",
+      "outputId": "minecolonies:milky_bread",
+      "outputCount": 4,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 8
+        },
+        {
+          "itemId": "minecolonies:large_milk_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "baker_mintchoco_cheesecake",
+      "outputId": "minecolonies:mintchoco_cheesecake",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:plain_cheesecake",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:mint",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:cocoa_beans",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "baker_muffin",
+      "outputId": "minecolonies:muffin",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecolonies:muffin_dough",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_muffin_dough",
+      "outputId": "minecolonies:muffin_dough",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:butter",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:sugar",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:egg",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:sweet_berries",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_mushroom_pizza",
+      "outputId": "minecolonies:mushroom_pizza",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:tomato",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:cheddar_cheese",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:brown_mushroom",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "baker_pumpkin_pie",
+      "outputId": "minecraft:pumpkin_pie",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 3,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecolonies:raw_pumpkin_pie",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_raw_pumpkin_pie",
+      "outputId": "minecolonies:raw_pumpkin_pie",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 3,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:pumpkin",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:sugar",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:egg",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_scake_batter",
+      "outputId": "minecolonies:cake_batter",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:wheat",
+          "count": 3
+        },
+        {
+          "itemId": "minecolonies:large_soy_milk_bottle",
+          "count": 3
+        },
+        {
+          "itemId": "minecraft:sugar",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:egg",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "baker_smilky_bread",
+      "outputId": "minecolonies:milky_bread",
+      "outputCount": 4,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 4,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 8
+        },
+        {
+          "itemId": "minecolonies:large_soy_milk_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "baker_sugary_bread",
+      "outputId": "minecolonies:sugary_bread",
+      "outputCount": 4,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 3,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 8
+        },
+        {
+          "itemId": "minecraft:honey_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecraft:glass_bottle",
+          "count": 1,
+          "chance": 0.5
+        }
+      ]
+    },
+    {
+      "id": "baker_water_jug",
+      "outputId": "minecolonies:large_water_bottle",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "crafter_recipe",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "baker_apple_pie",
+      "outputId": "minecolonies:apple_pie",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 3,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 3
+        },
+        {
+          "itemId": "minecraft:apple",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:sugar",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_baked_salmon",
+      "outputId": "minecolonies:baked_salmon",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 3
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:salmon",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "kitchen_butter",
+      "outputId": "minecolonies:butter",
+      "outputCount": 3,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_milk_bottle",
+          "count": 6
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 6,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_cabochis",
+      "outputId": "minecolonies:cabochis",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:cabbage",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        },
+        {
+          "itemId": "minecolonies:manchet_bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_cheddar_cheese",
+      "outputId": "minecolonies:cheddar_cheese",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_milk_bottle",
+          "count": 4
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 4,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_cheese_pizza",
+      "outputId": "minecolonies:cheese_pizza",
+      "outputCount": 2,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 3,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 3
+        },
+        {
+          "itemId": "minecolonies:tomato",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:cheddar_cheese",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_cheese_ravioli",
+      "outputId": "minecolonies:cheese_ravioli",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:cheddar_cheese",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_chicken_broth",
+      "outputId": "minecolonies:chicken_broth",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:chicken",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 2,
+          "isContainer": true
+        },
+        {
+          "itemId": "minecolonies:large_water_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_congee",
+      "outputId": "minecolonies:congee",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:cabbage",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        },
+        {
+          "itemId": "minecolonies:cooked_rice",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_cooked_rice",
+      "outputId": "minecolonies:cooked_rice",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:rice",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "kitchen_corn_chowder",
+      "outputId": "minecolonies:corn_chowder",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:corn",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 2,
+          "isContainer": true
+        },
+        {
+          "itemId": "minecolonies:large_milk_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_cornmeal",
+      "outputId": "minecolonies:cornmeal",
+      "outputCount": 3,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 3,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:corn",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "kitchen_cream_cheese",
+      "outputId": "minecolonies:creamcheese",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_milk_bottle",
+          "count": 4
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 4,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_eggdrop_soup",
+      "outputId": "minecolonies:eggdrop_soup",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:onion",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:egg",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:chicken",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "kitchen_feta_cheese",
+      "outputId": "minecolonies:feta_cheese",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_milk_bottle",
+          "count": 2
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 2,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_fish_n_chips",
+      "outputId": "minecolonies:fish_n_chips",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:durum",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:cod",
+          "count": 1,
+          "alternatives": [
+            "minecraft:cod",
+            "minecraft:salmon",
+            "minecraft:tropical_fish",
+            "minecraft:pufferfish"
+          ]
+        },
+        {
+          "itemId": "minecraft:potato",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_fried_rice",
+      "outputId": "minecolonies:fried_rice",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:eggplant",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:carrot",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:cooked_rice",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:egg",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:beef",
+          "count": 1,
+          "alternatives": [
+            "minecraft:beef",
+            "minecraft:porkchop",
+            "minecraft:mutton",
+            "minecraft:chicken",
+            "minecraft:rabbit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kitchen_kimchi",
+      "outputId": "minecolonies:kimchi",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:cabbage",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:nether_pepper",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:carrot",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "glassblower_large_empty_bottle",
+      "outputId": "minecolonies:large_empty_bottle",
+      "outputCount": 4,
+      "crafter": "glassblower",
+      "crafterLabel": "Glassblower's Hut",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:glass_pane",
+          "count": 6
+        },
+        {
+          "itemId": "minecraft:oak_slab",
+          "count": 1,
+          "alternatives": [
+            "minecraft:oak_slab",
+            "minecraft:spruce_slab",
+            "minecraft:birch_slab",
+            "minecraft:jungle_slab",
+            "minecraft:acacia_slab",
+            "minecraft:dark_oak_slab",
+            "minecraft:mangrove_slab",
+            "minecraft:cherry_slab",
+            "minecraft:bamboo_slab"
+          ]
+        },
+        {
+          "itemId": "minecraft:glass",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "crafting_large_water_bottle",
+      "outputId": "minecolonies:large_water_bottle",
+      "outputCount": 1,
+      "crafter": "crafting",
+      "crafterLabel": "Crafting Table (or Baker Water Jug)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "isContainer": true
+        },
+        {
+          "itemId": "minecraft:water_bucket",
+          "count": 1,
+          "alternatives": [
+            "minecraft:water_bucket"
+          ]
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecraft:bucket",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_meat_ravioli",
+      "outputId": "minecolonies:meat_ravioli",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:beef",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_mint_jelly",
+      "outputId": "minecolonies:mint_jelly",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:mint",
+          "count": 3
+        },
+        {
+          "itemId": "minecolonies:large_water_bottle",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:sugar",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_mint_tea",
+      "outputId": "minecolonies:mint_tea",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:mint",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:large_water_bottle",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:honey_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 1
+        },
+        {
+          "itemId": "minecraft:glass_bottle",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_mutton_dinner",
+      "outputId": "minecolonies:mutton_dinner",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:peas",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:mutton",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:potato",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_mutton_kebab",
+      "outputId": "minecolonies:kebab",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:nether_pepper",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:stick",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:mutton",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_pasta_plain",
+      "outputId": "minecolonies:pasta_plain",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:raw_noodle",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:butter",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_pasta_tomato",
+      "outputId": "minecolonies:pasta_tomato",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:raw_noodle",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:tomato",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_pea_soup",
+      "outputId": "minecolonies:pea_soup",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:peas",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:large_milk_bottle",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 2,
+          "isContainer": true
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_pepper_hummus",
+      "outputId": "minecolonies:pepper_hummus",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:bell_pepper",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:chickpea",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "kitchen_pierogi",
+      "outputId": "minecolonies:pierogi",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:durum",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:cheddar_cheese",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:potato",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "baker_plain_cheesecake",
+      "outputId": "minecolonies:plain_cheesecake",
+      "outputCount": 1,
+      "crafter": "baker",
+      "crafterLabel": "Bakery",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 3,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:creamcheese",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:durum",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:butter",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:sugar",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:egg",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "kitchen_polenta",
+      "outputId": "minecolonies:polenta",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:cornmeal",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:large_water_bottle",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 2,
+          "isContainer": true
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_potato_soup",
+      "outputId": "minecolonies:potato_soup",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:potato",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 2,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "kitchen_pottage",
+      "outputId": "minecolonies:pottage",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        },
+        {
+          "itemId": "minecraft:potato",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:carrot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_raw_noodle",
+      "outputId": "minecolonies:raw_noodle",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_rice_ball",
+      "outputId": "minecolonies:rice_ball",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:tofu",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:cooked_rice",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:dried_kelp",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_soy_butter",
+      "outputId": "minecolonies:butter",
+      "outputCount": 3,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_soy_milk_bottle",
+          "count": 6
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 6,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_soy_corn_chowder",
+      "outputId": "minecolonies:corn_chowder",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:corn",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 2,
+          "isContainer": true
+        },
+        {
+          "itemId": "minecolonies:large_soy_milk_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_soy_cream_cheese",
+      "outputId": "minecolonies:creamcheese",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_soy_milk_bottle",
+          "count": 4
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 4,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_soy_milk",
+      "outputId": "minecolonies:large_soy_milk_bottle",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_water_bottle",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:soybean",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_soy_pea_soup",
+      "outputId": "minecolonies:pea_soup",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:peas",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:large_soy_milk_bottle",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 2,
+          "isContainer": true
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_soy_yogurt",
+      "outputId": "minecolonies:yogurt",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_soy_milk_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_soysauce",
+      "outputId": "minecolonies:soysauce",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:soybean",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_spicy_grilled_chicken",
+      "outputId": "minecolonies:spicy_grilled_chicken",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:chicken",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:nether_pepper",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_squash_soup",
+      "outputId": "minecolonies:squash_soup",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:butternut_squash",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 2,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "kitchen_tofu",
+      "outputId": "minecolonies:tofu",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:soybean",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "kitchen_tortillas",
+      "outputId": "minecolonies:tortillas",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:cornmeal",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "kitchen_veggie_quiche",
+      "outputId": "minecolonies:veggie_quiche",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:durum",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:butternut_squash",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:large_water_bottle",
+          "count": 1
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 1,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_veggie_ravioli",
+      "outputId": "minecolonies:veggie_ravioli",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:durum",
+          "count": 2
+        },
+        {
+          "itemId": "minecraft:beetroot",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_veggie_soup",
+      "outputId": "minecolonies:veggie_soup",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:garlic",
+          "count": 2
+        },
+        {
+          "itemId": "minecolonies:onion",
+          "count": 1
+        },
+        {
+          "itemId": "minecolonies:eggplant",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:carrot",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "kitchen_yogurt",
+      "outputId": "minecolonies:yogurt",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:large_milk_bottle",
+          "count": 2
+        }
+      ],
+      "secondaryOutputs": [
+        {
+          "itemId": "minecolonies:large_empty_bottle",
+          "count": 2,
+          "chance": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_yogurt_with_berries",
+      "outputId": "minecolonies:yogurt_with_berries",
+      "outputCount": 2,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "mod_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecolonies:yogurt",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:sweet_berries",
+          "count": 4
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 2,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "plantation_sugar",
+      "outputId": "minecraft:sugar",
+      "outputCount": 1,
+      "crafter": "plantation",
+      "crafterLabel": "Plantation",
+      "sourceType": "vanilla_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:sugar_cane",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "sawmill_bowl",
+      "outputId": "minecraft:bowl",
+      "outputCount": 4,
+      "crafter": "sawmill",
+      "crafterLabel": "Sawmill",
+      "sourceType": "vanilla_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:oak_planks",
+          "count": 3,
+          "alternatives": [
+            "minecraft:oak_planks",
+            "minecraft:spruce_planks",
+            "minecraft:birch_planks",
+            "minecraft:jungle_planks",
+            "minecraft:acacia_planks",
+            "minecraft:dark_oak_planks",
+            "minecraft:mangrove_planks",
+            "minecraft:cherry_planks",
+            "minecraft:bamboo_planks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sawmill_stick",
+      "outputId": "minecraft:stick",
+      "outputCount": 4,
+      "crafter": "sawmill",
+      "crafterLabel": "Sawmill",
+      "sourceType": "vanilla_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:oak_planks",
+          "count": 2,
+          "alternatives": [
+            "minecraft:oak_planks",
+            "minecraft:spruce_planks",
+            "minecraft:birch_planks",
+            "minecraft:jungle_planks",
+            "minecraft:acacia_planks",
+            "minecraft:dark_oak_planks",
+            "minecraft:mangrove_planks",
+            "minecraft:cherry_planks",
+            "minecraft:bamboo_planks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glassblower_glass_bottle",
+      "outputId": "minecraft:glass_bottle",
+      "outputCount": 3,
+      "crafter": "glassblower",
+      "crafterLabel": "Glassblower's Hut",
+      "sourceType": "vanilla_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:glass",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "cook_cooked_beef",
+      "outputId": "minecraft:cooked_beef",
+      "outputCount": 1,
+      "crafter": "cook",
+      "crafterLabel": "Restaurant (or Cookery)",
+      "sourceType": "vanilla_smelting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecraft:beef",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cook_cooked_porkchop",
+      "outputId": "minecraft:cooked_porkchop",
+      "outputCount": 1,
+      "crafter": "cook",
+      "crafterLabel": "Restaurant (or Cookery)",
+      "sourceType": "vanilla_smelting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecraft:porkchop",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cook_cooked_mutton",
+      "outputId": "minecraft:cooked_mutton",
+      "outputCount": 1,
+      "crafter": "cook",
+      "crafterLabel": "Restaurant (or Cookery)",
+      "sourceType": "vanilla_smelting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecraft:mutton",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cook_cooked_chicken",
+      "outputId": "minecraft:cooked_chicken",
+      "outputCount": 1,
+      "crafter": "cook",
+      "crafterLabel": "Restaurant (or Cookery)",
+      "sourceType": "vanilla_smelting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecraft:chicken",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cook_cooked_rabbit",
+      "outputId": "minecraft:cooked_rabbit",
+      "outputCount": 1,
+      "crafter": "cook",
+      "crafterLabel": "Restaurant (or Cookery)",
+      "sourceType": "vanilla_smelting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecraft:rabbit",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cook_cooked_cod",
+      "outputId": "minecraft:cooked_cod",
+      "outputCount": 1,
+      "crafter": "cook",
+      "crafterLabel": "Restaurant (or Cookery)",
+      "sourceType": "vanilla_smelting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecraft:cod",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cook_cooked_salmon",
+      "outputId": "minecraft:cooked_salmon",
+      "outputCount": 1,
+      "crafter": "cook",
+      "crafterLabel": "Restaurant (or Cookery)",
+      "sourceType": "vanilla_smelting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecraft:salmon",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cook_baked_potato",
+      "outputId": "minecraft:baked_potato",
+      "outputCount": 1,
+      "crafter": "cook",
+      "crafterLabel": "Restaurant (or Cookery)",
+      "sourceType": "vanilla_smelting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecraft:potato",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "cook_dried_kelp",
+      "outputId": "minecraft:dried_kelp",
+      "outputCount": 1,
+      "crafter": "cook",
+      "crafterLabel": "Restaurant (or Cookery)",
+      "sourceType": "vanilla_smelting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": "minecraft:furnace",
+      "inputs": [
+        {
+          "itemId": "minecraft:kelp",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "kitchen_mushroom_stew",
+      "outputId": "minecraft:mushroom_stew",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "vanilla_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:brown_mushroom",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:red_mushroom",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "kitchen_beetroot_soup",
+      "outputId": "minecraft:beetroot_soup",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "vanilla_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:beetroot",
+          "count": 6
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        }
+      ]
+    },
+    {
+      "id": "kitchen_rabbit_stew",
+      "outputId": "minecraft:rabbit_stew",
+      "outputCount": 1,
+      "crafter": "kitchen",
+      "crafterLabel": "Cookery (Chef's Kitchen)",
+      "sourceType": "vanilla_crafting",
+      "minBuildingLevel": 1,
+      "maxBuildingLevel": null,
+      "researchId": null,
+      "biomeTag": null,
+      "intermediate": null,
+      "inputs": [
+        {
+          "itemId": "minecraft:cooked_rabbit",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:carrot",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:baked_potato",
+          "count": 1
+        },
+        {
+          "itemId": "minecraft:brown_mushroom",
+          "count": 1,
+          "alternatives": [
+            "minecraft:brown_mushroom",
+            "minecraft:red_mushroom"
+          ]
+        },
+        {
+          "itemId": "minecraft:bowl",
+          "count": 1,
+          "isContainer": true
+        }
+      ]
+    }
+  ]
+}
