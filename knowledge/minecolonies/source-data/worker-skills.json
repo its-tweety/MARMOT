@@ -1,0 +1,714 @@
+{
+  "meta": {
+    "source": "minecolonies-release-1.21",
+    "generatedAt": "2026-12-18T11:40:28.491Z",
+    "workerCount": 49
+  },
+  "skills": [
+    "Athletics",
+    "Dexterity",
+    "Strength",
+    "Agility",
+    "Stamina",
+    "Mana",
+    "Adaptability",
+    "Focus",
+    "Creativity",
+    "Knowledge",
+    "Intelligence"
+  ],
+  "workers": [
+    {
+      "jobId": "alchemist",
+      "name": "Alchemist",
+      "buildingType": "alchemist",
+      "buildingName": "Alchemist Laboratory",
+      "buildings": [
+        "alchemist"
+      ],
+      "primarySkill": "Dexterity",
+      "secondarySkill": "Mana",
+      "primaryEffect": "Increases maximum brewing stands used simultaneously and crafting speed",
+      "secondaryEffect": "Faster brewing speed and higher recipe improvement chance",
+      "skillsDescription": "Affects recipe improvement chance and working speed."
+    },
+    {
+      "jobId": "archertraining",
+      "name": "Archer Squire",
+      "buildingType": "archery",
+      "buildingName": "Archery",
+      "buildings": [
+        "archery"
+      ],
+      "primarySkill": "Agility",
+      "secondarySkill": "Adaptability",
+      "primaryEffect": "Higher target hit accuracy while training Agility",
+      "secondaryEffect": "Trains Adaptability in preparation for Ranger/Marksman duty",
+      "skillsDescription": "No skill-based bonuses."
+    },
+    {
+      "jobId": "baker",
+      "name": "Baker",
+      "buildingType": "baker",
+      "buildingName": "Bakery",
+      "buildings": [
+        "baker"
+      ],
+      "primarySkill": "Knowledge",
+      "secondarySkill": "Dexterity",
+      "primaryEffect": "Higher chance to reduce recipe material costs",
+      "secondaryEffect": "Faster baking, crafting, and smelting speed",
+      "skillsDescription": "Affects recipe improvement chance and crafting speed."
+    },
+    {
+      "jobId": "beekeeper",
+      "name": "Beekeeper",
+      "buildingType": "beekeeper",
+      "buildingName": "Apiary",
+      "buildings": [
+        "beekeeper"
+      ],
+      "primarySkill": "Dexterity",
+      "secondarySkill": "Adaptability",
+      "primaryEffect": "Reduces chance of being stung when harvesting hives",
+      "secondaryEffect": "Shorter wait time between checking beehives",
+      "skillsDescription": "Affects working speed and bee retaliation chance."
+    },
+    {
+      "jobId": "blacksmith",
+      "name": "Blacksmith",
+      "buildingType": "blacksmith",
+      "buildingName": "Blacksmith's Hut",
+      "buildings": [
+        "blacksmith"
+      ],
+      "primarySkill": "Strength",
+      "secondarySkill": "Focus",
+      "primaryEffect": "Faster crafting speed",
+      "secondaryEffect": "Higher chance to reduce recipe material costs",
+      "skillsDescription": "Affects recipe improvement chance and working speed."
+    },
+    {
+      "jobId": "builder",
+      "name": "Builder",
+      "buildingType": "builder",
+      "buildingName": "Builder's Hut",
+      "buildings": [
+        "builder"
+      ],
+      "primarySkill": "Adaptability",
+      "secondarySkill": "Athletics",
+      "primaryEffect": "Faster block placement speed",
+      "secondaryEffect": "Faster block breaking speed",
+      "skillsDescription": "Affects placement and breaking speed."
+    },
+    {
+      "jobId": "cavalry",
+      "name": "Cavalry",
+      "buildingType": "stable",
+      "buildingName": "Stable",
+      "buildings": [
+        "stable"
+      ],
+      "primarySkill": "Adaptability",
+      "secondarySkill": "Stamina",
+      "primaryEffect": "Faster attack speed, movement speed, and combat resilience",
+      "secondaryEffect": "Increased maximum health",
+      "skillsDescription": "Affects health, resilience, and attack speed."
+    },
+    {
+      "jobId": "chef",
+      "name": "Chef",
+      "buildingType": "kitchen",
+      "buildingName": "Cookery",
+      "buildings": [
+        "kitchen"
+      ],
+      "primarySkill": "Creativity",
+      "secondarySkill": "Knowledge",
+      "primaryEffect": "Higher chance to reduce recipe material costs",
+      "secondaryEffect": "Faster cooking and crafting speed",
+      "skillsDescription": "Affects recipe improvement chance and working speed."
+    },
+    {
+      "jobId": "chickenherder",
+      "name": "Chickenherder",
+      "buildingType": "chickenherder",
+      "buildingName": "Chicken Farmer's Hut",
+      "buildings": [
+        "chickenherder"
+      ],
+      "primarySkill": "Adaptability",
+      "secondarySkill": "Agility",
+      "primaryEffect": "Higher chance to collect chicken byproducts (eggs, feathers, meat)",
+      "secondaryEffect": "Higher chance to land a hit on chickens and faster chick growth",
+      "skillsDescription": "Affects chance they succesfully pickup chicken byproducts and the chance to land a hit on a chicken."
+    },
+    {
+      "jobId": "combattraining",
+      "name": "Knight Squire",
+      "buildingType": "combatacademy",
+      "buildingName": "Combat Academy",
+      "buildings": [
+        "combatacademy"
+      ],
+      "primarySkill": "Adaptability",
+      "secondarySkill": "Stamina",
+      "primaryEffect": "Trains Adaptability in preparation for melee guard duty",
+      "secondaryEffect": "Trains Stamina in preparation for melee guard duty",
+      "skillsDescription": "No skill-based bonuses."
+    },
+    {
+      "jobId": "composter",
+      "name": "Composter",
+      "buildingType": "composter",
+      "buildingName": "Composter's Hut",
+      "buildings": [
+        "composter"
+      ],
+      "primarySkill": "Stamina",
+      "secondarySkill": "Athletics",
+      "primaryEffect": "Faster composting speed in barrels",
+      "secondaryEffect": "Faster barrel filling and working speed",
+      "skillsDescription": "Affects working speed."
+    },
+    {
+      "jobId": "concretemixer",
+      "name": "Concrete Mixer",
+      "buildingType": "concretemixer",
+      "buildingName": "Concrete Mixer's Hut",
+      "buildings": [
+        "concretemixer"
+      ],
+      "primarySkill": "Stamina",
+      "secondarySkill": "Dexterity",
+      "primaryEffect": "Faster concrete harvesting and crafting speed",
+      "secondaryEffect": "Higher chance to reduce recipe material costs",
+      "skillsDescription": "Affects concrete harvesting and crafting speed."
+    },
+    {
+      "jobId": "cook",
+      "name": "Waiter",
+      "buildingType": "cook",
+      "buildingName": "Restaurant",
+      "buildings": [
+        "cook"
+      ],
+      "primarySkill": "Adaptability",
+      "secondarySkill": "Knowledge",
+      "primaryEffect": "Faster furnace cooking speed",
+      "secondaryEffect": "Faster serving and kitchen workflow",
+      "skillsDescription": "Affects cooking speed."
+    },
+    {
+      "jobId": "cowboy",
+      "name": "Cowhand",
+      "buildingType": "cowboy",
+      "buildingName": "Cowhand's Hut",
+      "buildings": [
+        "cowboy"
+      ],
+      "primarySkill": "Athletics",
+      "secondarySkill": "Stamina",
+      "primaryEffect": "More damage per attack when culling cows",
+      "secondaryEffect": "Faster calf growth and herding speed",
+      "skillsDescription": "Affects working speed and the damage they deal."
+    },
+    {
+      "jobId": "crusher",
+      "name": "Crusher",
+      "buildingType": "crusher",
+      "buildingName": "Crusher's Hut",
+      "buildings": [
+        "crusher"
+      ],
+      "primarySkill": "Stamina",
+      "secondarySkill": "Strength",
+      "primaryEffect": "Lower chance of getting sick from crushing dust",
+      "secondaryEffect": "Faster crushing and working speed",
+      "skillsDescription": "Affects working speed and chance to get sick."
+    },
+    {
+      "jobId": "deliveryman",
+      "name": "Courier",
+      "buildingType": "deliveryman",
+      "buildingName": "Courier's Hut",
+      "buildings": [
+        "deliveryman"
+      ],
+      "primarySkill": "Agility",
+      "secondarySkill": "Adaptability",
+      "primaryEffect": "Faster walking and delivery run speed",
+      "secondaryEffect": "Higher concurrent request fulfillment capacity per trip",
+      "skillsDescription": "Affects walking speed and concurrent request fulfillment capacity."
+    },
+    {
+      "jobId": "druid",
+      "name": "Druid",
+      "buildingType": "barrackstower",
+      "buildingName": "Barracks Tower",
+      "buildings": [
+        "barrackstower"
+      ],
+      "primarySkill": "Mana",
+      "secondarySkill": "Focus",
+      "primaryEffect": "Longer potion buff/debuff duration, higher health, and faster movement",
+      "secondaryEffect": "Higher potion throwing accuracy and potency",
+      "skillsDescription": "Affects accuracy and potion quality."
+    },
+    {
+      "jobId": "dyer",
+      "name": "Dyer",
+      "buildingType": "dyer",
+      "buildingName": "Dyer's Hut",
+      "buildings": [
+        "dyer"
+      ],
+      "primarySkill": "Creativity",
+      "secondarySkill": "Dexterity",
+      "primaryEffect": "Higher chance to reduce recipe material costs",
+      "secondaryEffect": "Faster dyeing, crafting, and smelting speed",
+      "skillsDescription": "Affects recipe improvement chance and working speed."
+    },
+    {
+      "jobId": "enchanter",
+      "name": "Enchanter",
+      "buildingType": "enchanter",
+      "buildingName": "Enchanter's Tower",
+      "buildings": [
+        "enchanter"
+      ],
+      "primarySkill": "Mana",
+      "secondarySkill": "Knowledge",
+      "primaryEffect": "Higher mana capacity and XP gathered per trip",
+      "secondaryEffect": "Higher enchantment level and more enchanting attempts",
+      "skillsDescription": "Affects working speed and chance to obtain good enchantments."
+    },
+    {
+      "jobId": "farmer",
+      "name": "Farmer",
+      "buildingType": "farmer",
+      "buildingName": "Farmer's Hut",
+      "buildings": [
+        "farmer"
+      ],
+      "primarySkill": "Stamina",
+      "secondarySkill": "Athletics",
+      "primaryEffect": "Shorter delay between farming cycles and crafting speed",
+      "secondaryEffect": "Faster tilling, planting, harvesting, and recipe improvement",
+      "skillsDescription": "Affects speed at which the farmer works."
+    },
+    {
+      "jobId": "fisherman",
+      "name": "Fisher",
+      "buildingType": "fisherman",
+      "buildingName": "Fisher's Hut",
+      "buildings": [
+        "fisherman"
+      ],
+      "primarySkill": "Focus",
+      "secondarySkill": "Agility",
+      "primaryEffect": "Faster fishing speed and higher loot luck",
+      "secondaryEffect": "Higher catch chance per cast",
+      "skillsDescription": "Affects fishing speed and loot."
+    },
+    {
+      "jobId": "fletcher",
+      "name": "Fletcher",
+      "buildingType": "fletcher",
+      "buildingName": "Fletcher's Hut",
+      "buildings": [
+        "fletcher"
+      ],
+      "primarySkill": "Dexterity",
+      "secondarySkill": "Creativity",
+      "primaryEffect": "Higher chance to reduce recipe material costs",
+      "secondaryEffect": "Faster crafting speed",
+      "skillsDescription": "Affects recipe improvement chance and working speed."
+    },
+    {
+      "jobId": "florist",
+      "name": "Florist",
+      "buildingType": "florist",
+      "buildingName": "Flowershop",
+      "buildings": [
+        "florist"
+      ],
+      "primarySkill": "Dexterity",
+      "secondarySkill": "Agility",
+      "primaryEffect": "Higher chance to harvest flowers without consuming compost",
+      "secondaryEffect": "Faster flower harvesting and shorter growth wait time",
+      "skillsDescription": "Affects chance to harvest flowers successfully and flower growth time."
+    },
+    {
+      "jobId": "glassblower",
+      "name": "Glassblower",
+      "buildingType": "glassblower",
+      "buildingName": "Glassblower's Hut",
+      "buildings": [
+        "glassblower"
+      ],
+      "primarySkill": "Creativity",
+      "secondarySkill": "Focus",
+      "primaryEffect": "Higher chance to reduce recipe material costs",
+      "secondaryEffect": "Faster glass crafting and smelting speed",
+      "skillsDescription": "Affects recipe improvement chance, crafting speed and smelting speed."
+    },
+    {
+      "jobId": "healer",
+      "name": "Doctor",
+      "buildingType": "hospital",
+      "buildingName": "Hospital",
+      "buildings": [
+        "hospital"
+      ],
+      "primarySkill": "Mana",
+      "secondarySkill": "Knowledge",
+      "primaryEffect": "Faster walking speed between hospital beds",
+      "secondaryEffect": "Higher miraculous healing chance",
+      "skillsDescription": "Affects working speed and miraculous healing chance."
+    },
+    {
+      "jobId": "huscarl",
+      "name": "Huscarl",
+      "buildingType": "guardtower",
+      "buildingName": "Guard Tower",
+      "buildings": [
+        "barrackstower",
+        "guardtower"
+      ],
+      "primarySkill": "Adaptability",
+      "secondarySkill": "Stamina",
+      "primaryEffect": "Faster attack speed, movement speed, and combat damage scaling",
+      "secondaryEffect": "Increased maximum health",
+      "skillsDescription": ""
+    },
+    {
+      "jobId": "knight",
+      "name": "Knight",
+      "buildingType": "guardtower",
+      "buildingName": "Guard Tower",
+      "buildings": [
+        "barrackstower",
+        "gatehouse",
+        "guardtower"
+      ],
+      "primarySkill": "Adaptability",
+      "secondarySkill": "Stamina",
+      "primaryEffect": "Faster attack speed, movement speed, and shield blocking resilience",
+      "secondaryEffect": "Increased maximum health",
+      "skillsDescription": "Affects health, resilience, and attack speed."
+    },
+    {
+      "jobId": "lumberjack",
+      "name": "Forester",
+      "buildingType": "lumberjack",
+      "buildingName": "Forester's Hut",
+      "buildings": [
+        "lumberjack"
+      ],
+      "primarySkill": "Strength",
+      "secondarySkill": "Focus",
+      "primaryEffect": "Faster log breaking speed and higher recipe improvement chance",
+      "secondaryEffect": "Faster walking speed and crafting speed",
+      "skillsDescription": "Affects breaking and walking speed."
+    },
+    {
+      "jobId": "marksman",
+      "name": "Marksman",
+      "buildingType": "guardtower",
+      "buildingName": "Guard Tower",
+      "buildings": [
+        "barrackstower",
+        "guardtower"
+      ],
+      "primarySkill": "Agility",
+      "secondarySkill": "Adaptability",
+      "primaryEffect": "Higher ranged damage and faster movement speed",
+      "secondaryEffect": "Greater attack range and higher shot accuracy",
+      "skillsDescription": ""
+    },
+    {
+      "jobId": "mechanic",
+      "name": "Mechanic",
+      "buildingType": "mechanic",
+      "buildingName": "Mechanic's Hut",
+      "buildings": [
+        "mechanic"
+      ],
+      "primarySkill": "Knowledge",
+      "secondarySkill": "Agility",
+      "primaryEffect": "Faster crafting speed",
+      "secondaryEffect": "Higher chance to reduce recipe material costs",
+      "skillsDescription": "Affects recipe improvement chance and working speed."
+    },
+    {
+      "jobId": "miner",
+      "name": "Miner",
+      "buildingType": "miner",
+      "buildingName": "Mine",
+      "buildings": [
+        "miner"
+      ],
+      "primarySkill": "Strength",
+      "secondarySkill": "Stamina",
+      "primaryEffect": "Faster block breaking speed",
+      "secondaryEffect": "Faster block placement speed",
+      "skillsDescription": "Affects placement and breaking speed."
+    },
+    {
+      "jobId": "netherworker",
+      "name": "Nether Miner",
+      "buildingType": "netherworker",
+      "buildingName": "Nether Mine",
+      "buildings": [
+        "netherworker"
+      ],
+      "primarySkill": "Adaptability",
+      "secondarySkill": "Strength",
+      "primaryEffect": "Higher expedition survivability and crafting speed",
+      "secondaryEffect": "Reduced incoming expedition damage and better loot luck",
+      "skillsDescription": "Affects the survival chances and loot."
+    },
+    {
+      "jobId": "planter",
+      "name": "Planter",
+      "buildingType": "plantation",
+      "buildingName": "Plantation",
+      "buildings": [
+        "plantation"
+      ],
+      "primarySkill": "Agility",
+      "secondarySkill": "Dexterity",
+      "primaryEffect": "Faster working and crafting speed",
+      "secondaryEffect": "Higher chance to reduce recipe material costs",
+      "skillsDescription": "Affects recipe improvement chance, working, and crafting speed."
+    },
+    {
+      "jobId": "pupil",
+      "name": "Pupil",
+      "buildingType": "school",
+      "buildingName": "School",
+      "buildings": [
+        "school"
+      ],
+      "primarySkill": "Knowledge",
+      "secondarySkill": "Mana",
+      "primaryEffect": "Learns general skills faster during school sessions",
+      "secondaryEffect": "Develops Mana alongside school lessons",
+      "skillsDescription": "No skill-based influence."
+    },
+    {
+      "jobId": "quarrier",
+      "name": "Quarrier",
+      "buildingType": "miner",
+      "buildingName": "Mine",
+      "buildings": [
+        "miner"
+      ],
+      "primarySkill": "Strength",
+      "secondarySkill": "Stamina",
+      "primaryEffect": "Faster block breaking speed",
+      "secondaryEffect": "Faster block placement speed",
+      "skillsDescription": "Affects placement and breaking speed."
+    },
+    {
+      "jobId": "rabbitherder",
+      "name": "Rabbitherder",
+      "buildingType": "rabbithutch",
+      "buildingName": "Rabbit Hutch",
+      "buildings": [
+        "rabbithutch"
+      ],
+      "primarySkill": "Agility",
+      "secondarySkill": "Athletics",
+      "primaryEffect": "Higher chance to land a hit on rabbits",
+      "secondaryEffect": "Faster baby rabbit growth and herding speed",
+      "skillsDescription": "Affects working speed and chance to hit a rabbit."
+    },
+    {
+      "jobId": "ranger",
+      "name": "Archer",
+      "buildingType": "guardtower",
+      "buildingName": "Guard Tower",
+      "buildings": [
+        "barrackstower",
+        "gatehouse",
+        "guardtower"
+      ],
+      "primarySkill": "Agility",
+      "secondarySkill": "Adaptability",
+      "primaryEffect": "Higher arrow damage and faster movement speed",
+      "secondaryEffect": "Greater attack range and higher shot accuracy",
+      "skillsDescription": "Affects speed, accuracy, range, and damage output."
+    },
+    {
+      "jobId": "researcher",
+      "name": "Researcher",
+      "buildingType": "university",
+      "buildingName": "University",
+      "buildings": [
+        "university"
+      ],
+      "primarySkill": "Knowledge",
+      "secondarySkill": "Mana",
+      "primaryEffect": "Faster offline research progress generation",
+      "secondaryEffect": "Higher maximum stored offline research time",
+      "skillsDescription": "Affects offline time researchers can leverage."
+    },
+    {
+      "jobId": "sawmill",
+      "name": "Carpenter",
+      "buildingType": "sawmill",
+      "buildingName": "Sawmill",
+      "buildings": [
+        "sawmill"
+      ],
+      "primarySkill": "Knowledge",
+      "secondarySkill": "Dexterity",
+      "primaryEffect": "Faster crafting speed",
+      "secondaryEffect": "Higher chance to reduce recipe material costs",
+      "skillsDescription": "Affects recipe improvement chance and working speed."
+    },
+    {
+      "jobId": "shepherd",
+      "name": "Shepherd",
+      "buildingType": "shepherd",
+      "buildingName": "Shepherd's Hut",
+      "buildings": [
+        "shepherd"
+      ],
+      "primarySkill": "Focus",
+      "secondarySkill": "Strength",
+      "primaryEffect": "More wool obtained per shear",
+      "secondaryEffect": "More damage per attack and faster lamb growth",
+      "skillsDescription": "Affects amount of wool they obtain and the damage they deal."
+    },
+    {
+      "jobId": "sifter",
+      "name": "Sifter",
+      "buildingType": "sifter",
+      "buildingName": "Sifter's Hut",
+      "buildings": [
+        "sifter"
+      ],
+      "primarySkill": "Focus",
+      "secondarySkill": "Strength",
+      "primaryEffect": "Better loot luck and chance to obtain rare items",
+      "secondaryEffect": "Faster sifting speed",
+      "skillsDescription": "Affects working speed and chance to obtain items."
+    },
+    {
+      "jobId": "smelter",
+      "name": "Smelter",
+      "buildingType": "smeltery",
+      "buildingName": "Smeltery",
+      "buildings": [
+        "smeltery"
+      ],
+      "primarySkill": "Athletics",
+      "secondarySkill": "Strength",
+      "primaryEffect": "Faster smelting and ore-breaking speed",
+      "secondaryEffect": "Higher chance to double or triple smelted ores",
+      "skillsDescription": "Affects smelting/working speed and chance of multiplying ore."
+    },
+    {
+      "jobId": "stablemaster",
+      "name": "Stablemaster",
+      "buildingType": "stable",
+      "buildingName": "Stable",
+      "buildings": [
+        "stable"
+      ],
+      "primarySkill": "Athletics",
+      "secondarySkill": "Dexterity",
+      "primaryEffect": "Faster combat readiness recovery for cavalry horses",
+      "secondaryEffect": "Faster foal growth and stable handling",
+      "skillsDescription": "Affects effectiveness of combat readiness preparations."
+    },
+    {
+      "jobId": "stonemason",
+      "name": "Stonemason",
+      "buildingType": "stonemason",
+      "buildingName": "Stonemason's Hut",
+      "buildings": [
+        "stonemason"
+      ],
+      "primarySkill": "Creativity",
+      "secondarySkill": "Dexterity",
+      "primaryEffect": "Faster crafting speed",
+      "secondaryEffect": "Higher chance to reduce recipe material costs",
+      "skillsDescription": "Affects recipe improvement chance and working speed."
+    },
+    {
+      "jobId": "stonesmeltery",
+      "name": "Brickmaker",
+      "buildingType": "stonesmeltery",
+      "buildingName": "Stone Smeltery",
+      "buildings": [
+        "stonesmeltery"
+      ],
+      "primarySkill": "Athletics",
+      "secondarySkill": "Dexterity",
+      "primaryEffect": "More furnaces used simultaneously and higher recipe improvement chance",
+      "secondaryEffect": "Faster smelting and crafting speed",
+      "skillsDescription": "Affects working speed and smelting speed."
+    },
+    {
+      "jobId": "student",
+      "name": "Student",
+      "buildingType": "library",
+      "buildingName": "Library",
+      "buildings": [
+        "library"
+      ],
+      "primarySkill": "Intelligence",
+      "secondarySkill": "Intelligence",
+      "primaryEffect": "Increases Intelligence to accelerate learning all other skills",
+      "secondaryEffect": "No secondary skill bonus (pure Intelligence study)",
+      "skillsDescription": "No skill-based bonuses."
+    },
+    {
+      "jobId": "swineherder",
+      "name": "Swineherder",
+      "buildingType": "swineherder",
+      "buildingName": "Swineherd's Hut",
+      "buildings": [
+        "swineherder"
+      ],
+      "primarySkill": "Strength",
+      "secondarySkill": "Athletics",
+      "primaryEffect": "More damage per attack when culling pigs",
+      "secondaryEffect": "Faster piglet growth and herding speed",
+      "skillsDescription": "Affects working speed and the damage they deal."
+    },
+    {
+      "jobId": "teacher",
+      "name": "Teacher",
+      "buildingType": "school",
+      "buildingName": "School",
+      "buildings": [
+        "school"
+      ],
+      "primarySkill": "Knowledge",
+      "secondarySkill": "Mana",
+      "primaryEffect": "Increases XP gained by pupils per lesson",
+      "secondaryEffect": "Shorter delay between teaching pupils",
+      "skillsDescription": "Affects speed at which pupils learn."
+    },
+    {
+      "jobId": "undertaker",
+      "name": "Undertaker",
+      "buildingType": "graveyard",
+      "buildingName": "Graveyard",
+      "buildings": [
+        "graveyard"
+      ],
+      "primarySkill": "Strength",
+      "secondarySkill": "Mana",
+      "primaryEffect": "Faster grave digging and working speed",
+      "secondaryEffect": "Higher chance to resurrect deceased citizens",
+      "skillsDescription": "Affects working speed and resurrection chance."
+    }
+  ]
+}

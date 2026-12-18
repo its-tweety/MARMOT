@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "wiki:sync": "tsx scripts/ingest-wiki/index.ts"
+    "wiki:sync": "tsx scripts/ingest-wiki/index.ts",
+    "mc:extract": "tsx scripts/extract-mc-source/index.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "latest",
