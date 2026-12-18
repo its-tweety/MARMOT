@@ -7,7 +7,19 @@ import {
   getWikiResearch,
   getWikiStyles,
 } from "@/modules/minecolonies/knowledge";
-import type { ColonyFullState, ServerMod, Workspace } from "@/core/types";
+import { getFoodCatalog } from "@/modules/minecolonies-food/knowledge";
+import { analyzeColonyFood } from "@/modules/minecolonies-food/solver";
+import {
+  DEFAULT_COLONY_FOOD_PANTRY,
+  type ColonyFoodPantry,
+} from "@/modules/minecolonies-food/types";
+import { pickHighlightedMinecoloniesSettings } from "@/core/sftp/server-config-parser";
+import type {
+  ColonyFullState,
+  ServerMod,
+  SyncedServerConfig,
+  Workspace,
+} from "@/core/types";
 
 export interface BuiltContextResult {
   markdown: string;
@@ -32,9 +44,18 @@ export function formatContextMarkdown(params: {
     style: string;
   }>;
   activeColony: ColonyFullState | null;
+  activeColonyPantry?: ColonyFoodPantry | null;
+  syncedServerConfig?: SyncedServerConfig | null;
   mods: ServerMod[];
 }): string {
-  const { workspace, allColoniesSummary, activeColony, mods } = params;
+  const {
+    workspace,
+    allColoniesSummary,
+    activeColony,
+    activeColonyPantry,
+    syncedServerConfig,
+    mods,
+  } = params;
   const wikiMeta = getWikiMeta();
   const wikiPages = getWikiPages();
   const wikiBuildings = getWikiBuildings();
@@ -211,7 +232,135 @@ export function formatContextMarkdown(params: {
           lines.push(`- **${label}**: ${actionDesc} — ${status}${coords}`);
         }
       }
+
+      const openReqs = (snap.openRequests || []).filter(
+        (r) => r.kind !== "pickup" && r.kind !== "delivery"
+      );
+      if (openReqs.length > 0) {
+        lines.push("");
+        lines.push(`#### Open Colony Requests / Clipboard (${openReqs.length})`);
+        for (const req of openReqs.slice(0, 18)) {
+          const flags = [
+            req.isBuildingResource ? "Builder" : null,
+            req.state === "failed" ? "Stuck" : null,
+            req.kind !== "item" ? req.kind : null,
+          ]
+            .filter(Boolean)
+            .join(", ");
+          lines.push(
+            `- ${req.count}x **${req.itemLabel}** (${req.requesterLabel}${flags ? ` · ${flags}` : ""})`
+          );
+        }
+        if (openReqs.length > 18) {
+          lines.push(
+            `_...and ${openReqs.length - 18} more open requests (inspect via get_colony_state)._`
+          );
+        }
+      }
+
+      const visitors = snap.tavernVisitors || [];
+      if (visitors.length > 0) {
+        lines.push("");
+        lines.push(`#### Tavern Visitors (${visitors.length})`);
+        for (const v of visitors) {
+          const skillsStr = v.topSkills
+            .map((s) => `${s.skill} ${s.level}`)
+            .join(", ");
+          lines.push(
+            `- **${v.name}** — Recruit: ${v.recruitCostQty}x ${v.recruitItemLabel}${skillsStr ? ` · Top skills: ${skillsStr}` : ""}`
+          );
+        }
+      }
+
+      const graves = snap.graves || [];
+      if (graves.length > 0) {
+        lines.push("");
+        lines.push(`#### Unclaimed Graves (${graves.length})`);
+        for (const g of graves) {
+          lines.push(
+            `- Grave @ (${g.x}, ${g.y}, ${g.z}) — ${g.reserved ? "Undertaker assigned" : "UNCLAIMED"}`
+          );
+        }
+      }
     }
+
+    // Algorithmic 1.21 Food Planner Summary for the active colony
+    try {
+      const foodCatalog = getFoodCatalog();
+      const pantry = activeColonyPantry || DEFAULT_COLONY_FOOD_PANTRY;
+      const foodAnalysis = analyzeColonyFood(activeColony, pantry, foodCatalog);
+      const menu = foodAnalysis.recommendedMenu;
+      lines.push("");
+      lines.push("#### Colony Food Plan (Algorithmic 1.21 Analysis)");
+      lines.push(
+        `- **Menu Status**: ${menu.status.toUpperCase()} (Residence Lv ${menu.targetHomeLevel} · Diversity ${menu.diversityCount}/${menu.minDiversityRequired} · MC Quality Meals ${menu.qualityCount}/${menu.minQualityRequired} · Tier 3 Great Food: ${menu.hasTier3Bonus ? "Yes" : "No"} · Disease Risk: ${menu.predictedDiseaseMultiplier}x)`
+      );
+      if (pantry.manualIngredients.length > 0) {
+        lines.push(
+          `- **Manual Storage Pantry**: ${pantry.manualIngredients.join(", ")}`
+        );
+      }
+      if (menu.selectedFoods.length > 0) {
+        lines.push(
+          `- **Best Ready/Craftable Foods**: ${menu.selectedFoods
+            .map(
+              (f) =>
+                `${f.item.name} (${f.item.tier > 0 ? `T${f.item.tier}` : "Vanilla"}${f.buildingReady ? "" : ", needs hut upgrade"})`
+            )
+            .join(", ")}`
+        );
+      }
+      if (foodAnalysis.topUnlockSuggestions.length > 0) {
+        lines.push(
+          `- **Top Next Single-Ingredient Unlocks**: ${foodAnalysis.topUnlockSuggestions
+            .slice(0, 4)
+            .map(
+              (u) =>
+                `${u.name} (+${u.unlockedCount} foods${u.unlockedTier3 > 0 ? `, +${u.unlockedTier3} T3` : ""})`
+            )
+            .join(" · ")}`
+        );
+      }
+    } catch {
+      // Keep CONTEXT.md resilient if food catalog is unavailable in tests
+    }
+
+    lines.push("");
+  }
+
+  // Server Configuration (synced read-only via SFTP)
+  if (
+    syncedServerConfig &&
+    (Object.keys(syncedServerConfig.minecoloniesSettings).length > 0 ||
+      Object.keys(syncedServerConfig.serverProperties).length > 0)
+  ) {
+    lines.push("## Server Configuration (Synced via SFTP)");
+    lines.push("");
+    lines.push(`- **Synced At**: ${syncedServerConfig.syncedAt}`);
+    const propsEntries = Object.entries(syncedServerConfig.serverProperties);
+    if (propsEntries.length > 0) {
+      lines.push(
+        `- **server.properties**: ${propsEntries
+          .map(([k, v]) => `${k}=${String(v)}`)
+          .join(" · ")}`
+      );
+    }
+    const highlighted = pickHighlightedMinecoloniesSettings(
+      syncedServerConfig.minecoloniesSettings
+    );
+    if (highlighted.length > 0) {
+      lines.push(
+        `- **minecolonies-server.toml**: ${highlighted
+          .map(
+            (h) =>
+              `${h.key.split(".").pop()}=${Array.isArray(h.value) ? `[${h.value.join(",")}]` : String(h.value)}`
+          )
+          .join(" · ")}`
+      );
+    }
+    lines.push(
+      "_Use `get_server_config` tool to inspect any other minecolonies-server.toml settings._"
+    );
     lines.push("");
   }
 
@@ -261,10 +410,13 @@ export function formatContextMarkdown(params: {
   lines.push("## 3. Knowledge Base File Index");
   lines.push("");
   lines.push(
-    `Official source: \`${wikiMeta.sourceRepo}\` (commit \`${wikiMeta.sourceCommit}\`, ${wikiPages.length} indexed Markdown files).`
+    `Official wiki: \`${wikiMeta.sourceRepo}\` (commit \`${wikiMeta.sourceCommit}\`, ${wikiPages.length} Markdown files).`
   );
   lines.push(
-    "Use `search_wiki` and `read_wiki_page` to read full details before answering specific mechanics questions."
+    "MineColonies 1.21 source-extracted catalogs: `food-catalog.json` (150 items, 107 recipes, 4 crop biome tags — use `get_colony_food_plan` & `lookup_food_recipe`), `worker-skills.json` (49 workers × 11 skills — use `get_worker_skill_matrix`), and `university-research.json` (217 researches with exact costs & prerequisites — use `lookup_university_research`)."
+  );
+  lines.push(
+    "Use `search_wiki` and `read_wiki_page` for detailed wiki guides."
   );
   lines.push("");
 
@@ -295,15 +447,19 @@ export async function buildLiveContext(options?: {
 }): Promise<BuiltContextResult> {
   const store = getDataStore();
   const workspace = await store.getOrCreateWorkspace();
-  const [colonies, mods] = await Promise.all([
+  const [colonies, mods, syncedServerConfig] = await Promise.all([
     store.listColonies(workspace.id),
     store.listMods(workspace.id),
+    store.getSyncedServerConfig(workspace.id),
   ]);
 
   const targetColonyId = options?.colonyId || colonies[0]?.id || null;
-  const activeColony = targetColonyId
-    ? await store.getColonyFullState(targetColonyId)
-    : null;
+  const [activeColony, activeColonyPantry] = targetColonyId
+    ? await Promise.all([
+        store.getColonyFullState(targetColonyId),
+        store.getColonyFoodPantry(targetColonyId),
+      ])
+    : [null, null];
 
   const styleMap = new Map(getWikiStyles().map((s) => [s.id, s.name]));
   const allColoniesSummary = colonies.map((c) => ({
@@ -317,6 +473,8 @@ export async function buildLiveContext(options?: {
     workspace,
     allColoniesSummary,
     activeColony,
+    activeColonyPantry,
+    syncedServerConfig,
     mods,
   });
 
