@@ -1,3 +1,4 @@
+import type { ColonyFoodPantry } from "@/modules/minecolonies-food/types";
 import type {
   ChatMessageRecord,
   ChatSession,
@@ -127,6 +128,12 @@ export interface DataStore {
     colonyId: string,
     config: ColonyAutoSyncConfig
   ): Promise<ColonyAutoSyncConfig>;
+
+  getColonyFoodPantry(colonyId: string): Promise<ColonyFoodPantry>;
+  saveColonyFoodPantry(
+    colonyId: string,
+    pantry: ColonyFoodPantry
+  ): Promise<ColonyFoodPantry>;
 
   listMods(workspaceId: string): Promise<ServerMod[]>;
   upsertMods(mods: UpsertModInput[]): Promise<ServerMod[]>;

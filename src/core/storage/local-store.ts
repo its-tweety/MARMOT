@@ -3,6 +3,10 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import {
+  DEFAULT_COLONY_FOOD_PANTRY,
+  type ColonyFoodPantry,
+} from "@/modules/minecolonies-food/types";
+import {
   DEFAULT_COLONY_AUTOSYNC_CONFIG,
   type ChatMessageRecord,
   type ChatSession,
@@ -36,6 +40,7 @@ interface LocalDbFile {
   snapshots: ColonySnapshot[];
   terrainMaps?: Record<string, ColonyTerrainMapData>;
   autoSyncConfigs?: Record<string, ColonyAutoSyncConfig>;
+  foodPantries?: Record<string, ColonyFoodPantry>;
   mods: ServerMod[];
   chatSessions: ChatSession[];
   chatMessages: ChatMessageRecord[];
@@ -444,6 +449,31 @@ export class LocalJsonDataStore implements DataStore {
       ...config,
     };
     db.autoSyncConfigs[colonyId] = merged;
+    writeDb(db);
+    return merged;
+  }
+
+  async getColonyFoodPantry(colonyId: string): Promise<ColonyFoodPantry> {
+    const db = readDb();
+    const saved = db.foodPantries?.[colonyId];
+    return {
+      ...DEFAULT_COLONY_FOOD_PANTRY,
+      ...(saved || {}),
+    };
+  }
+
+  async saveColonyFoodPantry(
+    colonyId: string,
+    pantry: ColonyFoodPantry
+  ): Promise<ColonyFoodPantry> {
+    const db = readDb();
+    if (!db.foodPantries) db.foodPantries = {};
+    const merged: ColonyFoodPantry = {
+      ...DEFAULT_COLONY_FOOD_PANTRY,
+      ...pantry,
+      manualIngredients: Array.from(new Set(pantry.manualIngredients || [])),
+    };
+    db.foodPantries[colonyId] = merged;
     writeDb(db);
     return merged;
   }
