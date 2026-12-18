@@ -42,8 +42,31 @@ export const MODLIST_MODULE: MarmotModuleManifest = {
   ],
 };
 
+export const MINECOLONIES_FOOD_MODULE: MarmotModuleManifest = {
+  id: "minecolonies-food",
+  name: "MineColonies Food",
+  shortDescription:
+    "Algorithmic colony menu planner, multi-step derivative recipe solver (Tier 1-3), personal storage pantry, and crop biome guide.",
+  version: "1.0.0",
+  icon: "wheat",
+  accentColor: "gold",
+  basePath: "/minecolonies/food",
+  navItems: [
+    { label: "Food Planner", href: "/minecolonies/food", icon: "wheat" },
+  ],
+  capabilities: [
+    "Tier 1-3 Recipe Solver",
+    "Multi-Step Derivatives",
+    "Manual Storage Pantry",
+    "Crop Biome Matrix",
+    "Menu Diversity Optimizer",
+    "100% Algorithmic (Zero AI)",
+  ],
+};
+
 export const REGISTERED_MODULES: MarmotModuleManifest[] = [
   MINECOLONIES_MODULE,
+  MINECOLONIES_FOOD_MODULE,
   MODLIST_MODULE,
 ];
 

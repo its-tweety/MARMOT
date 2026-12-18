@@ -377,6 +377,11 @@ export function ColonyDetailClient({
           </div>
 
           <div className="flex flex-wrap gap-2">
+            <Link href={`/minecolonies/food?colonyId=${state.colony.id}`}>
+              <PixelButton variant="emerald" size="sm">
+                Food Planner
+              </PixelButton>
+            </Link>
             <Link href={`/assistant?colonyId=${state.colony.id}&q=${askNextStepQuery}`}>
               <PixelButton variant="gold" size="sm">
                 Ask MARMOT: What Next?

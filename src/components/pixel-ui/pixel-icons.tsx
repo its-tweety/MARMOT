@@ -145,6 +145,20 @@ export function PixelIcon({ name, size = 18, className }: PixelIconProps) {
           <rect x="7" y="10" width="2" height="4" fill="#4f3119" />
         </>
       )}
+      {name === "wheat" && (
+        <>
+          <rect x="11" y="2" width="2" height="2" fill="#f7d665" />
+          <rect x="9" y="3" width="2" height="2" fill="#e6b83c" />
+          <rect x="10" y="5" width="2" height="2" fill="#f7d665" />
+          <rect x="7" y="5" width="2" height="2" fill="#e6b83c" />
+          <rect x="8" y="7" width="2" height="2" fill="#f7d665" />
+          <rect x="5" y="7" width="2" height="2" fill="#d99a2b" />
+          <rect x="6" y="9" width="2" height="2" fill="#c78a44" />
+          <rect x="4" y="10" width="2" height="2" fill="#8c5a32" />
+          <rect x="2" y="12" width="3" height="2" fill="#6b4423" />
+          <rect x="5" y="11" width="2" height="1" fill="#2ec26b" />
+        </>
+      )}
     </svg>
   );
 }
