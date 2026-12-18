@@ -152,8 +152,8 @@ export function AutoSyncPanel({
   return (
     <PixelPanel
       variant="stone"
-      title="Automated SFTP Sync Schedule (Read-Only Cron)"
-      subtitle="Runs automatically via Vercel Cron at 02:00 UTC (~03:00 Italy CET / 04:00 CEST) and also keeps Supabase Free awake."
+      title="Automated SFTP Sync"
+      subtitle="Daily at 02:00 UTC (~03:00 IT)"
       headerRight={
         sftpConfigured ? (
           <PixelButton
@@ -168,17 +168,16 @@ export function AutoSyncPanel({
       }
     >
       <div className="space-y-4 p-5">
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <PixelBadge tone="lapis">Vercel Cron: 02:00 UTC (~03:00 IT)</PixelBadge>
-          <PixelBadge tone={sftpConfigured ? "emerald" : "redstone"}>
-            {sftpConfigured ? "SFTP Read-Only Ready" : "SFTP Not Configured"}
-          </PixelBadge>
-          <PixelBadge tone={cronSecretConfigured ? "emerald" : "gold"}>
-            {cronSecretConfigured
-              ? "CRON_SECRET Configured"
-              : "Set CRON_SECRET on Vercel"}
-          </PixelBadge>
-        </div>
+        {(!sftpConfigured || !cronSecretConfigured) && (
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            {!sftpConfigured && (
+              <PixelBadge tone="redstone">SFTP Not Configured</PixelBadge>
+            )}
+            {!cronSecretConfigured && (
+              <PixelBadge tone="gold">Set CRON_SECRET on Vercel</PixelBadge>
+            )}
+          </div>
+        )}
 
         {!cronSecretConfigured && (
           <div className="border-2 border-[#e6b83c] bg-[#332912] p-3 text-xs text-[#fae087]">

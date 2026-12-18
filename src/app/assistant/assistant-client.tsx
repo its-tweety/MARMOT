@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, isToolUIPart, getToolName, type UIMessage } from "ai";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
@@ -159,7 +158,6 @@ export function AssistantClient({
   });
 
   const isBusy = status === "submitted" || status === "streaming";
-  const activeProvider = inferProviderFromModelId(selectedModel);
   const effectiveThinking = resolveEffectiveThinkingLevel(
     responseStyle,
     thinkingLevel
@@ -252,44 +250,16 @@ export function AssistantClient({
     <div className="space-y-5">
       {/* Header */}
       <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex items-center gap-3">
-            <MarmotMascot size={46} />
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-pixel text-2xl text-[#f7d665]">
-                  MARMOT AI Advisor
-                </h1>
-                <PixelBadge
-                  tone={
-                    !aiConfigured
-                      ? "redstone"
-                      : activeProvider === "openrouter"
-                        ? "amethyst"
-                        : "emerald"
-                  }
-                >
-                  {aiConfigured
-                    ? `${activeProvider === "openrouter" ? "OpenRouter" : "Google"} · ${selectedModel}`
-                    : "API Key Not Set"}
-                </PixelBadge>
-                <PixelBadge tone="lapis">
-                  Think: {effectiveThinking}
-                </PixelBadge>
-                <PixelBadge tone="stone">Read-Only Tools</PixelBadge>
-              </div>
-              <p className="mt-0.5 text-xs text-[#98a3bc]">
-                Ask in Italian or English. MARMOT consults the official MineColonies
-                wiki, your active colony state, and your server modlist on demand.
-              </p>
-            </div>
+        <div className="flex items-center gap-3">
+          <MarmotMascot size={42} />
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="font-pixel text-2xl text-[#f7d665]">
+              MARMOT AI Advisor
+            </h1>
+            {!aiConfigured && (
+              <PixelBadge tone="redstone">API Key Not Set</PixelBadge>
+            )}
           </div>
-
-          <Link href={colonyId ? `/context?colonyId=${colonyId}` : "/context"}>
-            <PixelButton size="sm" variant="stone">
-              Inspect CONTEXT.md
-            </PixelButton>
-          </Link>
         </div>
 
         {/* Model, Style, Thinking & Colony Controls Bar */}

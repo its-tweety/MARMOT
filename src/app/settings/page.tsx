@@ -39,9 +39,6 @@ export default async function SettingsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-pixel text-2xl text-[#f7d665]">Server Settings</h1>
-        <p className="mt-1 text-sm text-[#98a3bc]">
-          Configure your Minecraft server version, modloader, and inspect cloud integration status.
-        </p>
       </div>
 
       <SettingsForm workspace={workspace} />
@@ -52,22 +49,19 @@ export default async function SettingsPage() {
         cronSecretConfigured={cronSecretConfigured}
       />
 
-      <PixelPanel
-        title="Environment & Cloud Status"
-        subtitle="Managed via .env.local or Vercel Project Environment Variables."
-      >
+      <PixelPanel title="Environment & Cloud Status">
         <div className="grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="pixel-slot p-3.5">
             <div className="flex items-center justify-between">
-              <span className="font-pixel text-xs text-[#dce3f2]">Database & Auth</span>
+              <span className="font-pixel text-xs text-[#dce3f2]">Database &amp; Auth</span>
               <PixelBadge tone={supabaseReady ? "emerald" : "gold"}>
-                {supabaseReady ? "Supabase Cloud" : "Local Dev JSON"}
+                {supabaseReady ? "Supabase" : "Local JSON"}
               </PixelBadge>
             </div>
             <p className="mt-2 text-xs text-[#98a3bc]">
               {supabaseReady
-                ? "Connected to Supabase PostgreSQL + Auth."
-                : "Running on local .marmot-data/store.json. Set NEXT_PUBLIC_SUPABASE_URL & keys for cloud sync."}
+                ? "PostgreSQL + Google Auth."
+                : "Local .marmot-data/store.json."}
             </p>
           </div>
 
@@ -79,17 +73,17 @@ export default async function SettingsPage() {
                   <PixelBadge tone="amethyst">OpenRouter</PixelBadge>
                 )}
                 {aiProviders.google && (
-                  <PixelBadge tone="emerald">Google Direct</PixelBadge>
+                  <PixelBadge tone="emerald">Google</PixelBadge>
                 )}
                 {!aiReady && (
-                  <PixelBadge tone="redstone">API Key Missing</PixelBadge>
+                  <PixelBadge tone="redstone">Missing</PixelBadge>
                 )}
               </div>
             </div>
             <p className="mt-2 text-xs text-[#98a3bc]">
               {aiReady
-                ? `Default model: ${defaultModel}. Switch providers, models, and reasoning depth anytime in the AI Advisor.`
-                : "Set OPENROUTER_API_KEY and/or GOOGLE_GENERATIVE_AI_API_KEY to activate live streaming AI answers."}
+                ? `Default: ${defaultModel}`
+                : "Set OPENROUTER_API_KEY or GOOGLE_GENERATIVE_AI_API_KEY."}
             </p>
           </div>
 
@@ -97,13 +91,13 @@ export default async function SettingsPage() {
             <div className="flex items-center justify-between">
               <span className="font-pixel text-xs text-[#dce3f2]">Whitelist</span>
               <PixelBadge tone="copper">
-                {allowedEmails.length > 0 ? `${allowedEmails.length} Players` : "Open / Local"}
+                {allowedEmails.length > 0 ? `${allowedEmails.length} Players` : "Open"}
               </PixelBadge>
             </div>
             <p className="mt-2 text-xs text-[#98a3bc]">
               {allowedEmails.length > 0
                 ? allowedEmails.join(", ")
-                : "Set MARMOT_ALLOWED_EMAILS to restrict production sign-in to your 2 accounts."}
+                : "Set MARMOT_ALLOWED_EMAILS."}
             </p>
           </div>
 
