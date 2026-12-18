@@ -20,6 +20,7 @@ import {
   type ColonySnapshotSummary,
   type ColonyTerrainMapData,
   type ServerMod,
+  type SyncedServerConfig,
   type Workspace,
 } from "@/core/types";
 import type {
@@ -41,6 +42,7 @@ interface LocalDbFile {
   terrainMaps?: Record<string, ColonyTerrainMapData>;
   autoSyncConfigs?: Record<string, ColonyAutoSyncConfig>;
   foodPantries?: Record<string, ColonyFoodPantry>;
+  syncedServerConfig?: SyncedServerConfig | null;
   mods: ServerMod[];
   chatSessions: ChatSession[];
   chatMessages: ChatMessageRecord[];
@@ -112,6 +114,20 @@ export class LocalJsonDataStore implements DataStore {
     };
     writeDb(db);
     return db.workspace;
+  }
+
+  async getSyncedServerConfig(): Promise<SyncedServerConfig | null> {
+    return readDb().syncedServerConfig ?? null;
+  }
+
+  async saveSyncedServerConfig(
+    _workspaceId: string,
+    config: SyncedServerConfig
+  ): Promise<SyncedServerConfig> {
+    const db = readDb();
+    db.syncedServerConfig = config;
+    writeDb(db);
+    return config;
   }
 
   async listColonies(workspaceId: string): Promise<Colony[]> {

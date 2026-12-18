@@ -24,7 +24,10 @@ export default async function SettingsPage() {
   const sftpStatus = getSftpStatusSummary();
   const cronSecretConfigured = Boolean(process.env.CRON_SECRET?.trim());
   const allowedEmails = getAllowedEmails();
-  const colonies = await store.listColonies(workspace.id);
+  const [colonies, syncedServerConfig] = await Promise.all([
+    store.listColonies(workspace.id),
+    store.getSyncedServerConfig(workspace.id),
+  ]);
   const autoSyncItems = await Promise.all(
     colonies.map(async (c) => ({
       colonyId: c.id,
@@ -101,7 +104,10 @@ export default async function SettingsPage() {
             </p>
           </div>
 
-          <SftpStatusCard status={sftpStatus} />
+          <SftpStatusCard
+            status={sftpStatus}
+            initialServerConfig={syncedServerConfig}
+          />
         </div>
       </PixelPanel>
     </div>
