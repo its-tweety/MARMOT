@@ -47,12 +47,9 @@ export function SettingsForm({ workspace }: { workspace: Workspace }) {
   }
 
   return (
-    <PixelPanel
-      title="Server Profile"
-      subtitle="Used to filter Modrinth/CurseForge lookups, configure NBT parsing hints, and orient MARMOT AI."
-    >
+    <PixelPanel title="Server Profile">
       <form onSubmit={onSubmit} className="space-y-4 p-5">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <label className="mb-1.5 block font-pixel text-[11px] text-[#c3cde0]">
               Server / World Name
@@ -81,9 +78,7 @@ export function SettingsForm({ workspace }: { workspace: Workspace }) {
               <option value="quilt">Quilt</option>
             </select>
           </div>
-        </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1.5 block font-pixel text-[11px] text-[#c3cde0]">
               Minecraft Version
@@ -102,12 +97,6 @@ export function SettingsForm({ workspace }: { workspace: Workspace }) {
                 <option key={v} value={v} />
               ))}
             </datalist>
-          </div>
-          <div className="flex items-end">
-            <p className="text-xs text-[#98a3bc]">
-              Tip: Match your exact Campfire Hosting pack version so mod lookups and
-              MineColonies mechanics stay accurate.
-            </p>
           </div>
         </div>
 
@@ -128,9 +117,7 @@ export function SettingsForm({ workspace }: { workspace: Workspace }) {
           {savedMsg ? (
             <span className="text-xs text-[#6bf0a0]">{savedMsg}</span>
           ) : (
-            <span className="text-xs text-[#7f8ba6]">
-              Changes apply immediately for both players.
-            </span>
+            <span />
           )}
           <PixelButton type="submit" variant="emerald" disabled={saving}>
             {saving ? "Saving..." : "Save Settings"}
