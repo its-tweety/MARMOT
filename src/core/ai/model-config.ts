@@ -132,6 +132,36 @@ export const AI_STYLE_PRESETS: Record<
   },
 };
 
+export const THINKING_TOKEN_HEADROOM: Record<ConcreteThinkingLevel, number> = {
+  low: 1200,
+  medium: 3600,
+  high: 8400,
+};
+
+/**
+ * Reasoning / extended-thinking tokens count against `maxOutputTokens` on Claude,
+ * Gemini thinking, and OpenAI reasoning models. Adding headroom ensures the model
+ * never exhausts its output budget on internal reasoning before writing visible text.
+ */
+export function resolveMaxOutputTokens(
+  style: AiResponseStyle,
+  thinkingLevel: ConcreteThinkingLevel
+): number {
+  return AI_STYLE_PRESETS[style].maxOutputTokens + THINKING_TOKEN_HEADROOM[thinkingLevel];
+}
+
+/**
+ * Anthropic Extended Thinking and OpenAI reasoning models via OpenRouter require
+ * omitting custom `temperature` values when `reasoning_effort` is enabled.
+ */
+export function shouldOmitTemperature(
+  provider: AiProviderId,
+  modelId: string
+): boolean {
+  if (provider === "openrouter") return true;
+  return modelId.includes("thinking");
+}
+
 export function inferProviderFromModelId(modelId: string): AiProviderId {
   const known = AVAILABLE_AI_MODELS.find((m) => m.id === modelId);
   if (known) return known.provider;
