@@ -397,7 +397,7 @@ export function ColonyDetailClient({
         {(
           [
             { id: "buildings", label: `Buildings (${state.buildings.length})` },
-            { id: "map", label: "2D Map & NBT Sync" },
+            { id: "map", label: "Map & Sync" },
             { id: "research", label: `University (${unlockedCount}/${wikiResearch.length})` },
             { id: "goals", label: `Goals (${openGoalsCount})` },
             {
@@ -809,9 +809,21 @@ export function ColonyDetailClient({
         </div>
       )}
 
-      {/* TAB: MAP & NBT */}
+      {/* TAB: MAP & SYNC */}
       {tab === "map" && (
         <div className="space-y-5">
+          <ColonyMap2D
+            colonyId={state.colony.id}
+            buildings={state.buildings}
+            wikiBuildings={wikiBuildings}
+            terrainMap={state.terrainMap}
+            workOrders={activeWorkOrders}
+            buildingFootprints={state.latestSnapshot?.summary.buildingFootprints}
+            claimedChunks={state.latestSnapshot?.summary.claimedChunks}
+            raidHistory={state.latestSnapshot?.summary.raidHistory}
+            fields={state.latestSnapshot?.summary.fields}
+            onRefresh={refreshState}
+          />
           <div className="grid gap-5 xl:grid-cols-2">
             <NbtImporterPanel
               colonyId={state.colony.id}
@@ -826,18 +838,6 @@ export function ColonyDetailClient({
               onUpdated={refreshState}
             />
           </div>
-          <ColonyMap2D
-            colonyId={state.colony.id}
-            buildings={state.buildings}
-            wikiBuildings={wikiBuildings}
-            terrainMap={state.terrainMap}
-            workOrders={activeWorkOrders}
-            buildingFootprints={state.latestSnapshot?.summary.buildingFootprints}
-            claimedChunks={state.latestSnapshot?.summary.claimedChunks}
-            raidHistory={state.latestSnapshot?.summary.raidHistory}
-            fields={state.latestSnapshot?.summary.fields}
-            onRefresh={refreshState}
-          />
         </div>
       )}
 

@@ -4,7 +4,6 @@ import React, { useMemo, useState } from "react";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
-import { PixelIcon } from "@/components/pixel-ui/pixel-icons";
 import {
   computeRequiredRegionFiles,
   parseRegionCoordsFromFilename,
@@ -208,8 +207,7 @@ export function TerrainUploaderPanel({
   return (
     <PixelPanel
       variant="stone"
-      title="Load Real World Terrain Blocks (.mca Anvil Regions)"
-      subtitle="Parsed locally in your browser (no file size limits!) and saved as a crisp 1px-per-block map under your colony markers."
+      title="Terrain Map (.mca)"
       headerRight={
         existingTerrain ? (
           <PixelButton
@@ -218,56 +216,14 @@ export function TerrainUploaderPanel({
             disabled={busy}
             onClick={() => void handleClearTerrain()}
           >
-            Remove Terrain
+            Remove
           </PixelButton>
         ) : undefined
       }
     >
       <div className="space-y-3 p-4">
-        <div className="pixel-slot flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <PixelIcon name="map" size={24} className="mt-0.5 shrink-0" />
-            <div className="space-y-1.5">
-              <p className="font-pixel text-xs text-[#f4f7ff]">
-                Upload Region File(s) from Campfire Hosting
-              </p>
-              {regions.length > 0 ? (
-                <div className="text-xs text-[#98a3bc]">
-                  <span>
-                    Based on your building coordinates, download these file(s) from{" "}
-                    <code className="font-mono-code text-[#f7d665]">
-                      world/region/
-                    </code>
-                    :
-                  </span>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {regions.map((r) => (
-                      <PixelBadge key={r.filename} tone="gold">
-                        {r.filename}
-                      </PixelBadge>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <p className="text-xs text-[#98a3bc]">
-                  Import your colony <code className="font-mono-code">.dat</code>{" "}
-                  first (or place buildings on the map) so MARMOT can tell you the
-                  exact <code className="font-mono-code">r.X.Z.mca</code> filenames
-                  to download from <code className="font-mono-code">world/region/</code>.
-                </p>
-              )}
-
-              {existingTerrain && (
-                <p className="font-mono-code text-[11px] text-[#6bf0a0]">
-                  Active terrain layer: {existingTerrain.width}×{existingTerrain.height}{" "}
-                  blocks ({existingTerrain.chunksParsed} chunks from{" "}
-                  {existingTerrain.sourceFiles.join(", ")})
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
+        <div className="pixel-slot space-y-3 p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs">
               <label className="font-pixel text-[10px] text-[#98a3bc]">
                 Margin:
@@ -283,34 +239,62 @@ export function TerrainUploaderPanel({
               </select>
             </div>
 
-            {sftpConfigured && (
-              <PixelButton
-                size="sm"
-                variant="emerald"
-                disabled={busy || regions.length === 0}
-                onClick={() => void handleSftpTerrainSync()}
-              >
-                {busy ? "Syncing SFTP..." : "Sync Terrain via SFTP"}
-              </PixelButton>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              {sftpConfigured && (
+                <PixelButton
+                  size="sm"
+                  variant="emerald"
+                  disabled={busy || regions.length === 0}
+                  onClick={() => void handleSftpTerrainSync()}
+                >
+                  {busy ? "Syncing..." : "Sync via SFTP"}
+                </PixelButton>
+              )}
 
-            <label className="pixel-btn bg-[#2ec26b] px-4 py-2 text-xs text-[#081b10]">
-              <span>{busy ? "Rendering..." : "Choose .mca File(s)"}</span>
-              <input
-                type="file"
-                accept=".mca"
-                multiple
-                disabled={busy}
-                className="hidden"
-                onChange={(e) => {
-                  if (e.target.files && e.target.files.length > 0) {
-                    void handleSelectMcaFiles(e.target.files);
-                    e.target.value = "";
-                  }
-                }}
-              />
-            </label>
+              <label className="pixel-btn bg-[#33a396] px-3.5 py-1.5 text-xs text-[#071c1a]">
+                <span>{busy ? "Rendering..." : "Upload .mca"}</span>
+                <input
+                  type="file"
+                  accept=".mca"
+                  multiple
+                  disabled={busy}
+                  className="hidden"
+                  onChange={(e) => {
+                    if (e.target.files && e.target.files.length > 0) {
+                      void handleSelectMcaFiles(e.target.files);
+                      e.target.value = "";
+                    }
+                  }}
+                />
+              </label>
+            </div>
           </div>
+
+          {regions.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-1.5 text-xs text-[#98a3bc]">
+              <code className="font-mono-code text-[11px] text-[#98a3bc]">
+                world/region/:
+              </code>
+              {regions.map((r) => (
+                <PixelBadge key={r.filename} tone="gold">
+                  {r.filename}
+                </PixelBadge>
+              ))}
+            </div>
+          ) : (
+            <p className="text-xs text-[#98a3bc]">
+              Sync your colony <code className="font-mono-code">.dat</code> first
+              to detect required <code className="font-mono-code">r.X.Z.mca</code>{" "}
+              files.
+            </p>
+          )}
+
+          {existingTerrain && (
+            <p className="font-mono-code text-[11px] text-[#6bf0a0]">
+              Active: {existingTerrain.width}×{existingTerrain.height} blocks (
+              {existingTerrain.chunksParsed} chunks)
+            </p>
+          )}
         </div>
 
         {status && (

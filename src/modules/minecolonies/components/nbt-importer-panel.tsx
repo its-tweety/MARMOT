@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
-import { PixelIcon } from "@/components/pixel-ui/pixel-icons";
 import type {
   NbtBuildingDiff,
   ParsedMinecoloniesNbt,
@@ -169,101 +168,77 @@ export function NbtImporterPanel({
   const isBusy = loading || sftpLoading;
 
   return (
-    <PixelPanel
-      variant="stone"
-      title="Sync MineColonies NBT Save (Campfire Hosting)"
-      subtitle="Pull colony1.dat directly via strictly Read-Only SFTP, or upload a .dat file manually."
-    >
-      <div className="space-y-4 p-4">
-        {/* Direct Read-Only SFTP Sync Box */}
-        <div className="pixel-slot space-y-3 border-[#2ec26b]/60 p-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="font-pixel text-xs text-[#6bf0a0]">
-                  Campfire Hosting Direct SFTP Sync
-                </p>
-                <PixelBadge tone="emerald">Read-Only</PixelBadge>
-              </div>
-              <p className="text-xs text-[#98a3bc]">
-                {sftpConfigured
-                  ? "Reads world/minecolonies/minecraft/<dimension>/colony*.dat directly from your server (works even when the Minecraft server is stopped)."
-                  : "Set SFTP_HOST, SFTP_USERNAME, and SFTP_PASSWORD in .env.local or Vercel Environment Variables to enable 1-click Read-Only sync."}
-              </p>
-            </div>
-            <PixelButton
-              size="sm"
-              variant={sftpConfigured ? "emerald" : "stone"}
-              disabled={!sftpConfigured || isBusy}
-              onClick={() => void runSftpDiscoverAndPreview()}
-              className="shrink-0"
-            >
-              {sftpLoading ? "Connecting SFTP..." : "Pull from SFTP"}
-            </PixelButton>
+    <PixelPanel variant="stone" title="Colony Save Sync">
+      <div className="space-y-3 p-4">
+        <div className="pixel-slot flex flex-wrap items-center justify-between gap-3 p-3.5">
+          <div className="min-w-0 text-xs text-[#98a3bc]">
+            {sftpConfigured ? (
+              <span>
+                Pull <code className="font-mono-code text-[#f7d665]">colony*.dat</code>{" "}
+                from SFTP or upload manually.
+              </span>
+            ) : (
+              <span>
+                Upload{" "}
+                <code className="font-mono-code text-[#f7d665]">colony1.dat</code>{" "}
+                from <code className="font-mono-code">world/minecolonies/</code>.
+              </span>
+            )}
           </div>
 
-          {remoteColonies.length > 1 && (
-            <div className="space-y-1.5 border-t border-[#262d40] pt-2.5">
-              <p className="font-pixel text-[10px] text-[#f7d665]">
-                Found {remoteColonies.length} colonies on server — choose one to preview:
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {remoteColonies.map((rc) => (
-                  <PixelButton
-                    key={rc.remotePath}
-                    size="sm"
-                    variant={
-                      preview?.remotePath === rc.remotePath ? "gold" : "stone"
-                    }
-                    disabled={isBusy}
-                    onClick={() => void runSftpSync("preview", rc.remotePath)}
-                  >
-                    {rc.filename} ({rc.dimension.replace("minecraft:", "")} ·{" "}
-                    {Math.round(rc.sizeBytes / 1024)} KB)
-                  </PixelButton>
-                ))}
-              </div>
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {sftpConfigured && (
+              <PixelButton
+                size="sm"
+                variant="emerald"
+                disabled={isBusy}
+                onClick={() => void runSftpDiscoverAndPreview()}
+              >
+                {sftpLoading ? "Syncing..." : "Pull from SFTP"}
+              </PixelButton>
+            )}
+            <label className="pixel-btn shrink-0 bg-[#33a396] px-3.5 py-1.5 text-xs text-[#071c1a]">
+              <span>{loading ? "Parsing..." : "Upload .dat"}</span>
+              <input
+                type="file"
+                accept=".dat,.nbt"
+                disabled={isBusy}
+                className="hidden"
+                onChange={(e) => {
+                  const picked = e.target.files?.[0];
+                  if (picked) {
+                    setFile(picked);
+                    setTargetColonyId("");
+                    void runUploadImport("preview", picked, "");
+                  }
+                }}
+              />
+            </label>
+          </div>
         </div>
 
-        {/* Manual .dat File Upload Fallback */}
-        <div className="pixel-slot flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-3">
-            <PixelIcon name="upload" size={24} className="mt-0.5 shrink-0" />
-            <div>
-              <p className="font-pixel text-xs text-[#f4f7ff]">
-                Or upload a .dat file manually
-              </p>
-              <p className="mt-1 text-xs text-[#98a3bc]">
-                Download{" "}
-                <code className="font-mono-code text-[#f7d665]">
-                  world/minecolonies/minecraft/overworld/colony1.dat
-                </code>{" "}
-                from FileZilla / Campfire File Manager. Manual notes are preserved by
-                coordinates.
-              </p>
+        {remoteColonies.length > 1 && (
+          <div className="pixel-slot space-y-1.5 p-3">
+            <p className="font-pixel text-[10px] text-[#f7d665]">
+              Select colony file ({remoteColonies.length}):
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {remoteColonies.map((rc) => (
+                <PixelButton
+                  key={rc.remotePath}
+                  size="sm"
+                  variant={
+                    preview?.remotePath === rc.remotePath ? "gold" : "stone"
+                  }
+                  disabled={isBusy}
+                  onClick={() => void runSftpSync("preview", rc.remotePath)}
+                >
+                  {rc.filename} ({rc.dimension.replace("minecraft:", "")})
+                </PixelButton>
+              ))}
             </div>
           </div>
-
-          <label className="pixel-btn shrink-0 bg-[#33a396] px-4 py-2 text-xs text-[#071c1a]">
-            <span>{loading ? "Parsing..." : "Choose .dat File"}</span>
-            <input
-              type="file"
-              accept=".dat,.nbt"
-              disabled={isBusy}
-              className="hidden"
-              onChange={(e) => {
-                const picked = e.target.files?.[0];
-                if (picked) {
-                  setFile(picked);
-                  setTargetColonyId("");
-                  void runUploadImport("preview", picked, "");
-                }
-              }}
-            />
-          </label>
-        </div>
+        )}
 
         {error && (
           <div className="border-2 border-[#d94c4c] bg-[#3f1616] p-3 text-xs text-[#ffb0b0]">
@@ -283,12 +258,12 @@ export function NbtImporterPanel({
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="font-pixel text-sm text-[#f7d665]">
-                    Import Diff Preview — {preview.filename}
+                    Diff Preview — {preview.filename}
                   </h3>
                   <PixelBadge
                     tone={preview.source === "sftp" ? "emerald" : "lapis"}
                   >
-                    {preview.source === "sftp" ? "SFTP Read-Only" : "Manual Upload"}
+                    {preview.source === "sftp" ? "SFTP" : "Upload"}
                   </PixelBadge>
                 </div>
                 <p className="mt-0.5 text-xs text-[#98a3bc]">

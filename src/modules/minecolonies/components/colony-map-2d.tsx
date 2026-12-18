@@ -278,8 +278,7 @@ export function ColonyMap2D({
 
   return (
     <PixelPanel
-      title="2D Interactive Colony Map (X / Z)"
-      subtitle="Chunk & block-aligned map with optional real Minecraft terrain blocks (.mca) underneath your colony buildings."
+      title="Colony Map"
       headerRight={
         <div className="flex flex-wrap items-center gap-1.5">
           {terrainMap && (
@@ -357,9 +356,8 @@ export function ColonyMap2D({
         <div className="lg:col-span-2">
           {terrainMap && showTerrain && (
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#98a3bc]">
-              <span>
-                Terrain Blocks active ({terrainMap.width}×{terrainMap.height} blocks,
-                1px = 1 block — zoom in to inspect individual blocks)
+              <span className="font-mono-code text-[11px]">
+                {terrainMap.width}×{terrainMap.height} blocks
               </span>
               <label className="flex items-center gap-2">
                 <span className="font-pixel text-[10px]">Opacity</span>
