@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
@@ -53,19 +52,10 @@ export function ContextInspectorClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <PixelIcon name="scroll" size={26} />
-            <h1 className="font-pixel text-2xl text-[#f7d665]">
-              Live AI Context File (CONTEXT.md)
-            </h1>
-          </div>
-          <p className="mt-1 text-sm text-[#98a3bc]">
-            Dynamically assembled from your active colony state, server modlist, and
-            MineColonies knowledge file index. Injected into MARMOT AI and exportable
-            for external AI agents.
-          </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2.5">
+          <PixelIcon name="scroll" size={26} />
+          <h1 className="font-pixel text-2xl text-[#f7d665]">CONTEXT.md</h1>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -74,14 +64,9 @@ export function ContextInspectorClient({
           </PixelButton>
           <a href={downloadHref} download="MARMOT_CONTEXT.md">
             <PixelButton size="sm" variant="emerald">
-              Download CONTEXT.md
+              Download
             </PixelButton>
           </a>
-          <Link href="/assistant">
-            <PixelButton size="sm" variant="gold">
-              Open AI Chat
-            </PixelButton>
-          </Link>
         </div>
       </div>
 

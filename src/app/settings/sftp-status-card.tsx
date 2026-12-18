@@ -41,17 +41,15 @@ export function SftpStatusCard({ status }: { status: SftpStatusSummary }) {
     <div className="pixel-slot p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-1.5">
         <span className="font-pixel text-xs text-[#dce3f2]">Campfire SFTP</span>
-        <div className="flex flex-wrap gap-1">
-          <PixelBadge tone={status.configured ? "emerald" : "stone"}>
-            {status.configured ? "Read-Only Ready" : "Not Configured"}
-          </PixelBadge>
-        </div>
+        <PixelBadge tone={status.configured ? "emerald" : "stone"}>
+          {status.configured ? "Connected" : "Not Configured"}
+        </PixelBadge>
       </div>
 
       <p className="mt-2 text-xs text-[#98a3bc]">
         {status.configured
-          ? `Host: ${status.host}:${status.port} · World: ${status.worldPath}/. Strictly read-only allowlist (minecolonies, region, mods).`
-          : "Set SFTP_HOST, SFTP_PORT, SFTP_USERNAME, and SFTP_PASSWORD in .env.local or Vercel to pull colonies, terrain, and mods directly."}
+          ? `${status.host}:${status.port} · ${status.worldPath}/`
+          : "Set SFTP_HOST, SFTP_USERNAME, and SFTP_PASSWORD."}
       </p>
 
       {status.configured && (
@@ -62,7 +60,7 @@ export function SftpStatusCard({ status }: { status: SftpStatusSummary }) {
             disabled={testing}
             onClick={() => void handleTest()}
           >
-            {testing ? "Testing Read-Only SFTP..." : "Test Read-Only Connection"}
+            {testing ? "Testing..." : "Test Connection"}
           </PixelButton>
 
           {result && (

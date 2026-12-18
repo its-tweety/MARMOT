@@ -51,12 +51,9 @@ export function SidebarNav() {
 
       {REGISTERED_MODULES.map((mod) => (
         <div key={mod.id}>
-          <div className="mb-2 flex items-center justify-between px-2">
+          <div className="mb-2 px-2">
             <span className="font-pixel text-[10px] uppercase tracking-widest text-[#7f8ba6]">
-              Module: {mod.name}
-            </span>
-            <span className="font-mono-code text-[10px] text-[#5c6782]">
-              v{mod.version}
+              {mod.name}
             </span>
           </div>
           <div className="flex flex-col gap-1.5">

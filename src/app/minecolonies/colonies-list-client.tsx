@@ -72,34 +72,21 @@ export function ColoniesListClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <PixelIcon name="castle" size={26} />
-            <h1 className="font-pixel text-2xl text-[#f7d665]">
-              MineColonies Manager
-            </h1>
-          </div>
-          <p className="mt-1 text-sm text-[#98a3bc]">
-            Manage multiple colonies across your server, track buildings & levels,
-            plot 2D maps, and import MineColonies NBT saves from Campfire Hosting.
-          </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2.5">
+          <PixelIcon name="castle" size={26} />
+          <h1 className="font-pixel text-2xl text-[#f7d665]">
+            MineColonies Manager
+          </h1>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          <Link href="/minecolonies/wiki">
-            <PixelButton variant="stone" size="sm">
-              Open Wiki Codex
-            </PixelButton>
-          </Link>
-          <PixelButton
-            variant="emerald"
-            size="sm"
-            onClick={() => setShowCreate((v) => !v)}
-          >
-            {showCreate ? "Hide Form" : "+ New Colony"}
-          </PixelButton>
-        </div>
+        <PixelButton
+          variant="emerald"
+          size="sm"
+          onClick={() => setShowCreate((v) => !v)}
+        >
+          {showCreate ? "Hide Form" : "+ New Colony"}
+        </PixelButton>
       </div>
 
       {/* Create Colony Panel */}
@@ -296,8 +283,8 @@ export function ColoniesListClient({
                     <div className="mt-4 flex items-center justify-between border-t border-[#262d40] pt-3 text-xs">
                       <span className="font-mono-code text-[10px] text-[#7f8ba6]">
                         {colony.lastNbtImportAt
-                          ? `Last NBT import: ${new Date(colony.lastNbtImportAt).toLocaleDateString()}`
-                          : "Manual mode (NBT ready)"}
+                          ? `Synced: ${new Date(colony.lastNbtImportAt).toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" })}`
+                          : "Not synced yet"}
                       </span>
                       <span className="font-pixel text-[11px] text-[#6bf0a0]">
                         Open Colony →

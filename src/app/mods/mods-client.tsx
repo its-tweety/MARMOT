@@ -6,15 +6,13 @@ import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelButton } from "@/components/pixel-ui/pixel-button";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
 import { PixelIcon } from "@/components/pixel-ui/pixel-icons";
-import type { ServerMod, Workspace } from "@/core/types";
+import type { ServerMod } from "@/core/types";
 
 export function ModsClient({
   initialMods,
-  workspace,
   sftpConfigured = false,
 }: {
   initialMods: ServerMod[];
-  workspace: Workspace;
   sftpConfigured?: boolean;
 }) {
   const [mods, setMods] = useState<ServerMod[]>(initialMods);
@@ -277,19 +275,12 @@ export function ModsClient({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <PixelIcon name="package" size={26} />
-            <h1 className="font-pixel text-2xl text-[#f7d665]">
-              Server Modlist
-            </h1>
-          </div>
-          <p className="mt-1 text-sm text-[#98a3bc]">
-            Global mod catalog for <strong>{workspace.name}</strong> (MC{" "}
-            {workspace.mcVersion} · {workspace.modloader}), with MineColonies
-            integration awareness and AI knowledge notes.
-          </p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-2.5">
+          <PixelIcon name="package" size={26} />
+          <h1 className="font-pixel text-2xl text-[#f7d665]">
+            Server Modlist
+          </h1>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -300,7 +291,7 @@ export function ModsClient({
               disabled={busy}
               onClick={() => void handleSftpModsSync()}
             >
-              {busy ? "Syncing SFTP..." : "Sync mods/ via SFTP"}
+              {busy ? "Syncing..." : "Sync mods/ via SFTP"}
             </PixelButton>
           )}
           <PixelButton
@@ -317,7 +308,7 @@ export function ModsClient({
               setPanelMode((m) => (m === "import" ? "none" : "import"))
             }
           >
-            Bulk Import (.mrpack / .jar / manifest)
+            Bulk Import
           </PixelButton>
         </div>
       </div>
@@ -330,11 +321,7 @@ export function ModsClient({
 
       {/* Quick Add Panel */}
       {panelMode === "add" && (
-        <PixelPanel
-          variant="stone"
-          title="Add Single Mod"
-          subtitle="Optionally queries Modrinth API for description, categories, and wiki link."
-        >
+        <PixelPanel variant="stone" title="Add Single Mod">
           <form
             onSubmit={handleAddMod}
             className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4"
@@ -386,11 +373,7 @@ export function ModsClient({
 
       {/* Bulk Import Panel */}
       {panelMode === "import" && (
-        <PixelPanel
-          variant="stone"
-          title="Bulk Import Mods"
-          subtitle="Upload a Modrinth .mrpack, modrinth.index.json, CurseForge manifest.json, or paste your mods/ folder .jar filenames."
-        >
+        <PixelPanel variant="stone" title="Bulk Import Mods">
           <div className="grid gap-5 p-4 lg:grid-cols-2">
             <div className="pixel-slot flex flex-col justify-between p-4">
               <div>
@@ -546,8 +529,7 @@ export function ModsClient({
       {editingMod && (
         <PixelPanel
           variant="oak"
-          title={`Edit Mod & AI Knowledge — ${editingMod.name}`}
-          subtitle="Notes added here are automatically indexed into MARMOT's AI Context and readable via read_mod_notes."
+          title={`Edit Mod — ${editingMod.name}`}
           headerRight={
             <PixelButton
               size="sm"
@@ -683,7 +665,7 @@ export function ModsClient({
                         </h3>
                         {m.version && (
                           <p className="font-mono-code text-[10px] text-[#7f8ba6]">
-                            v{m.version} · {m.sourcePlatform}
+                            v{m.version}
                           </p>
                         )}
                       </div>
@@ -741,7 +723,7 @@ export function ModsClient({
                       onClick={() => openEditor(m)}
                       className="font-pixel text-[10px] text-[#dce3f2] hover:text-[#6bf0a0]"
                     >
-                      Edit / AI Notes
+                      Edit
                     </button>
                     <Link
                       href={`/assistant?q=${askQuery}`}

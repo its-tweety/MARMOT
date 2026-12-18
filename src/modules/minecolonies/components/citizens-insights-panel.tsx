@@ -173,8 +173,8 @@ export function CitizensInsightsPanel({
       {/* Colony-Wide Happiness Modifier Breakdown */}
       {sortedBreakdown.length > 0 && (
         <PixelPanel
-          title="Colony Happiness Factors (Lowest First)"
-          subtitle="Average across all citizens (1.00 = neutral/good, <0.70 = dragging colony happiness down, >1.00 = bonus)."
+          title="Happiness Factors"
+          subtitle="1.0 = neutral · <0.7 = low · >1.0 = bonus"
         >
           <div className="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-3">
             {sortedBreakdown.map(([modId, avg]) => {
@@ -216,10 +216,7 @@ export function CitizensInsightsPanel({
       )}
 
       {/* Searchable Citizens Table with Expandable 11-Skill & Vitals Drawer */}
-      <PixelPanel
-        title="Citizen Roster, 11 Skills & Vital Status"
-        subtitle="Click any citizen row to inspect all 11 skills, hunger/vitals, and individual happiness modifiers. Sort by any skill to find the best worker for a job!"
-      >
+      <PixelPanel title="Citizens">
         <div className="space-y-3 p-4">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
             <input

@@ -21,40 +21,45 @@ export default async function HomePage() {
     store.listChatSessions(workspace.id),
   ]);
 
-  const integratingMods = mods.filter((m) => m.integratesMinecolonies);
-
   return (
     <div className="space-y-6">
       {/* Hero Banner */}
-      <PixelPanel variant="oak" className="p-6">
-        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-4">
+      <PixelPanel variant="oak" className="p-5">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-4">
             <div className="shrink-0 border-2 border-[#090b0f] bg-[#161922] p-1">
-              <MarmotMascot size={64} />
+              <MarmotMascot size={56} />
             </div>
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-pixel text-2xl tracking-wide text-[#f7d665]">
-                  MARMOT COMMAND HUB
-                </h1>
-                <PixelBadge tone="emerald">MC {workspace.mcVersion}</PixelBadge>
-                <PixelBadge tone="copper">{workspace.modloader}</PixelBadge>
-              </div>
-              <p className="mt-1.5 max-w-2xl text-sm text-[#e3d2be]">
-                <strong>{workspace.name}</strong> — Minecraft Assistant Referred-as
-                Modular Online Tool. Navigate the official MineColonies wiki, track both
-                colonies with 2D maps & NBT imports, catalog server mods, and consult
-                context-aware AI.
+              <h1 className="font-pixel text-2xl tracking-wide text-[#f7d665]">
+                {workspace.name}
+              </h1>
+              <p className="mt-1 text-xs text-[#e3d2be]">
+                MARMOT — Minecraft Assistant Referred-as Modular Online Tool
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             <Link href="/minecolonies">
-              <PixelButton variant="emerald">Open Colonies</PixelButton>
+              <PixelButton variant="emerald" size="sm">
+                Colonies
+              </PixelButton>
+            </Link>
+            <Link href="/minecolonies/food">
+              <PixelButton variant="stone" size="sm">
+                Food Planner
+              </PixelButton>
+            </Link>
+            <Link href="/mods">
+              <PixelButton variant="stone" size="sm">
+                Mods
+              </PixelButton>
             </Link>
             <Link href="/assistant">
-              <PixelButton variant="gold">Ask MARMOT AI</PixelButton>
+              <PixelButton variant="gold" size="sm">
+                Ask MARMOT AI
+              </PixelButton>
             </Link>
           </div>
         </div>
@@ -65,7 +70,6 @@ export default async function HomePage() {
         <StatTile
           label="Active Colonies"
           value={String(colonies.length)}
-          hint="Shared server workspace"
           icon="castle"
           tone="emerald"
           href="/minecolonies"
@@ -73,7 +77,6 @@ export default async function HomePage() {
         <StatTile
           label="Installed Mods"
           value={String(mods.length)}
-          hint={`${integratingMods.length} MineColonies integrations`}
           icon="package"
           tone="copper"
           href="/mods"
@@ -81,7 +84,6 @@ export default async function HomePage() {
         <StatTile
           label="Wiki Codex"
           value="Official"
-          hint="ldtteam/MinecoloniesWiki"
           icon="book"
           tone="gold"
           href="/minecolonies/wiki"
@@ -89,36 +91,20 @@ export default async function HomePage() {
         <StatTile
           label="AI Consultations"
           value={String(sessions.length)}
-          hint="Live CONTEXT.md + Tools"
           icon="sparkles"
           tone="amethyst"
           href="/assistant"
         />
       </div>
 
-      {/* Colonies Quick List + Mod Integrations */}
+      {/* Colonies Quick List + Modules */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <PixelPanel
-          title="Server Colonies"
-          subtitle="Track buildings, levels, research, goals, and 2D maps for each colony."
-          headerRight={
-            <Link href="/minecolonies">
-              <PixelButton variant="emerald" size="sm">
-                Manage Colonies
-              </PixelButton>
-            </Link>
-          }
-        >
+        <PixelPanel title="Server Colonies">
           <div className="p-4">
             {colonies.length === 0 ? (
               <div className="pixel-slot p-5 text-center">
                 <p className="font-pixel text-xs text-[#f7d665]">
                   No Colonies Registered Yet
-                </p>
-                <p className="mt-1.5 text-xs text-[#98a3bc]">
-                  Create your first colony with its build style, or import a{" "}
-                  <code className="font-mono-code">minecolonies.dat</code> save file from
-                  Campfire Hosting.
                 </p>
                 <Link href="/minecolonies" className="mt-3 inline-block">
                   <PixelButton variant="emerald" size="sm">
@@ -154,47 +140,24 @@ export default async function HomePage() {
           </div>
         </PixelPanel>
 
-        <PixelPanel
-          title="Installed Modules"
-          subtitle="MARMOT is built around a pluggable module registry ready for future mods."
-          headerRight={
-            <Link href="/context">
-              <PixelButton variant="stone" size="sm">
-                Inspect CONTEXT.md
-              </PixelButton>
-            </Link>
-          }
-        >
-          <div className="space-y-3 p-4">
+        <PixelPanel title="Installed Modules">
+          <div className="space-y-2.5 p-4">
             {REGISTERED_MODULES.map((mod) => (
-              <div key={mod.id} className="pixel-slot p-3.5">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <PixelIcon name={mod.icon} size={20} />
-                    <span className="font-pixel text-sm text-[#f4f7ff]">
-                      {mod.name}
-                    </span>
-                  </div>
-                  <PixelBadge
-                    tone={mod.accentColor === "copper" ? "copper" : "emerald"}
-                  >
-                    ACTIVE v{mod.version}
-                  </PixelBadge>
+              <Link
+                key={mod.id}
+                href={mod.basePath}
+                className="pixel-slot block p-3.5 transition-colors hover:border-[#e6b83c]"
+              >
+                <div className="flex items-center gap-2">
+                  <PixelIcon name={mod.icon} size={20} />
+                  <span className="font-pixel text-sm text-[#f4f7ff]">
+                    {mod.name}
+                  </span>
                 </div>
                 <p className="mt-1.5 text-xs text-[#98a3bc]">
                   {mod.shortDescription}
                 </p>
-                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                  {mod.capabilities.map((cap) => (
-                    <span
-                      key={cap}
-                      className="border border-[#2e364c] bg-[#181d29] px-1.5 py-0.5 text-[10px] text-[#b7c2d9]"
-                    >
-                      {cap}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              </Link>
             ))}
           </div>
         </PixelPanel>
@@ -206,14 +169,12 @@ export default async function HomePage() {
 function StatTile({
   label,
   value,
-  hint,
   icon,
   tone,
   href,
 }: {
   label: string;
   value: string;
-  hint: string;
   icon: Parameters<typeof PixelIcon>[0]["name"];
   tone: "emerald" | "copper" | "gold" | "amethyst";
   href: string;
@@ -240,7 +201,6 @@ function StatTile({
           <PixelIcon name={icon} size={20} />
         </div>
         <div className={`mt-2 font-pixel text-2xl ${accentText}`}>{value}</div>
-        <p className="mt-1 text-xs text-[#98a3bc]">{hint}</p>
       </PixelPanel>
     </Link>
   );

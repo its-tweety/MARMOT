@@ -215,25 +215,13 @@ export function FoodPlannerClient({
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <PixelPanel variant="oak" className="p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-start gap-3">
-            <PixelIcon name="wheat" size={34} className="mt-0.5 shrink-0" />
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-pixel text-2xl text-[#f7d665]">
-                  MineColonies Food Planner
-                </h1>
-                <PixelBadge tone="gold">100% Algorithmic</PixelBadge>
-                <PixelBadge tone="emerald">MC 1.21 Source Data</PixelBadge>
-              </div>
-              <p className="mt-1 text-xs text-[#e3d2be]">
-                Deterministic multi-step recipe solver ({catalog.items.length} items,{" "}
-                {catalog.recipes.length} recipes, 4 crop biome climates). Auto-detects
-                your colony&apos;s fields, herders, and crafting huts — plus your
-                personal storage pantry.
-              </p>
-            </div>
+      <PixelPanel variant="oak" className="p-4">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center gap-3">
+            <PixelIcon name="wheat" size={30} className="shrink-0" />
+            <h1 className="font-pixel text-2xl text-[#f7d665]">
+              Food Planner
+            </h1>
           </div>
 
           {colonies.length > 0 && activeBundle && analysis && (
@@ -351,8 +339,7 @@ export function FoodPlannerClient({
           {/* Recommended Colony Menu Hero Card */}
           <PixelPanel
             variant="stone"
-            title={`Recommended Menu for ${analysis.colonyName} (Residence Lv ${analysis.recommendedMenu.targetHomeLevel})`}
-            subtitle="Optimizes MineColonies 1.21 food diversity, 2x saturation quality meals, and Tier 3 +2.0 Great Food happiness bonus."
+            title={`Recommended Menu — Residence Lv ${analysis.recommendedMenu.targetHomeLevel}`}
             headerRight={
               <PixelBadge
                 tone={
@@ -490,8 +477,7 @@ export function FoodPlannerClient({
           <div className="grid gap-5 lg:grid-cols-2">
             {/* Detected Crops, Herders & Derivatives */}
             <PixelPanel
-              title="Detected Colony Farms, Herders & Derivatives"
-              subtitle="Automatically read from your synced colony buildings and planted farm fields."
+              title="Colony Sources"
               headerRight={
                 <Link href={`/minecolonies/colonies/${activeBundle.state.colony.id}`}>
                   <PixelButton size="sm" variant="stone">
@@ -564,8 +550,7 @@ export function FoodPlannerClient({
 
             {/* Personal Storage Pantry (Manual Ingredients) */}
             <PixelPanel
-              title={`Personal Storage Pantry (${activePantry.manualIngredients.length} Manual)`}
-              subtitle="Add ingredients you already have in your own chests/storage (even if no colony hut produces them)."
+              title={`Manual Pantry (${activePantry.manualIngredients.length})`}
               headerRight={
                 <div className="flex gap-1.5">
                   {activePantry.manualIngredients.length > 0 && (
@@ -671,10 +656,7 @@ export function FoodPlannerClient({
           </div>
 
           {/* All Craftable Foods List (Sorted by Tier DESC) */}
-          <PixelPanel
-            title={`Craftable Foods with Available Ingredients (${filteredCraftable.length})`}
-            subtitle="Includes multi-step derivative chains (e.g. Durum → Raw Noodle → Pasta/Ramen, Milk → Butter → Cheese). Sorted by Tier 3 → Tier 2 → Tier 1."
-          >
+          <PixelPanel title={`Craftable Foods (${filteredCraftable.length})`}>
             <div className="space-y-4 p-4">
               {/* Filter Bar */}
               <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
@@ -752,11 +734,7 @@ export function FoodPlannerClient({
       {tab === "unlocks" && analysis && activeBundle && (
         <div className="space-y-6">
           {/* Top Single-Ingredient Unlock Leaderboard */}
-          <PixelPanel
-            variant="oak"
-            title="Highest-Impact Single Ingredients to Add Next"
-            subtitle="Simulated algorithmically: adding just ONE of these items (via a new farm field, animal herder, or personal chest) unlocks the most high-tier recipes."
-          >
+          <PixelPanel variant="oak" title="Top Single-Ingredient Unlocks">
             <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
               {analysis.topUnlockSuggestions.map((sug, idx) => (
                 <div key={sug.itemId} className="pixel-slot flex flex-col justify-between p-3.5">
@@ -828,8 +806,7 @@ export function FoodPlannerClient({
 
           {/* Almost Craftable Recipes (Missing 1-2 Ingredients) */}
           <PixelPanel
-            title={`Almost Craftable Foods — Missing 1–2 Base Ingredients (${analysis.almostCraftableFoods.length})`}
-            subtitle="Sorted by Tier. Click any missing ingredient badge to add it straight to your Personal Storage Pantry."
+            title={`Almost Craftable — Missing 1–2 (${analysis.almostCraftableFoods.length})`}
           >
             <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
               {analysis.almostCraftableFoods.map((opt) => (
@@ -926,29 +903,26 @@ function CraftableFoodCard({
           </div>
         </div>
 
-        <div className="mt-2 flex flex-wrap gap-1">
-          <PixelBadge tone="stone">
-            Nutr {opt.item.nutrition} · Sat {opt.effectiveSaturation}
-            {opt.item.isMinecoloniesFood ? " (2x)" : ""}
-          </PixelBadge>
-          {opt.recipe ? (
-            <PixelBadge tone="copper">
-              {opt.recipe.crafterLabel} Lv {opt.recipe.minBuildingLevel}
-            </PixelBadge>
-          ) : (
-            <PixelBadge tone="emerald">Direct Produce</PixelBadge>
-          )}
-          {opt.derivationChain.length > 1 && (
-            <PixelBadge tone="lapis">
-              {opt.derivationChain.length}-Step Chain
-            </PixelBadge>
-          )}
-          {opt.requiredBiomeTags.map((tag) => (
-            <PixelBadge key={tag} tone="stone">
-              {formatBiomeTagShort(tag)}
-            </PixelBadge>
-          ))}
-        </div>
+        <p className="mt-2 font-mono-code text-[11px] text-[#98a3bc]">
+          Nutr {opt.item.nutrition} · Sat {opt.effectiveSaturation}
+          {opt.item.isMinecoloniesFood ? " (2x)" : ""} ·{" "}
+          {opt.recipe
+            ? `${opt.recipe.crafterLabel} Lv ${opt.recipe.minBuildingLevel}`
+            : "Direct Produce"}
+          {opt.derivationChain.length > 1
+            ? ` · ${opt.derivationChain.length}-step`
+            : ""}
+        </p>
+
+        {opt.requiredBiomeTags.length > 0 && (
+          <div className="mt-1.5 flex flex-wrap gap-1">
+            {opt.requiredBiomeTags.map((tag) => (
+              <PixelBadge key={tag} tone="lapis">
+                {formatBiomeTagShort(tag)}
+              </PixelBadge>
+            ))}
+          </div>
+        )}
 
         {!opt.meetsHomeLevel && (
           <p className="mt-1.5 text-[11px] text-[#f7d665]">

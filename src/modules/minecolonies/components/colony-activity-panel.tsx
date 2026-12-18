@@ -103,11 +103,8 @@ export function ColonyActivityPanel({
         />
       </div>
 
-      {/* Farm Fields (building_extensions) */}
-      <PixelPanel
-        title={`Farm Fields (${fields.length})`}
-        subtitle="Tracked crop plots from building_extensions (also displayed directly on the 2D Map)."
-      >
+      {/* Farm Fields */}
+      <PixelPanel title={`Farm Fields (${fields.length})`}>
         <div className="p-4">
           {fields.length === 0 ? (
             <p className="text-xs text-[#98a3bc]">
@@ -152,8 +149,7 @@ export function ColonyActivityPanel({
 
       {/* Daily Production Statistics Chart */}
       <PixelPanel
-        title={`Daily Production Statistics (${stats.length} Metrics)`}
-        subtitle="Historical per-day colony output from stat_manager (last 30 active days)."
+        title={`Daily Stats (${stats.length})`}
         headerRight={
           stats.length > 0 ? (
             <select
@@ -267,10 +263,7 @@ export function ColonyActivityPanel({
 
       {/* Raid History & Event Chronicle side-by-side */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <PixelPanel
-          title={`Raid History (${raids.length})`}
-          subtitle="Recorded raids with raider counts, casualties, and spawn coordinates (also plotted on the 2D Map)."
-        >
+        <PixelPanel title={`Raid History (${raids.length})`}>
           <div className="max-h-96 space-y-2 overflow-y-auto p-4">
             {raids.length === 0 ? (
               <p className="text-xs text-[#98a3bc]">No raids recorded yet.</p>
@@ -308,10 +301,7 @@ export function ColonyActivityPanel({
           </div>
         </PixelPanel>
 
-        <PixelPanel
-          title={`Colony Chronicle (${events.length} Recent Events)`}
-          subtitle="Latest builds, upgrades, births, graduations, and deaths."
-        >
+        <PixelPanel title={`Colony Chronicle (${events.length})`}>
           <div className="space-y-3 p-4">
             <div className="flex gap-2">
               <input
