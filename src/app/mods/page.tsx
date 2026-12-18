@@ -15,7 +15,6 @@ export default async function ModsPage() {
   return (
     <ModsClient
       initialMods={mods}
-      workspace={workspace}
       sftpConfigured={getSftpStatusSummary().configured}
     />
   );

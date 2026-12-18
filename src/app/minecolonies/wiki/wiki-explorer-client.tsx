@@ -141,34 +141,25 @@ export function WikiExplorerClient({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <PixelIcon name="book" size={26} />
-            <h1 className="font-pixel text-2xl text-[#f7d665]">
-              MineColonies Wiki Codex
-            </h1>
-          </div>
-          <p className="mt-1 text-sm text-[#98a3bc]">
-            Static reference built from{" "}
-            <a
-              href={meta.sourceRepo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#5ce0a0] underline"
-            >
-              ldtteam/MinecoloniesWiki
-            </a>{" "}
-            (<code className="font-mono-code text-xs">{meta.sourceCommit}</code>) + curated
-            guides.
-          </p>
+      <div>
+        <div className="flex items-center gap-2.5">
+          <PixelIcon name="book" size={26} />
+          <h1 className="font-pixel text-2xl text-[#f7d665]">
+            MineColonies Wiki Codex
+          </h1>
         </div>
-
-        <Link href="/assistant">
-          <PixelButton variant="gold" size="sm">
-            Ask MARMOT About Wiki
-          </PixelButton>
-        </Link>
+        <p className="mt-1 text-xs text-[#98a3bc]">
+          Source:{" "}
+          <a
+            href={meta.sourceRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#5ce0a0] underline"
+          >
+            ldtteam/MinecoloniesWiki
+          </a>{" "}
+          (<code className="font-mono-code text-[11px]">{meta.sourceCommit}</code>)
+        </p>
       </div>
 
       {/* Search + Tabs Bar */}
