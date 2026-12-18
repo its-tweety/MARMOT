@@ -7,9 +7,12 @@ import type {
   ColonyBuilding,
   ColonyChronicleEvent,
   ColonyField,
+  ColonyGrave,
+  ColonyOpenRequest,
   ColonyRaidEvent,
   ColonySnapshotSummary,
   ColonyStatSeries,
+  ColonyTavernVisitor,
   ColonyWorkOrder,
   WorkOrderAction,
 } from "@/core/types";
@@ -847,6 +850,335 @@ export function extractWorkOrdersFromColonyNbt(
   );
 }
 
+function decodePackedBlockPos(
+  raw: unknown
+): { x: number; y: number; z: number } | null {
+  if (!Array.isArray(raw) || raw.length !== 2) return null;
+  const hi = Number(raw[0]);
+  const lo = Number(raw[1]);
+  if (!Number.isFinite(hi) || !Number.isFinite(lo)) return null;
+  const val = (BigInt(hi) << BigInt(32)) | (BigInt(lo) & BigInt(0xffffffff));
+  const x = Number(BigInt.asIntN(26, val >> BigInt(38)));
+  const z = Number(BigInt.asIntN(26, val >> BigInt(12)));
+  const y = Number(BigInt.asIntN(12, val));
+  return { x, y, z };
+}
+
+function formatStackWithDomum(stack: Record<string, unknown> | undefined): {
+  itemId: string | null;
+  label: string;
+} {
+  const id = typeof stack?.id === "string" ? stack.id : null;
+  if (!id) return { itemId: null, label: "Item" };
+  let label = formatCleanLabel(id);
+
+  // Surface Domum Ornamentum material textures when present so players know exact planks/blocks needed
+  const comps = stack?.components as Record<string, unknown> | undefined;
+  const texData = comps?.["domum_ornamentum:texture_data"] as
+    | Record<string, unknown>
+    | undefined;
+  if (texData && typeof texData === "object") {
+    const mats = Array.from(
+      new Set(
+        Object.values(texData)
+          .filter((v): v is string => typeof v === "string" && v.length > 0)
+          .map((v) => formatCleanLabel(v))
+      )
+    );
+    if (mats.length > 0) {
+      label = `${label} (${mats.join(" / ")})`;
+    }
+  }
+  return { itemId: id, label };
+}
+
+function mapRequestState(
+  raw: unknown
+): ColonyOpenRequest["state"] {
+  const n = Number(raw);
+  if (n === 0 || n === 1 || n === 2) return "created";
+  if (n === 3) return "assigned";
+  if (n === 4 || n === 5) return "in_progress";
+  if (n === 6) return "failed";
+  return "other";
+}
+
+function extractOpenRequests(
+  colonyObj: Record<string, unknown>,
+  buildings: ParsedNbtBuilding[]
+): ColonyOpenRequest[] {
+  const reqManager = colonyObj.requestManager as
+    | Record<string, unknown>
+    | undefined;
+  const dataStores = reqManager?.DataStores as
+    | Record<string, unknown>
+    | undefined;
+  const storeData = dataStores?.Data as Record<string, unknown> | undefined;
+  const storeList = asArray<Record<string, unknown>>(storeData?.List);
+
+  const reqStore = storeList.find((entry) => {
+    const val = entry.Value as Record<string, unknown> | undefined;
+    return Number(val?.NType) === 32;
+  });
+  const reqStoreVal = reqStore?.Value as Record<string, unknown> | undefined;
+  const reqStoreInner = reqStoreVal?.Data as Record<string, unknown> | undefined;
+  const rawRequests = asArray<Record<string, unknown>>(reqStoreInner?.List);
+
+  const buildingByCoord = new Map<string, ParsedNbtBuilding>();
+  for (const b of buildings) {
+    if (b.x != null && b.z != null) {
+      buildingByCoord.set(`${b.x},${b.z}`, b);
+    }
+  }
+
+  const results: ColonyOpenRequest[] = [];
+  for (const entry of rawRequests) {
+    const reqObj = entry.Request as Record<string, unknown> | undefined;
+    const ntype = Number(reqObj?.NType);
+    const data = reqObj?.Data as Record<string, unknown> | undefined;
+    if (!data) continue;
+
+    // Skip already resolved/completed/cancelled requests (State >= 7)
+    const stateNum = Number(data.State ?? 0);
+    if (stateNum >= 7) continue;
+
+    const requested = data.Requested as Record<string, unknown> | undefined;
+    if (!requested) continue;
+
+    // Resolve requester location & building name
+    const requester = data.Requester as Record<string, unknown> | undefined;
+    const reqInner = requester?.Data as Record<string, unknown> | undefined;
+    const locObj = reqInner?.Location as Record<string, unknown> | undefined;
+    const locData = locObj?.Data as Record<string, unknown> | undefined;
+    const pos =
+      decodePackedBlockPos(locData?.Pos) || extractCoords(locData?.Pos);
+
+    let requesterLabel = "Colony";
+    if (pos) {
+      const matched = buildingByCoord.get(`${pos.x},${pos.z}`);
+      if (matched) {
+        const bName = matched.displayName || formatCleanLabel(matched.buildingType);
+        requesterLabel = `${bName} Lv ${matched.level}`;
+      } else {
+        requesterLabel = `(${pos.x}, ${pos.z})`;
+      }
+    }
+
+    const state = mapRequestState(stateNum);
+    const isBuildingResource = Boolean(Number(requested.BuildingRes ?? 0));
+
+    if (ntype === 9) {
+      // Internal Courier Pickup
+      const qtyObj = requested.qty as Record<string, unknown> | undefined;
+      const qtyData = qtyObj?.Data as Record<string, unknown> | undefined;
+      const count = Math.max(1, Number(qtyData?.Value ?? 1) || 1);
+      results.push({
+        kind: "pickup",
+        itemLabel: "Courier Pickup",
+        itemId: null,
+        count,
+        state,
+        isBuildingResource: false,
+        requesterLabel,
+        requesterPos: pos,
+      });
+      continue;
+    }
+
+    if (ntype === 8) {
+      // Courier Delivery
+      const stack = requested.Stack as Record<string, unknown> | undefined;
+      const { itemId, label } = formatStackWithDomum(stack);
+      const count = Math.max(1, Number(stack?.count ?? 1) || 1);
+      const targetObj = requested.Target as Record<string, unknown> | undefined;
+      const targetData = targetObj?.Data as Record<string, unknown> | undefined;
+      const targetPos = decodePackedBlockPos(targetData?.Pos);
+      let destLabel = requesterLabel;
+      if (targetPos) {
+        const matched = buildingByCoord.get(`${targetPos.x},${targetPos.z}`);
+        if (matched) {
+          destLabel = `${matched.displayName || formatCleanLabel(matched.buildingType)} Lv ${matched.level}`;
+        }
+      }
+      results.push({
+        kind: "delivery",
+        itemLabel: label,
+        itemId,
+        count,
+        state,
+        isBuildingResource: false,
+        requesterLabel: destLabel,
+        requesterPos: targetPos || pos,
+      });
+      continue;
+    }
+
+    if (ntype === 10) {
+      // Tool request
+      const toolType =
+        typeof requested.Type === "string"
+          ? formatCleanLabel(requested.Type)
+          : "Tool";
+      const minLv = Number(requested.MinLevel ?? 0) || 0;
+      const maxLv = Number(requested.MaxLevel ?? 0) || 0;
+      results.push({
+        kind: "tool",
+        itemLabel: `${toolType} (Tier ${minLv}–${maxLv})`,
+        itemId: typeof requested.Type === "string" ? requested.Type : null,
+        count: 1,
+        state,
+        isBuildingResource,
+        requesterLabel,
+        requesterPos: pos,
+      });
+      continue;
+    }
+
+    if (ntype === 6) {
+      // StackList (e.g. Burnables / Food / Tag alternatives)
+      const stackList = asArray<Record<string, unknown>>(requested.StackList);
+      const desc =
+        typeof requested.Desc === "string"
+          ? requested.Desc.split(".").pop() || ""
+          : "";
+      const sampleNames = stackList
+        .slice(0, 3)
+        .map((s) => formatStackWithDomum(s).label);
+      const itemLabel =
+        sampleNames.length > 0
+          ? `${desc ? `${formatCleanLabel(desc)}: ` : ""}${sampleNames.join(" / ")}${stackList.length > 3 ? ` +${stackList.length - 3}` : ""}`
+          : formatCleanLabel(desc || "Item List");
+      const count = Math.max(1, Number(requested.Count ?? 1) || 1);
+      results.push({
+        kind: "stack_list",
+        itemLabel,
+        itemId:
+          typeof stackList[0]?.id === "string" ? stackList[0].id : null,
+        count,
+        state,
+        isBuildingResource,
+        requesterLabel,
+        requesterPos: pos,
+      });
+      continue;
+    }
+
+    if (ntype === 41) {
+      // Public/Private Crafting request
+      const stack = requested.Stack as Record<string, unknown> | undefined;
+      const { itemId, label } = formatStackWithDomum(stack);
+      const count = Math.max(1, Number(requested.Count ?? stack?.count ?? 1) || 1);
+      results.push({
+        kind: "crafting",
+        itemLabel: label,
+        itemId,
+        count,
+        state,
+        isBuildingResource,
+        requesterLabel,
+        requesterPos: pos,
+      });
+      continue;
+    }
+
+    // Default Stack / MinimumStack (NType 5, 60, etc.)
+    const stack = requested.Stack as Record<string, unknown> | undefined;
+    if (stack) {
+      const { itemId, label } = formatStackWithDomum(stack);
+      const count = Math.max(
+        1,
+        Number(requested.Count ?? stack.count ?? requested.MinCount ?? 1) || 1
+      );
+      results.push({
+        kind: "item",
+        itemLabel: label,
+        itemId,
+        count,
+        state,
+        isBuildingResource,
+        requesterLabel,
+        requesterPos: pos,
+      });
+    }
+  }
+
+  // Sort: Builder resources first, then non-logistics items/tools/crafting, then deliveries/pickups
+  const kindRank: Record<ColonyOpenRequest["kind"], number> = {
+    item: 0,
+    tool: 1,
+    stack_list: 2,
+    crafting: 3,
+    delivery: 4,
+    pickup: 5,
+  };
+  return results.sort(
+    (a, b) =>
+      Number(b.isBuildingResource) - Number(a.isBuildingResource) ||
+      kindRank[a.kind] - kindRank[b.kind] ||
+      b.count - a.count
+  );
+}
+
+function extractTavernVisitors(
+  colonyObj: Record<string, unknown>
+): ColonyTavernVisitor[] {
+  const visitManager = colonyObj.visitManager as
+    | Record<string, unknown>
+    | undefined;
+  const rawVisitors = asArray<Record<string, unknown>>(visitManager?.visitors);
+
+  const visitors: ColonyTavernVisitor[] = [];
+  for (let i = 0; i < rawVisitors.length; i++) {
+    const v = rawVisitors[i];
+    const name = typeof v.name === "string" && v.name.trim() ? v.name.trim() : `Visitor #${i + 1}`;
+    const rcost = v.rcost as Record<string, unknown> | undefined;
+    const recruitItemId = typeof rcost?.id === "string" ? rcost.id : null;
+    const recruitItemLabel = recruitItemId
+      ? formatCleanLabel(recruitItemId)
+      : "Unknown Item";
+    const recruitCostQty = Math.max(
+      1,
+      Number(v.rcostqty ?? rcost?.count ?? 1) || 1
+    );
+    const skills = extractCitizenSkills(v) || {};
+    const topSkills = Object.entries(skills)
+      .map(([skill, level]) => ({ skill, level }))
+      .sort((a, b) => b.level - a.level)
+      .slice(0, 3);
+
+    visitors.push({
+      id: Number(v.id ?? i) || i,
+      name,
+      recruitItemId,
+      recruitItemLabel,
+      recruitCostQty,
+      skills,
+      topSkills,
+    });
+  }
+  return visitors;
+}
+
+function extractGraves(colonyObj: Record<string, unknown>): ColonyGrave[] {
+  const graveManager = colonyObj.graveManager as
+    | Record<string, unknown>
+    | undefined;
+  const rawGraves = asArray<Record<string, unknown>>(graveManager?.graves);
+
+  const graves: ColonyGrave[] = [];
+  for (const g of rawGraves) {
+    const pos = extractCoords(g.pos) || decodePackedBlockPos(g.pos);
+    if (!pos) continue;
+    graves.push({
+      x: pos.x,
+      y: pos.y,
+      z: pos.z,
+      reserved: Boolean(g.reserved),
+    });
+  }
+  return graves;
+}
+
 export async function parseMinecoloniesNbtBuffer(
   buffer: Buffer,
   targetColonyId?: number
@@ -937,7 +1269,7 @@ export async function parseMinecoloniesNbtBuffer(
       level: b.level,
     }));
 
-  // Extract University Research, Work Orders, Claims, Raids, Chronicle, Daily Stats & Fields
+  // Extract University Research, Work Orders, Claims, Raids, Chronicle, Daily Stats, Fields, Requests, Visitors & Graves
   const research = extractResearchFromColonyNbt(colonyObj);
   const workOrders = extractWorkOrdersFromColonyNbt(colonyObj, buildings);
   const claimedChunks = extractClaimedChunks(colonyObj, colonyId);
@@ -945,6 +1277,9 @@ export async function parseMinecoloniesNbtBuffer(
   const recentEvents = extractChronicleEvents(colonyObj);
   const dailyStats = extractDailyStats(colonyObj);
   const fields = extractFields(colonyObj);
+  const openRequests = extractOpenRequests(colonyObj, buildings);
+  const tavernVisitors = extractTavernVisitors(colonyObj);
+  const graves = extractGraves(colonyObj);
 
   // Extract Citizens + Happiness Breakdown + 11 Skills + Vital Status
   const citizenManager = colonyObj.citizenManager as
@@ -1071,6 +1406,9 @@ export async function parseMinecoloniesNbtBuffer(
     recentEvents,
     dailyStats,
     fields,
+    openRequests,
+    tavernVisitors,
+    graves,
   };
 
   return {

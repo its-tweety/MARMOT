@@ -177,6 +177,34 @@ export interface ColonyWorkOrder {
   requested: boolean;
 }
 
+export interface ColonyOpenRequest {
+  kind: "item" | "stack_list" | "tool" | "crafting" | "delivery" | "pickup";
+  itemLabel: string;
+  itemId?: string | null;
+  count: number;
+  state: "created" | "assigned" | "in_progress" | "failed" | "other";
+  isBuildingResource: boolean;
+  requesterLabel: string;
+  requesterPos?: { x: number; y: number; z: number } | null;
+}
+
+export interface ColonyTavernVisitor {
+  id: number;
+  name: string;
+  recruitItemId: string | null;
+  recruitItemLabel: string;
+  recruitCostQty: number;
+  skills: Record<string, number>;
+  topSkills: Array<{ skill: string; level: number }>;
+}
+
+export interface ColonyGrave {
+  x: number;
+  y: number;
+  z: number;
+  reserved: boolean;
+}
+
 export interface ColonySnapshotSummary {
   colonyNameFromNbt?: string;
   colonyIdFromNbt?: number;
@@ -198,6 +226,9 @@ export interface ColonySnapshotSummary {
   recentEvents?: ColonyChronicleEvent[];
   dailyStats?: ColonyStatSeries[];
   fields?: ColonyField[];
+  openRequests?: ColonyOpenRequest[];
+  tavernVisitors?: ColonyTavernVisitor[];
+  graves?: ColonyGrave[];
 }
 
 export interface ColonySnapshot {
