@@ -55,6 +55,7 @@ export function ColonyDetailClient({
   const [tab, setTab] = useState<ColonyTab>("buildings");
 
   // Add Building form state
+  const [showAddBuilding, setShowAddBuilding] = useState(false);
   const [newBuildingType, setNewBuildingType] = useState("townhall");
   const [newLevel, setNewLevel] = useState(1);
   const [newX, setNewX] = useState("");
@@ -368,7 +369,7 @@ export function ColonyDetailClient({
                 ? ` · ${activeWorkOrders.length} active work orders`
                 : ""}
               {state.latestSnapshot
-                ? ` · ${state.latestSnapshot.summary.citizenCount} citizens (NBT)`
+                ? ` · ${state.latestSnapshot.summary.citizenCount} citizens`
                 : ""}
               {state.latestSnapshot?.summary.colonyDay != null
                 ? ` · Day ${state.latestSnapshot.summary.colonyDay}`
@@ -385,11 +386,6 @@ export function ColonyDetailClient({
             <Link href={`/assistant?colonyId=${state.colony.id}&q=${askNextStepQuery}`}>
               <PixelButton variant="gold" size="sm">
                 Ask MARMOT: What Next?
-              </PixelButton>
-            </Link>
-            <Link href={`/context?colonyId=${state.colony.id}`}>
-              <PixelButton variant="stone" size="sm">
-                View CONTEXT.md
               </PixelButton>
             </Link>
           </div>
@@ -432,11 +428,20 @@ export function ColonyDetailClient({
       {/* TAB: BUILDINGS */}
       {tab === "buildings" && (
         <div className="space-y-5">
-          <PixelPanel
-            variant="stone"
-            title="Add Constructed Building"
-            subtitle="Track buildings manually (or bulk-sync from your Campfire Hosting NBT save in the Map & NBT tab)."
-          >
+          {showAddBuilding && (
+            <PixelPanel
+              variant="stone"
+              title="Add Constructed Building"
+              headerRight={
+                <PixelButton
+                  size="sm"
+                  variant="stone"
+                  onClick={() => setShowAddBuilding(false)}
+                >
+                  Close
+                </PixelButton>
+              }
+            >
             <form
               onSubmit={handleAddBuilding}
               className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6"
@@ -535,13 +540,13 @@ export function ColonyDetailClient({
               </div>
             </form>
           </PixelPanel>
+          )}
 
           {/* Active Work Orders Queue (from NBT) */}
           {activeWorkOrders.length > 0 && (
             <PixelPanel
               variant="oak"
               title={`Active Work Orders (${activeWorkOrders.length})`}
-              subtitle="Live constructions, upgrades, repairs, and removals synced from your colony .dat file."
             >
               <div className="grid gap-2.5 p-4 sm:grid-cols-2 lg:grid-cols-3">
                 {activeWorkOrders.map((wo) => {
@@ -602,51 +607,60 @@ export function ColonyDetailClient({
           )}
 
           {/* Buildings Search & Filter Bar */}
-          {state.buildings.length > 0 && (
-            <PixelPanel className="p-3.5">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <input
-                  type="search"
-                  value={buildingSearch}
-                  onChange={(e) => setBuildingSearch(e.target.value)}
-                  placeholder="Search buildings by name, alias (e.g. Chef's Kitchen, Stash, Postbox), level, coords, or notes..."
-                  className="pixel-input w-full px-3 py-2 text-xs sm:max-w-md"
-                />
-                <div className="flex flex-wrap items-center gap-2">
-                  {activeWorkOrders.length > 0 && (
-                    <label className="flex cursor-pointer items-center gap-1.5 border-2 border-[#2a3145] bg-[#141824] px-2.5 py-1.5 text-xs text-[#f7d665]">
-                      <input
-                        type="checkbox"
-                        checked={onlyActiveConstruction}
-                        onChange={(e) =>
-                          setOnlyActiveConstruction(e.target.checked)
-                        }
-                        className="accent-[#e6b83c]"
-                      />
-                      <span className="font-pixel text-[10px]">
-                        Work Orders ({activeWorkOrders.length})
-                      </span>
-                    </label>
-                  )}
-                  <select
-                    value={buildingGroupFilter}
-                    onChange={(e) => setBuildingGroupFilter(e.target.value)}
-                    className="pixel-input px-2.5 py-2 text-xs"
-                    aria-label="Filter buildings by group"
-                  >
-                    {buildingGroupsInColony.map((g) => (
-                      <option key={g} value={g}>
-                        {g === "All" ? "All Groups" : g}
-                      </option>
-                    ))}
-                  </select>
-                  <PixelBadge tone="stone">
-                    {filteredBuildings.length} / {state.buildings.length}
-                  </PixelBadge>
-                </div>
+          <PixelPanel className="p-3.5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <input
+                type="search"
+                value={buildingSearch}
+                onChange={(e) => setBuildingSearch(e.target.value)}
+                placeholder="Search buildings by name, alias, level, coords, or notes..."
+                className="pixel-input w-full px-3 py-2 text-xs sm:max-w-md"
+              />
+              <div className="flex flex-wrap items-center gap-2">
+                {activeWorkOrders.length > 0 && (
+                  <label className="flex cursor-pointer items-center gap-1.5 border-2 border-[#2a3145] bg-[#141824] px-2.5 py-1.5 text-xs text-[#f7d665]">
+                    <input
+                      type="checkbox"
+                      checked={onlyActiveConstruction}
+                      onChange={(e) =>
+                        setOnlyActiveConstruction(e.target.checked)
+                      }
+                      className="accent-[#e6b83c]"
+                    />
+                    <span className="font-pixel text-[10px]">
+                      Work Orders ({activeWorkOrders.length})
+                    </span>
+                  </label>
+                )}
+                {state.buildings.length > 0 && (
+                  <>
+                    <select
+                      value={buildingGroupFilter}
+                      onChange={(e) => setBuildingGroupFilter(e.target.value)}
+                      className="pixel-input px-2.5 py-2 text-xs"
+                      aria-label="Filter buildings by group"
+                    >
+                      {buildingGroupsInColony.map((g) => (
+                        <option key={g} value={g}>
+                          {g === "All" ? "All Groups" : g}
+                        </option>
+                      ))}
+                    </select>
+                    <PixelBadge tone="stone">
+                      {filteredBuildings.length} / {state.buildings.length}
+                    </PixelBadge>
+                  </>
+                )}
+                <PixelButton
+                  size="sm"
+                  variant={showAddBuilding ? "stone" : "emerald"}
+                  onClick={() => setShowAddBuilding((v) => !v)}
+                >
+                  {showAddBuilding ? "Hide Form" : "+ Add Building"}
+                </PixelButton>
               </div>
-            </PixelPanel>
-          )}
+            </div>
+          </PixelPanel>
 
           {/* Buildings List */}
           {state.buildings.length === 0 ? (
@@ -709,11 +723,9 @@ export function ColonyDetailClient({
                             {meta && (
                               <PixelBadge tone="copper">{meta.group}</PixelBadge>
                             )}
-                            <PixelBadge
-                              tone={b.source === "nbt" ? "lapis" : "stone"}
-                            >
-                              {b.source}
-                            </PixelBadge>
+                            {b.source === "manual" && (
+                              <PixelBadge tone="stone">manual</PixelBadge>
+                            )}
                             {activeWo && (
                               <PixelBadge
                                 tone={
@@ -843,7 +855,11 @@ export function ColonyDetailClient({
                 <PixelPanel
                   key={branch}
                   title={`${branch.toUpperCase()} TREE`}
-                  subtitle={`${doneInBranch} / ${nodes.length} unlocked — click any research to cycle Locked → In Progress → Unlocked`}
+                  headerRight={
+                    <PixelBadge tone="stone">
+                      {doneInBranch} / {nodes.length}
+                    </PixelBadge>
+                  }
                 >
                   <div className="space-y-2 p-4">
                     {nodes.map((node) => {
@@ -902,8 +918,7 @@ export function ColonyDetailClient({
           )}
           {extraImportedResearch.length > 0 && (
             <PixelPanel
-              title="Additional Researches Synced from NBT"
-              subtitle="Minor, tier-upgrade, or modpack-specific researches detected in your colony save file."
+              title="Additional Researches"
               className="lg:col-span-2"
             >
               <div className="flex flex-wrap gap-2 p-4">
@@ -923,11 +938,11 @@ export function ColonyDetailClient({
 
       {/* TAB: GOALS */}
       {tab === "goals" && (
-        <div className="space-y-4">
-          <PixelPanel variant="stone" title="Add Colony Goal / Bottleneck">
+        <PixelPanel variant="stone" title="Colony Goals">
+          <div className="space-y-4 p-4">
             <form
               onSubmit={handleAddGoal}
-              className="flex flex-col gap-3 p-4 sm:flex-row"
+              className="flex flex-col gap-3 sm:flex-row"
             >
               <input
                 type="text"
@@ -951,10 +966,8 @@ export function ColonyDetailClient({
                 + Add Goal
               </PixelButton>
             </form>
-          </PixelPanel>
 
-          <PixelPanel title="Colony Goals Checklist">
-            <div className="space-y-2 p-4">
+            <div className="space-y-2 border-t border-[#262d40] pt-3">
               {state.goals.length === 0 ? (
                 <p className="text-xs text-[#98a3bc]">
                   No goals yet. Add your next build milestones so MARMOT AI factors
@@ -1007,8 +1020,8 @@ export function ColonyDetailClient({
                 ))
               )}
             </div>
-          </PixelPanel>
-        </div>
+          </div>
+        </PixelPanel>
       )}
 
       {/* TAB: CITIZENS INSIGHTS */}
