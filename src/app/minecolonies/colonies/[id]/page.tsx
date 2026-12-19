@@ -4,9 +4,9 @@ import { getDataStore } from "@/core/storage";
 import { getSftpStatusSummary } from "@/core/sftp/readonly-client";
 import {
   getWikiBuildings,
-  getWikiResearch,
   getWikiStyles,
 } from "@/modules/minecolonies/knowledge";
+import { getUniversityResearchCatalog } from "@/modules/minecolonies/source-knowledge";
 import { ColonyDetailClient } from "./colony-detail-client";
 
 export const dynamic = "force-dynamic";
@@ -27,7 +27,7 @@ export default async function ColonyDetailPage({
     <ColonyDetailClient
       initialState={state}
       wikiBuildings={getWikiBuildings()}
-      wikiResearch={getWikiResearch()}
+      universityResearchCatalog={getUniversityResearchCatalog()}
       wikiStyles={getWikiStyles()}
       sftpConfigured={getSftpStatusSummary().configured}
     />

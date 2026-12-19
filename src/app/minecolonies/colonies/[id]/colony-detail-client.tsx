@@ -15,14 +15,24 @@ import type {
 } from "@/core/types";
 import type {
   WikiBuilding,
-  WikiResearchNode,
   WikiStyle,
 } from "@/modules/minecolonies/knowledge";
+import type {
+  UniversityResearchCatalog,
+  UniversityResearchEntry,
+} from "@/modules/minecolonies/source-knowledge";
+import {
+  buildColonyResearchLookup,
+  canonicalBranchId,
+  canonicalizeResearchId,
+  getNodeStorageId,
+} from "@/modules/minecolonies/research-utils";
 import { ColonyMap2D } from "@/modules/minecolonies/components/colony-map-2d";
 import { NbtImporterPanel } from "@/modules/minecolonies/components/nbt-importer-panel";
 import { TerrainUploaderPanel } from "@/modules/minecolonies/components/terrain-uploader-panel";
 import { CitizensInsightsPanel } from "@/modules/minecolonies/components/citizens-insights-panel";
 import { ColonyActivityPanel } from "@/modules/minecolonies/components/colony-activity-panel";
+import { UniversityResearchTree } from "@/modules/minecolonies/components/university-research-tree";
 
 type ColonyTab =
   | "buildings"
@@ -36,7 +46,7 @@ type ColonyTab =
 interface ColonyDetailClientProps {
   initialState: ColonyFullState;
   wikiBuildings: WikiBuilding[];
-  wikiResearch: WikiResearchNode[];
+  universityResearchCatalog: UniversityResearchCatalog;
   wikiStyles: WikiStyle[];
   sftpConfigured?: boolean;
   mapSlot?: React.ReactNode;
@@ -46,7 +56,7 @@ interface ColonyDetailClientProps {
 export function ColonyDetailClient({
   initialState,
   wikiBuildings,
-  wikiResearch,
+  universityResearchCatalog,
   wikiStyles,
   sftpConfigured = false,
 }: ColonyDetailClientProps) {
@@ -91,8 +101,16 @@ export function ColonyDetailClient({
     [wikiStyles]
   );
   const researchStatusMap = useMemo(
-    () => new Map(state.research.map((r) => [r.researchId, r])),
+    () => buildColonyResearchLookup(state.research),
     [state.research]
+  );
+
+  const universityLevel = useMemo(
+    () =>
+      state.buildings
+        .filter((b) => b.buildingType.toLowerCase() === "university")
+        .reduce((max, b) => Math.max(max, b.level), 0),
+    [state.buildings]
   );
 
   const styleLabel =
@@ -166,11 +184,13 @@ export function ColonyDetailClient({
   ]);
 
   const extraImportedResearch = useMemo(() => {
-    const knownIds = new Set(wikiResearch.map((r) => r.id));
+    const knownCanonical = new Set(
+      universityResearchCatalog.researches.map((r) => canonicalizeResearchId(r.id))
+    );
     return state.research
-      .filter((r) => !knownIds.has(r.researchId))
+      .filter((r) => !knownCanonical.has(canonicalizeResearchId(r.researchId)))
       .sort((a, b) => a.researchId.localeCompare(b.researchId));
-  }, [state.research, wikiResearch]);
+  }, [state.research, universityResearchCatalog]);
 
   async function refreshState() {
     const res = await fetch(`/api/colonies/${state.colony.id}`);
@@ -239,20 +259,26 @@ export function ColonyDetailClient({
     if (res.ok) await refreshState();
   }
 
-  async function handleCycleResearch(node: WikiResearchNode) {
-    const current: ColonyResearch | undefined = researchStatusMap.get(node.id);
+  async function handleCycleResearch(node: UniversityResearchEntry) {
+    const canonicalId = canonicalizeResearchId(node.id);
+    const current: ColonyResearch | undefined = researchStatusMap.get(canonicalId);
     const nextStatus: "locked" | "in_progress" | "unlocked" = !current
       ? "in_progress"
       : current.status === "in_progress"
         ? "unlocked"
         : "locked";
 
+    // Preserve existing stored researchId if it already exists under a legacy alias
+    // so toggling never creates duplicate rows; otherwise store canonical 1.21 ID.
+    const storageId = current ? current.researchId : getNodeStorageId(node);
+    const storageBranch = current ? current.branch : canonicalBranchId(node.branch);
+
     const res = await fetch(`/api/colonies/${state.colony.id}/research`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        researchId: node.id,
-        branch: node.branch,
+        researchId: storageId,
+        branch: storageBranch,
         status: nextStatus,
       }),
     });
@@ -398,7 +424,7 @@ export function ColonyDetailClient({
           [
             { id: "buildings", label: `Buildings (${state.buildings.length})` },
             { id: "map", label: "Map & Sync" },
-            { id: "research", label: `University (${unlockedCount}/${wikiResearch.length})` },
+            { id: "research", label: `University (${unlockedCount}/${universityResearchCatalog.researches.length})` },
             { id: "goals", label: `Goals (${openGoalsCount})` },
             {
               id: "citizens",
@@ -843,84 +869,15 @@ export function ColonyDetailClient({
 
       {/* TAB: RESEARCH */}
       {tab === "research" && (
-        <div className="grid gap-5 lg:grid-cols-2">
-          {(["civilian", "technology", "combat", "unlockables"] as const).map(
-            (branch) => {
-              const nodes = wikiResearch.filter((r) => r.branch === branch);
-              const doneInBranch = nodes.filter(
-                (n) => researchStatusMap.get(n.id)?.status === "unlocked"
-              ).length;
-
-              return (
-                <PixelPanel
-                  key={branch}
-                  title={`${branch.toUpperCase()} TREE`}
-                  headerRight={
-                    <PixelBadge tone="stone">
-                      {doneInBranch} / {nodes.length}
-                    </PixelBadge>
-                  }
-                >
-                  <div className="space-y-2 p-4">
-                    {nodes.map((node) => {
-                      const status =
-                        researchStatusMap.get(node.id)?.status || "locked";
-                      return (
-                        <button
-                          key={node.id}
-                          type="button"
-                          onClick={() => handleCycleResearch(node)}
-                          className={`pixel-slot block w-full p-3 text-left transition-colors ${
-                            status === "unlocked"
-                              ? "border-[#2ec26b] bg-[#132b1d]"
-                              : status === "in_progress"
-                                ? "border-[#e6b83c] bg-[#2e2612]"
-                                : "hover:border-[#495473]"
-                          }`}
-                        >
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-pixel text-xs text-[#f4f7ff]">
-                              {node.name}
-                            </span>
-                            <div className="flex items-center gap-1.5">
-                              {node.unlocksBuilding && (
-                                <PixelBadge tone="copper">
-                                  {node.unlocksBuilding}
-                                </PixelBadge>
-                              )}
-                              <PixelBadge
-                                tone={
-                                  status === "unlocked"
-                                    ? "emerald"
-                                    : status === "in_progress"
-                                      ? "gold"
-                                      : "stone"
-                                }
-                              >
-                                {status === "unlocked"
-                                  ? "Unlocked"
-                                  : status === "in_progress"
-                                    ? "Researching"
-                                    : "Locked"}
-                              </PixelBadge>
-                            </div>
-                          </div>
-                          <p className="mt-1 text-xs text-[#98a3bc]">
-                            {node.summary}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </PixelPanel>
-              );
-            }
-          )}
+        <div className="space-y-4">
+          <UniversityResearchTree
+            catalog={universityResearchCatalog}
+            colonyResearch={state.research}
+            universityLevel={universityLevel}
+            onCycleResearch={handleCycleResearch}
+          />
           {extraImportedResearch.length > 0 && (
-            <PixelPanel
-              title="Additional Researches"
-              className="lg:col-span-2"
-            >
+            <PixelPanel title="Custom / Datapack Researches">
               <div className="flex flex-wrap gap-2 p-4">
                 {extraImportedResearch.map((r) => (
                   <PixelBadge
