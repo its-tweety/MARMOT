@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { PixelPanel } from "@/components/pixel-ui/pixel-panel";
 import { PixelBadge } from "@/components/pixel-ui/pixel-badge";
 import { PixelIcon } from "@/components/pixel-ui/pixel-icons";
+import { resolveActiveGuardCount } from "@/modules/minecolonies/citizen-utils";
 import type { ColonySnapshot } from "@/core/types";
 
 const ALL_SKILLS = [
@@ -130,6 +131,7 @@ export function CitizensInsightsPanel({
     (c) => c.saturation != null && c.saturation < 6
   ).length;
   const mourningCount = summary.citizens.filter((c) => Boolean(c.isMourning)).length;
+  const activeGuardCount = resolveActiveGuardCount(summary);
 
   return (
     <div className="space-y-5">
@@ -153,7 +155,7 @@ export function CitizensInsightsPanel({
         </div>
         <div className="pixel-panel-stone p-3.5 text-center">
           <div className="font-pixel text-2xl text-[#9ec0ff]">
-            {summary.guardCount}
+            {activeGuardCount}
           </div>
           <div className="mt-0.5 text-xs text-[#98a3bc]">Active Guards</div>
         </div>
