@@ -11,6 +11,7 @@ import {
   findWorkerSkills,
   searchUniversityResearches,
 } from "@/modules/minecolonies/source-knowledge";
+import { resolveActiveGuardCount } from "@/modules/minecolonies/citizen-utils";
 import { getFoodCatalog } from "@/modules/minecolonies-food/knowledge";
 import {
   analyzeColonyFood,
@@ -193,7 +194,7 @@ export function createMarmotAgentTools(params: {
                 averageHappiness: state.latestSnapshot.summary.averageHappiness,
                 happinessBreakdown:
                   state.latestSnapshot.summary.happinessBreakdown ?? null,
-                guardCount: state.latestSnapshot.summary.guardCount,
+                guardCount: resolveActiveGuardCount(state.latestSnapshot.summary),
                 unemployedCount: state.latestSnapshot.summary.unemployedCount,
                 jobBreakdown: state.latestSnapshot.summary.jobBreakdown,
                 citizens: state.latestSnapshot.summary.citizens.map((c) => ({

@@ -1,4 +1,5 @@
 import * as nbt from "prismarine-nbt";
+import { isActiveGuardJob } from "@/modules/minecolonies/citizen-utils";
 import type {
   BuildingFootprint,
   CitizenHappinessModifier,
@@ -157,12 +158,13 @@ const RESEARCH_ID_ALIASES: Record<string, string> = {
   "civilian/gourmand": "civilian/gourmand",
   "civilian/monument": "civilian/monument",
   "civilian/outpost": "civilian/outpost",
-  "civilian/hamlet": "civilian/outpost",
-  "civilian/city": "civilian/outpost",
+  "civilian/hamlet": "civilian/hamlet",
+  "civilian/city": "civilian/city",
   "technology/woodwork": "technology/woodwork",
   "technology/stonecake": "technology/stone_cake",
   "technology/stone_cake": "technology/stone_cake",
-  "technology/hot": "technology/hot_boots",
+  "technology/hot": "technology/hot",
+  "technology/hotboots": "technology/hot_boots",
   "technology/hot_boots": "technology/hot_boots",
   "technology/blacksmithing": "technology/blacksmithing",
   "technology/stonesmelting": "technology/stone_smelting",
@@ -1306,13 +1308,7 @@ export async function parseMinecoloniesNbtBuffer(
     if (jobLower === "unemployed" || jobLower === "none") {
       unemployedCount++;
     }
-    if (
-      jobLower.includes("knight") ||
-      jobLower.includes("archer") ||
-      jobLower.includes("ranger") ||
-      jobLower.includes("druid") ||
-      jobLower.includes("guard")
-    ) {
+    if (isActiveGuardJob(job)) {
       guardCount++;
     }
 

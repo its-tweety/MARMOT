@@ -14,6 +14,7 @@ import {
   type ColonyFoodPantry,
 } from "@/modules/minecolonies-food/types";
 import { pickHighlightedMinecoloniesSettings } from "@/core/sftp/server-config-parser";
+import { resolveActiveGuardCount } from "@/modules/minecolonies/citizen-utils";
 import type {
   ColonyFullState,
   ServerMod,
@@ -157,7 +158,7 @@ export function formatExternalColonyContextMarkdown(params: {
       lines.push(`- **Colony Status**: ${metaBits.join(" · ")}`);
     }
     lines.push(
-      `- **Population**: ${snap.citizenCount} total · ${snap.guardCount} guards · ${snap.unemployedCount} unemployed${
+      `- **Population**: ${snap.citizenCount} total · ${resolveActiveGuardCount(snap)} guards · ${snap.unemployedCount} unemployed${
         snap.averageHappiness != null
           ? ` · Avg Happiness: ${snap.averageHappiness.toFixed(2)}/10`
           : ""
